@@ -79,14 +79,14 @@ const Reservations = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-16">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-16">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/10 text-gold-600 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent-500/10 text-accent-600 rounded-full mb-4">
             <Calendar className="w-4 h-4" />
             <span className="font-semibold text-sm uppercase tracking-wide">
               {t('reservations.badge')}
@@ -107,7 +107,7 @@ const Reservations = () => {
               onClick={() => setFilter(f.key)}
               className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                 filter === f.key
-                  ? 'bg-gold-500 text-white shadow-md'
+                  ? 'bg-accent-500 text-white shadow-md'
                   : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
               }`}
             >
@@ -132,7 +132,7 @@ const Reservations = () => {
               {t('reservations.empty.desc')}
             </p>
             <Link to="/restaurants">
-              <button className="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-bold rounded-full inline-flex items-center gap-2 transition-colors">
+              <button className="px-8 py-3 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-full inline-flex items-center gap-2 transition-colors">
                 {t('reservations.empty.button')}
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
@@ -210,7 +210,7 @@ const Reservations = () => {
                     {reservation.restaurantId && (
                       <Link
                         to={`/restaurants/${reservation.restaurantId}`}
-                        className="text-sm font-medium text-gold-600 hover:text-gold-700 inline-flex items-center gap-1 ms-auto"
+                        className="text-sm font-medium text-accent-600 hover:text-accent-700 inline-flex items-center gap-1 ms-auto"
                       >
                         {t('reservations.viewRestaurant')}
                         <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -261,7 +261,7 @@ const StatusBadge = ({ status, t }) => {
 
 const InfoChip = ({ icon: Icon, value }) => (
   <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-700/40 rounded-lg px-3 py-2">
-    <Icon className="w-4 h-4 text-gold-500" />
+    <Icon className="w-4 h-4 text-accent-500" />
     <span className="truncate">{value}</span>
   </div>
 );

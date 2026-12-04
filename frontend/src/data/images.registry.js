@@ -364,3 +364,29 @@ export const getCarouselItems = (items = [], options = {}) => {
 
   return result;
 };
+
+/**
+ * Resize/format an image URL for the slot it is displayed in.
+ * The registry stores Unsplash originals at w=2940 (~0.5-1 MB each); Unsplash's
+ * CDN can serve the right width in AVIF/WebP instead (auto=format).
+ * Non-Unsplash URLs are returned unchanged.
+ */
+export const sizedImage = (url, width = 1200, quality = 70) => {
+  if (typeof url !== 'string' || !url.startsWith('https://images.unsplash.com/')) return url;
+  try {
+    const u = new URL(url);
+    u.searchParams.set('w', String(width));
+    u.searchParams.set('q', String(quality));
+    u.searchParams.set('auto', 'format');
+    u.searchParams.set('fit', 'crop');
+    return u.toString();
+  } catch {
+    return url;
+  }
+};
+
+/** srcset for responsive <img>, e.g. srcSet={imageSrcSet(url)} sizes="(min-width: 1024px) 33vw, 100vw" */
+export const imageSrcSet = (url, widths = [480, 800, 1200, 1600]) =>
+  typeof url === 'string' && url.startsWith('https://images.unsplash.com/')
+    ? widths.map((w) => `${sizedImage(url, w)} ${w}w`).join(', ')
+    : undefined;

@@ -73,7 +73,7 @@ const MyCards = () => {
   if (loading) return <LoadingSpinner fullScreen />;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-1">
@@ -93,7 +93,7 @@ const MyCards = () => {
                 <p className="text-gray-600 dark:text-gray-300">{t('dashboard.cardFormDesc')}</p>
               </div>
               <Link to="/dashboard/cards/create">
-                <Button variant="primary" className="shadow-lg shadow-gold-500/20">
+                <Button variant="primary" className="shadow-lg shadow-accent-500/20">
                   <Plus className="w-5 h-5 me-2" />
                   {t('dashboard.createCard')}
                 </Button>

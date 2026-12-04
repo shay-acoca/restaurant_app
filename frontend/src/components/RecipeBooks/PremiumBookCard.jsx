@@ -31,7 +31,7 @@ const PremiumBookCard = ({ book }) => {
           onHoverEnd={() => setIsFlipped(false)}
         >
           <div className="backface-hidden">
-            <div className="bg-gradient-to-br from-cream-50 to-white dark:from-gray-800 dark:to-dark-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-gold-500/20 hover:border-gold-500/50 transition-all duration-500">
+            <div className="bg-gradient-to-br from-cream-50 to-white dark:from-gray-800 dark:to-graphite-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-accent-500/20 hover:border-accent-500/50 transition-all duration-500">
               <div className="relative h-96 overflow-hidden">
                 <img
                   src={getImageUrl(book.coverImage)}
@@ -45,7 +45,7 @@ const PremiumBookCard = ({ book }) => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-                <div className="absolute top-4 end-4 px-3 py-1 bg-gold-500 text-white text-xs font-bold rounded-full">
+                <div className="absolute top-4 end-4 px-3 py-1 bg-accent-500 text-white text-xs font-bold rounded-full">
                   {localizeValue(book.theme, i18n.language)}
                 </div>
 

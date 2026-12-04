@@ -11,7 +11,7 @@ const ProtectedRoute = ({ children, requireBusiness, requireAdmin }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-cream-50 dark:bg-dark-900 text-olive-700 dark:text-cream-50">
+      <div className="min-h-screen flex items-center justify-center bg-cream-50 dark:bg-graphite-900 text-olive-700 dark:text-cream-50">
         {t('common.loading')}
       </div>
     );

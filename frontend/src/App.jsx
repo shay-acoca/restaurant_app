@@ -75,14 +75,8 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="favorites"
-              element={
-                <ProtectedRoute>
-                  <Favorites />
-                </ProtectedRoute>
-              }
-            />
+            {/* Favorites live in the browser, so they work without an account */}
+            <Route path="favorites" element={<Favorites />} />
             <Route
               path="reservations"
               element={

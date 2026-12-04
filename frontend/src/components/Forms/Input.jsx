@@ -29,7 +29,7 @@ const Input = forwardRef(
             placeholder={placeholder}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
-            className={`w-full min-h-11 ${Icon ? 'ps-10' : 'ps-4'} pe-4 py-3 border rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 ${
+            className={`w-full min-h-11 ${Icon ? 'ps-10' : 'ps-4'} pe-4 py-3 border rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 ${
               error ? 'border-red-500 focus:ring-red-500' : 'border-gray-300 dark:border-gray-600'
             }`}
             {...props}

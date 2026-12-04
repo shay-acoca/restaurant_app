@@ -129,13 +129,13 @@ const Explore = () => {
   );
 
   return (
-    <PageWrapper className="min-h-screen bg-cream-50 dark:bg-dark-900">
+    <PageWrapper className="min-h-screen bg-cream-50 dark:bg-graphite-900">
       {/* Hero Header */}
       <div className="relative pt-32 pb-20 bg-olive-900 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?q=80&w=2832')] bg-cover bg-center" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-cream-50 dark:to-dark-900" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-cream-50 dark:to-graphite-900" />
 
         <div className="container-custom relative z-10 text-center">
           <motion.div
@@ -143,7 +143,7 @@ const Explore = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/20 text-gold-400 rounded-full mb-6 border border-gold-500/30 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent-500/20 text-accent-400 rounded-full mb-6 border border-accent-500/30 backdrop-blur-sm">
               <Compass className="w-4 h-4" />
               <span className="font-semibold tracking-wide text-sm uppercase">
                 {t('explore.hero.badge')}
@@ -161,7 +161,7 @@ const Explore = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-3 bg-gold-500 text-white font-bold rounded-full shadow-lg hover:bg-gold-600 transition-colors flex items-center gap-2 mx-auto"
+                  className="px-8 py-3 bg-accent-500 text-white font-bold rounded-full shadow-lg hover:bg-accent-600 transition-colors flex items-center gap-2 mx-auto"
                 >
                   <Camera className="w-5 h-5" />
                   {t('explore.hero.share')}
@@ -180,7 +180,7 @@ const Explore = () => {
               onClick={() => setActiveTab('posts')}
               className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all ${
                 activeTab === 'posts'
-                  ? 'bg-gold-500 text-white shadow-md'
+                  ? 'bg-accent-500 text-white shadow-md'
                   : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'
               }`}
             >
@@ -191,7 +191,7 @@ const Explore = () => {
               onClick={() => setActiveTab('cards')}
               className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all ${
                 activeTab === 'cards'
-                  ? 'bg-gold-500 text-white shadow-md'
+                  ? 'bg-accent-500 text-white shadow-md'
                   : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'
               }`}
             >
@@ -216,7 +216,7 @@ const Explore = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('explore.searchPlaceholder')}
-                className="w-full ps-12 pe-4 rtl:pr-12 rtl:pl-4 rtl:ps-4 rtl:pe-12 py-3 bg-gray-50 dark:bg-gray-700 border-none rounded-xl focus:ring-2 focus:ring-gold-500 text-gray-900 dark:text-white placeholder-gray-400 transition-all"
+                className="w-full ps-12 pe-4 rtl:pr-12 rtl:pl-4 rtl:ps-4 rtl:pe-12 py-3 bg-gray-50 dark:bg-gray-700 border-none rounded-xl focus:ring-2 focus:ring-accent-500 text-gray-900 dark:text-white placeholder-gray-400 transition-all"
               />
             </div>
             {activeTab === 'posts' && (
@@ -231,7 +231,7 @@ const Explore = () => {
                 <Filter className="w-5 h-5" />
                 {t('explore.filters')}
                 {selectedTags.length > 0 && (
-                  <span className="ms-1 rtl:mr-1 rtl:ms-0 px-2 py-0.5 bg-gold-500 text-white rounded-full text-xs">
+                  <span className="ms-1 rtl:mr-1 rtl:ms-0 px-2 py-0.5 bg-accent-500 text-white rounded-full text-xs">
                     {selectedTags.length}
                   </span>
                 )}
@@ -255,7 +255,7 @@ const Explore = () => {
                   {selectedTags.length > 0 && (
                     <button
                       onClick={clearFilters}
-                      className="text-sm text-gold-500 hover:text-gold-600 flex items-center gap-1 font-medium"
+                      className="text-sm text-accent-500 hover:text-accent-600 flex items-center gap-1 font-medium"
                     >
                       <X className="w-4 h-4" />
                       {t('explore.clearFilters')}
@@ -269,7 +269,7 @@ const Explore = () => {
                       onClick={() => toggleTag(tag)}
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                         selectedTags.includes(tag)
-                          ? 'bg-gold-500 text-white shadow-md transform scale-105'
+                          ? 'bg-accent-500 text-white shadow-md transform scale-105'
                           : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >

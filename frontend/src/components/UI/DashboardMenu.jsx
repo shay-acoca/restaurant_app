@@ -41,7 +41,7 @@ const DashboardMenu = () => {
                 whileHover={{ x: 5 }}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                   isActive
-                    ? 'bg-gold-500 text-white'
+                    ? 'bg-accent-500 text-white'
                     : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >

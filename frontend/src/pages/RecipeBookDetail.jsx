@@ -60,7 +60,7 @@ const RecipeBookDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream-50 dark:bg-dark-900 py-20 px-4">
+      <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <SkeletonCard />
         </div>
@@ -74,7 +74,7 @@ const RecipeBookDetail = () => {
     );
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900">
       {/* Immersive Header */}
       <div className="relative h-[60vh] bg-olive-900 overflow-hidden">
         <div className="absolute inset-0">
@@ -87,7 +87,7 @@ const RecipeBookDetail = () => {
                 'https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=2788';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-cream-50 dark:to-dark-900" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-cream-50 dark:to-graphite-900" />
         </div>
 
         <div className="container-custom relative h-full flex flex-col justify-center z-10">
@@ -129,10 +129,10 @@ const RecipeBookDetail = () => {
               className="text-center md:text-start text-white max-w-2xl"
             >
               <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
-                <span className="px-4 py-1.5 bg-gold-500 text-white text-sm font-bold rounded-full shadow-lg">
+                <span className="px-4 py-1.5 bg-accent-500 text-white text-sm font-bold rounded-full shadow-lg">
                   {book.theme}
                 </span>
-                <span className="flex items-center gap-1 text-gold-400">
+                <span className="flex items-center gap-1 text-accent-400">
                   <Star className="w-4 h-4 fill-current" />
                   {book.rating}
                 </span>
@@ -147,7 +147,7 @@ const RecipeBookDetail = () => {
 
               <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-gold-500">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-accent-500">
                     <img
                       src={getImageUrl(book.authorImage || book.coverImage)}
                       alt={book.author}
@@ -166,7 +166,7 @@ const RecipeBookDetail = () => {
                 <div className="h-8 w-px bg-white/20 hidden md:block" />
                 <div className="text-center md:text-left">
                   <p className="text-sm text-gray-400">{t('recipeBookDetail.price')}</p>
-                  <p className="font-bold text-2xl text-gold-400">{book.price}€</p>
+                  <p className="font-bold text-2xl text-accent-400">{book.price}€</p>
                 </div>
               </div>
 
@@ -193,7 +193,7 @@ const RecipeBookDetail = () => {
           <div className="lg:col-span-8">
             <section className="mb-16">
               <h3 className="text-2xl font-display font-bold text-olive-800 dark:text-white mb-6 flex items-center gap-3">
-                <Book className="w-6 h-6 text-gold-500" />
+                <Book className="w-6 h-6 text-accent-500" />
                 {t('recipeBookDetail.about')}
               </h3>
               <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -204,7 +204,7 @@ const RecipeBookDetail = () => {
             <section>
               <div className="flex items-center justify-between mb-8">
                 <h3 className="text-2xl font-display font-bold text-olive-800 dark:text-white flex items-center gap-3">
-                  <ChefHat className="w-6 h-6 text-gold-500" />
+                  <ChefHat className="w-6 h-6 text-accent-500" />
                   {t('recipeBookDetail.recipesIncluded')} ({recipes.length})
                 </h3>
               </div>
@@ -236,7 +236,7 @@ const RecipeBookDetail = () => {
                         </div>
 
                         <div className="flex-1 flex flex-col justify-center">
-                          <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-gold-500 transition-colors">
+                          <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-accent-500 transition-colors">
                             {recipe.title}
                           </h4>
                           <p className="text-gray-500 dark:text-gray-400 text-sm mb-4 line-clamp-2">
@@ -256,7 +256,7 @@ const RecipeBookDetail = () => {
                         </div>
 
                         <div className="hidden md:flex items-center justify-center pe-4">
-                          <div className="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center text-gray-400 group-hover:bg-gold-500 group-hover:text-white transition-all">
+                          <div className="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center text-gray-400 group-hover:bg-accent-500 group-hover:text-white transition-all">
                             <ArrowLeft className="w-5 h-5 rotate-180 rtl:rotate-0" />
                           </div>
                         </div>

@@ -205,7 +205,7 @@ const DishForm = () => {
   if (loadingData) return <LoadingSpinner fullScreen />;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -214,15 +214,15 @@ const DishForm = () => {
         >
           <button
             onClick={() => navigate('/dashboard/dishes')}
-            className="flex items-center gap-2 text-gray-500 hover:text-gold-600 transition-colors mb-6 font-medium"
+            className="flex items-center gap-2 text-gray-500 hover:text-accent-600 transition-colors mb-6 font-medium"
           >
             <ArrowLeft className="w-5 h-5" />
             {t('common.backToList')}
           </button>
 
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-gold-500/10 rounded-xl">
-              <UtensilsCrossed className="w-8 h-8 text-gold-600" />
+            <div className="p-3 bg-accent-500/10 rounded-xl">
+              <UtensilsCrossed className="w-8 h-8 text-accent-600" />
             </div>
             <div>
               <h1 className="text-4xl font-display font-bold text-gray-900 dark:text-white">
@@ -246,7 +246,7 @@ const DishForm = () => {
             {/* General Info Card */}
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
               <h2 className="text-xl font-bold font-display text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                <Tag className="w-5 h-5 text-gold-500" />
+                <Tag className="w-5 h-5 text-accent-500" />
                 {t('dashboard.forms.generalInfo')}
               </h2>
 
@@ -256,7 +256,7 @@ const DishForm = () => {
                     {t('dashboard.forms.restaurant')} *
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
                     {...register('restaurant')}
                   >
                     <option value="">{t('dashboard.forms.select')}</option>
@@ -306,7 +306,7 @@ const DishForm = () => {
             {/* Categorization Card */}
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
               <h2 className="text-xl font-bold font-display text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-gold-500" />
+                <MapPin className="w-5 h-5 text-accent-500" />
                 {t('dashboard.forms.categorization')}
               </h2>
 
@@ -316,7 +316,7 @@ const DishForm = () => {
                     {t('dashboard.forms.category')} *
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
                     {...register('category')}
                   >
                     <option value="">{t('dashboard.forms.select')}</option>
@@ -336,7 +336,7 @@ const DishForm = () => {
                     {t('dashboard.forms.region')} *
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
                     {...register('region')}
                   >
                     <option value="">{t('dashboard.forms.select')}</option>
@@ -356,7 +356,7 @@ const DishForm = () => {
                     {t('dashboard.forms.season')}
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
                     {...register('season')}
                   >
                     <option value="">{t('dashboard.forms.select')}</option>
@@ -373,7 +373,7 @@ const DishForm = () => {
                     {t('dashboard.forms.cacherout')} *
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
                     {...register('cacherout')}
                   >
                     <option value="">{t('dashboard.forms.select')}</option>
@@ -435,13 +435,13 @@ const DishForm = () => {
                   <label
                     className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                       watchedIsGlutenFree
-                        ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800 text-orange-700 dark:text-orange-300'
+                        ? 'bg-accent-50 dark:bg-accent-900/20 border-accent-200 dark:border-accent-800 text-accent-700 dark:text-accent-300'
                         : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'
                     }`}
                   >
                     <input
                       type="checkbox"
-                      className="w-5 h-5 text-orange-600 rounded focus:ring-orange-500"
+                      className="w-5 h-5 text-accent-600 rounded focus:ring-orange-500"
                       {...register('isGlutenFree')}
                     />
                     <div className="flex items-center gap-2">
@@ -472,7 +472,7 @@ const DishForm = () => {
                     <img
                       src={getImageUrl(imagePreview)}
                       alt={t('common.preview')}
-                      className="w-full aspect-[4/3] object-cover rounded-2xl border-2 border-gold-100"
+                      className="w-full aspect-[4/3] object-cover rounded-2xl border-2 border-accent-100"
                       onError={(e) => {
                         e.target.src =
                           'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=2940';
@@ -489,9 +489,9 @@ const DishForm = () => {
                     </div>
                   </div>
                 ) : (
-                  <label className="flex flex-col items-center justify-center w-full aspect-[4/3] border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-2xl cursor-pointer bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all hover:border-gold-400 group">
+                  <label className="flex flex-col items-center justify-center w-full aspect-[4/3] border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-2xl cursor-pointer bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all hover:border-accent-400 group">
                     <div className="w-16 h-16 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
-                      <Upload className="w-8 h-8 text-gold-500" />
+                      <Upload className="w-8 h-8 text-accent-500" />
                     </div>
                     <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
                       {t('dashboard.forms.upload')}
@@ -526,7 +526,7 @@ const DishForm = () => {
                   variant="primary"
                   fullWidth
                   disabled={isSubmitting}
-                  className="py-3 text-lg shadow-lg shadow-gold-500/20"
+                  className="py-3 text-lg shadow-lg shadow-accent-500/20"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center justify-center gap-2">

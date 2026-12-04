@@ -4,6 +4,7 @@ import { useAuthStore } from '../../store/authStore';
 import { motion } from 'framer-motion';
 import { Mail, Lock, ArrowRight, ChefHat } from 'lucide-react';
 import Button from '../../components/UI/Button';
+import DemoLauncher from '../../components/Demo/DemoLauncher';
 import Input from '../../components/Forms/Input';
 import { getImageUrl } from '../../utils/helpers';
 import { useForm } from 'react-hook-form';
@@ -68,8 +69,8 @@ const Login = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <div className="w-16 h-16 bg-gold-500/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm border border-gold-500/30">
-              <ChefHat className="w-10 h-10 text-gold-400" />
+            <div className="w-16 h-16 bg-accent-500/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm border border-accent-500/30">
+              <ChefHat className="w-10 h-10 text-accent-400" />
             </div>
             <h1
               className="text-5xl font-display font-bold mb-6 leading-tight"
@@ -130,7 +131,7 @@ const Login = () => {
               <div className="flex justify-end">
                 <Link
                   to="/forgot-password"
-                  className="text-sm text-gold-600 hover:text-gold-700 font-medium"
+                  className="text-sm text-accent-600 hover:text-accent-700 font-medium"
                 >
                   {t('auth.loginPage.forgotPassword')}
                 </Link>
@@ -142,7 +143,7 @@ const Login = () => {
               variant="primary"
               fullWidth
               disabled={isSubmitting}
-              className="py-4 text-lg shadow-lg shadow-gold-500/20"
+              className="py-4 text-lg shadow-lg shadow-accent-500/20"
             >
               {isSubmitting ? (
                 <div className="flex items-center justify-center">
@@ -158,11 +159,19 @@ const Login = () => {
             </Button>
           </form>
 
+          <div className="my-8 flex items-center gap-4 text-xs uppercase tracking-widest text-graphite-400">
+            <span className="h-px flex-1 bg-graphite-200" />
+            {t('demo.or')}
+            <span className="h-px flex-1 bg-graphite-200" />
+          </div>
+          <DemoLauncher variant="cards" />
+          <p className="mt-4 text-xs leading-relaxed text-graphite-500">{t('demo.note')}</p>
+
           <p className="text-center text-gray-600 dark:text-gray-400 mt-8">
             {t('auth.noAccount')}{' '}
             <Link
               to="/register"
-              className="text-gold-600 dark:text-gold-500 font-bold hover:underline"
+              className="text-accent-600 dark:text-accent-500 font-bold hover:underline"
             >
               {t('auth.register')}
             </Link>

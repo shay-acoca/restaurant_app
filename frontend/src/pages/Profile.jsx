@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   User,
@@ -20,7 +20,6 @@ import ExplorePostCard from '../components/UI/ExplorePostCard';
 import RecipeCard from '../components/UI/RecipeCard';
 import PremiumRestaurantCard from '../components/Restaurants/PremiumRestaurantCard';
 import LoadingSpinner from '../components/UI/LoadingSpinner';
-import { mockProfileUser, mockUserPosts } from '../data/mockUsers';
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -33,45 +32,49 @@ const Profile = () => {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('posts');
 
+  const fetchUserProfile = useCallback(
+    async (userId) => {
+      try {
+        setLoading(true);
+
+        const [userRes, postsRes] = await Promise.all([
+          usersAPI.getById(userId),
+          postAPI.getAll({ author: userId }), // Assuming filter by author supported in backend
+        ]);
+
+        if (userRes.data) {
+          setProfileUser(userRes.data);
+          setUserPosts(postsRes.data?.posts || []);
+          // Note: Real API for userRecipes and userRestaurants needs to be implemented or fetched if available
+          // For now, setting them to empty to avoid mocks
+          setUserRecipes([]);
+          setUserRestaurants([]);
+        }
+      } catch {
+        // Own profile while the API is unreachable (cold start / offline demo):
+        // show the signed-in user, never invented content.
+        if (currentUser && (!id || id === currentUser._id)) {
+          setProfileUser(currentUser);
+        }
+        setUserPosts([]);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [id, currentUser]
+  );
+
   useEffect(() => {
     // If id is present, fetch that user, otherwise use current user
     const targetId = id || currentUser?._id;
-    if (targetId) {
-      fetchUserProfile(targetId);
-    }
-  }, [id, currentUser]);
-
-  const fetchUserProfile = async (userId) => {
-    try {
-      setLoading(true);
-
-      const [userRes, postsRes] = await Promise.all([
-        usersAPI.getById(userId),
-        postAPI.getAll({ author: userId }), // Assuming filter by author supported in backend
-      ]);
-
-      if (userRes.data) {
-        setProfileUser(userRes.data);
-        setUserPosts(postsRes.data?.posts || []);
-        // Note: Real API for userRecipes and userRestaurants needs to be implemented or fetched if available
-        // For now, setting them to empty to avoid mocks
-        setUserRecipes([]);
-        setUserRestaurants([]);
-      }
-    } catch {
-      // Mock fallback
-      setProfileUser({ ...mockProfileUser, _id: userId });
-      setUserPosts(mockUserPosts.map((p) => ({ ...p, author: { ...p.author, _id: userId } })));
-    } finally {
-      setLoading(false);
-    }
-  };
+    if (targetId) fetchUserProfile(targetId);
+  }, [id, currentUser, fetchUserProfile]);
 
   if (loading) return <LoadingSpinner fullScreen />;
   if (!profileUser) return <div className="text-center py-20">{t('profile.notFound')}</div>;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900">
       {/* Cover Image */}
       <div className="h-[50vh] w-full overflow-hidden relative">
         <img
@@ -97,7 +100,7 @@ const Profile = () => {
                     <img
                       src={getImageUrl(profileUser.avatar)}
                       alt={profileUser.name}
-                      className="w-full h-full rounded-full object-cover border-4 border-gold-500"
+                      className="w-full h-full rounded-full object-cover border-4 border-accent-500"
                       onError={(e) => {
                         e.target.src =
                           'https://ui-avatars.com/api/?name=' + (profileUser.name || 'User');
@@ -123,12 +126,12 @@ const Profile = () => {
                   <div className="flex flex-wrap justify-center md:justify-start rtl:md:justify-end ltr:md:justify-start gap-4 text-sm text-gray-600 dark:text-gray-300">
                     {profileUser.location && (
                       <div className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4 text-gold-500" />
+                        <MapPin className="w-4 h-4 text-accent-500" />
                         {profileUser.location}
                       </div>
                     )}
                     <div className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4 text-gold-500" />
+                      <Calendar className="w-4 h-4 text-accent-500" />
                       {t('profile.memberSince')} {profileUser.joinedDate}
                     </div>
                   </div>
@@ -155,7 +158,7 @@ const Profile = () => {
                     </div>
                   </div>
                   {currentUser?._id !== profileUser._id ? (
-                    <button className="w-full py-3 bg-gold-500 hover:bg-gold-600 text-white font-bold rounded-xl shadow-lg transition-colors">
+                    <button className="w-full py-3 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-xl shadow-lg transition-colors">
                       {t('profile.subscribe')}
                     </button>
                   ) : (
@@ -174,7 +177,7 @@ const Profile = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="md:col-span-2">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                    <User className="w-5 h-5 text-gold-500" />
+                    <User className="w-5 h-5 text-accent-500" />
                     {t('profile.about')}
                   </h3>
                   {profileUser.bio ? (
@@ -203,7 +206,7 @@ const Profile = () => {
 
                 <div className="space-y-4">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                    <Award className="w-5 h-5 text-gold-500" />
+                    <Award className="w-5 h-5 text-accent-500" />
                     {t('profile.links')}
                   </h3>
                   <div className="space-y-3">
@@ -239,7 +242,7 @@ const Profile = () => {
                 onClick={() => setActiveTab('posts')}
                 className={`flex-1 min-w-[150px] py-4 text-center font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-colors ${
                   activeTab === 'posts'
-                    ? 'border-gold-500 text-gold-500 bg-gold-50/10'
+                    ? 'border-accent-500 text-accent-500 bg-accent-50/10'
                     : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                 }`}
               >
@@ -253,7 +256,7 @@ const Profile = () => {
                     onClick={() => setActiveTab('recipes')}
                     className={`flex-1 min-w-[150px] py-4 text-center font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-colors ${
                       activeTab === 'recipes'
-                        ? 'border-gold-500 text-gold-500 bg-gold-50/10'
+                        ? 'border-accent-500 text-accent-500 bg-accent-50/10'
                         : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                     }`}
                   >
@@ -264,7 +267,7 @@ const Profile = () => {
                     onClick={() => setActiveTab('restaurants')}
                     className={`flex-1 min-w-[150px] py-4 text-center font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-colors ${
                       activeTab === 'restaurants'
-                        ? 'border-gold-500 text-gold-500 bg-gold-50/10'
+                        ? 'border-accent-500 text-accent-500 bg-accent-50/10'
                         : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                     }`}
                   >

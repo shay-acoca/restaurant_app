@@ -142,7 +142,7 @@ const GooglePlacesImport = () => {
                 <div className="text-sm text-gray-600">Imported</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-yellow-600">
+                <div className="text-2xl font-bold text-accent-600">
                   {bulkResults.summary.skipped}
                 </div>
                 <div className="text-sm text-gray-600">Skipped</div>
@@ -179,7 +179,7 @@ const GooglePlacesImport = () => {
 
             {bulkResults.results.skipped.length > 0 && (
               <div className="bg-white rounded-lg p-4">
-                <h3 className="font-semibold text-yellow-700 mb-3 flex items-center gap-2">
+                <h3 className="font-semibold text-accent-700 mb-3 flex items-center gap-2">
                   <AlertCircle className="w-4 h-4" />
                   Skipped ({bulkResults.results.skipped.length})
                 </h3>
@@ -193,7 +193,7 @@ const GooglePlacesImport = () => {
                         <span className="font-medium">{item.query}</span>
                         <span className="text-gray-500 ml-2">({item.city})</span>
                       </div>
-                      <span className="text-yellow-600 text-xs">{item.reason}</span>
+                      <span className="text-accent-600 text-xs">{item.reason}</span>
                     </div>
                   ))}
                 </div>
@@ -347,7 +347,7 @@ const GooglePlacesImport = () => {
                   {place.rating && (
                     <div className="flex items-center gap-2 mb-3">
                       <div className="flex items-center">
-                        <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                        <Star className="w-4 h-4 text-accent-400 fill-current" />
                         <span className="ml-1 font-medium">{place.rating}</span>
                       </div>
                       {place.userRatingCount && (

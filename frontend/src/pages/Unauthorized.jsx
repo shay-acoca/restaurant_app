@@ -6,8 +6,8 @@ const Unauthorized = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 flex flex-col items-center justify-center p-4 text-center">
-      <h1 className="text-6xl font-display font-bold text-gold-500 mb-4">403</h1>
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 flex flex-col items-center justify-center p-4 text-center">
+      <h1 className="text-6xl font-display font-bold text-accent-500 mb-4">403</h1>
       <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-6">
         {t('unauthorized.title')}
       </h2>

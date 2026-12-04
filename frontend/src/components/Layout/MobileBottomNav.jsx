@@ -1,11 +1,11 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Home, UtensilsCrossed, MapPin, Mail } from 'lucide-react';
+import { Home, UtensilsCrossed, MapPin, Heart } from 'lucide-react';
 
 /**
  * App-like fixed bottom navigation for mobile viewports.
  * Hidden on md+ screens (desktop uses the top Navbar).
- * Simplified for restaurant guide: Home, Restaurants, Dishes, Contact.
+ * Home, Restaurants, Dishes, Favorites.
  */
 const MobileBottomNav = () => {
   const { t } = useTranslation();
@@ -15,7 +15,7 @@ const MobileBottomNav = () => {
     { to: '/', label: t('nav.home'), icon: Home, exact: true },
     { to: '/restaurants', label: t('nav.restaurants'), icon: MapPin },
     { to: '/dishes', label: t('nav.dishes'), icon: UtensilsCrossed },
-    { to: '/contact', label: t('nav.contact'), icon: Mail },
+    { to: '/favorites', label: t('nav.favorites'), icon: Heart },
   ];
 
   // Hide bottom nav on auth screens (login/register) to maximize form space.
@@ -25,7 +25,7 @@ const MobileBottomNav = () => {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-black/90 backdrop-blur-md border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.4)] pb-[env(safe-area-inset-bottom)]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-graphite-100 shadow-[0_-4px_20px_rgba(27,27,24,0.08)] pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="grid grid-cols-4">
         {items.map((item) => {
@@ -38,7 +38,7 @@ const MobileBottomNav = () => {
               <NavLink
                 to={item.to}
                 className={`flex flex-col items-center justify-center gap-1 py-3 px-1 text-[0.7rem] font-medium tracking-wide transition-colors ${
-                  isActive ? 'text-gold-500' : 'text-gray-400 hover:text-white'
+                  isActive ? 'text-accent-700' : 'text-graphite-500 hover:text-graphite-900'
                 }`}
               >
                 <Icon

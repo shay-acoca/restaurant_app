@@ -73,17 +73,17 @@ const BusinessDashboard = () => {
       icon: Star,
       label: t('businessDashboard.stats.averageRating'),
       value: stats?.overview?.averageRating || 0,
-      color: 'text-gold-500',
-      bgColor: 'bg-gold-50 dark:bg-gold-900/20',
+      color: 'text-accent-500',
+      bgColor: 'bg-accent-50 dark:bg-accent-900/20',
     },
   ];
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       {/* Header with Background */}
       <div className="absolute top-0 left-0 right-0 h-64 bg-olive-900 overflow-hidden z-0">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-cream-50 dark:to-dark-900"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-cream-50 dark:to-graphite-900"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -94,7 +94,7 @@ const BusinessDashboard = () => {
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-gold-500/10 backdrop-blur-sm border border-gold-500/20 text-gold-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent-500/10 backdrop-blur-sm border border-accent-500/20 text-accent-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
                 <BarChart3 className="w-3 h-3" />
                 {t('businessDashboard.space')}
               </div>
@@ -108,7 +108,7 @@ const BusinessDashboard = () => {
 
             <div className="flex gap-3">
               <Link to="/dashboard/restaurants/create">
-                <Button variant="primary" className="shadow-lg shadow-gold-500/20">
+                <Button variant="primary" className="shadow-lg shadow-accent-500/20">
                   <Plus className="w-5 h-5 me-2" />
                   {t('businessDashboard.newRestaurant')}
                 </Button>
@@ -192,7 +192,7 @@ const BusinessDashboard = () => {
                   </h3>
                   <Link
                     to="/dashboard/restaurants"
-                    className="text-sm font-medium text-gold-600 hover:text-gold-700"
+                    className="text-sm font-medium text-accent-600 hover:text-accent-700"
                   >
                     {t('common.viewDetails')}
                   </Link>
@@ -215,14 +215,14 @@ const BusinessDashboard = () => {
                           }}
                         />
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-bold text-gray-900 dark:text-white truncate group-hover:text-gold-600 transition-colors">
+                          <h4 className="font-bold text-gray-900 dark:text-white truncate group-hover:text-accent-600 transition-colors">
                             {restaurant.name}
                           </h4>
                           <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mt-1">
                             <span className="truncate">{restaurant.address?.city}</span>
                           </div>
                         </div>
-                        <div className="p-2 text-gray-400 group-hover:text-gold-500 transition-colors">
+                        <div className="p-2 text-gray-400 group-hover:text-accent-500 transition-colors">
                           <Edit2 className="w-4 h-4" />
                         </div>
                       </Link>
@@ -236,7 +236,7 @@ const BusinessDashboard = () => {
                     </div>
                   )}
                   <Link to="/dashboard/restaurants/create">
-                    <button className="w-full py-3 mt-2 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl text-gray-500 hover:border-gold-400 hover:text-gold-600 hover:bg-gold-50/50 transition-all font-medium text-sm flex items-center justify-center gap-2">
+                    <button className="w-full py-3 mt-2 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl text-gray-500 hover:border-accent-400 hover:text-accent-600 hover:bg-accent-50/50 transition-all font-medium text-sm flex items-center justify-center gap-2">
                       <Plus className="w-4 h-4" />
                       {t('businessDashboard.addRestaurant')}
                     </button>
@@ -253,7 +253,7 @@ const BusinessDashboard = () => {
               >
                 <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-gold-500" />
+                    <TrendingUp className="w-5 h-5 text-accent-500" />
                     <h3 className="text-xl font-bold font-display text-gray-900 dark:text-white">
                       {t('businessDashboard.topDishes')}
                     </h3>
@@ -266,7 +266,7 @@ const BusinessDashboard = () => {
                         key={dish._id}
                         className="flex items-center gap-4 p-3 rounded-xl bg-gray-50 dark:bg-gray-700/30"
                       >
-                        <div className="w-8 h-8 flex items-center justify-center font-display font-bold text-lg text-gold-500">
+                        <div className="w-8 h-8 flex items-center justify-center font-display font-bold text-lg text-accent-500">
                           #{index + 1}
                         </div>
                         <img
@@ -284,7 +284,7 @@ const BusinessDashboard = () => {
                           </h4>
                           <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mt-1">
                             <span className="flex items-center gap-1">
-                              <Star className="w-3 h-3 fill-gold-500 text-gold-500" />
+                              <Star className="w-3 h-3 fill-accent-500 text-accent-500" />
                               {dish.rating?.average}
                             </span>
                             <span className="flex items-center gap-1">
@@ -317,17 +317,17 @@ const BusinessDashboard = () => {
               </h3>
               <div className="flex flex-wrap gap-3">
                 <Link to="/dashboard/dishes/create">
-                  <button className="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm text-sm font-medium hover:bg-gold-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors border border-transparent hover:border-gold-200">
+                  <button className="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm text-sm font-medium hover:bg-accent-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors border border-transparent hover:border-accent-200">
                     + {t('businessDashboard.newDish')}
                   </button>
                 </Link>
                 <Link to="/dashboard/restaurants/create">
-                  <button className="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm text-sm font-medium hover:bg-gold-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors border border-transparent hover:border-gold-200">
+                  <button className="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm text-sm font-medium hover:bg-accent-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors border border-transparent hover:border-accent-200">
                     + {t('businessDashboard.newRestaurant')}
                   </button>
                 </Link>
                 <Link to="/profile">
-                  <button className="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm text-sm font-medium hover:bg-gold-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors border border-transparent hover:border-gold-200">
+                  <button className="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm text-sm font-medium hover:bg-accent-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors border border-transparent hover:border-accent-200">
                     {t('businessDashboard.viewProfile')}
                   </button>
                 </Link>

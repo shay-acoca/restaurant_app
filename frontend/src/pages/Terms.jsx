@@ -6,14 +6,14 @@ const Terms = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-20">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-12 text-center"
         >
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gold-500/10 rounded-full mb-6 text-gold-600">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-accent-500/10 rounded-full mb-6 text-accent-600">
             <FileText className="w-8 h-8" />
           </div>
           <h1 className="text-4xl md:text-5xl font-display font-bold text-gray-900 dark:text-white mb-4">
@@ -30,7 +30,7 @@ const Terms = () => {
         >
           <section>
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-gold-50 dark:bg-gold-900/20 rounded-lg text-gold-600">
+              <div className="p-2 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-accent-600">
                 <CheckCircle className="w-5 h-5" />
               </div>
               <h2 className="text-2xl font-bold font-display text-gray-900 dark:text-white">

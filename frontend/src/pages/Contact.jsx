@@ -30,7 +30,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-24 md:pb-20">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-24 md:pb-20">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -60,7 +60,7 @@ const Contact = () => {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-gold-50 dark:bg-gold-900/20 rounded-xl text-gold-600">
+                  <div className="p-3 bg-accent-50 dark:bg-accent-900/20 rounded-xl text-accent-600">
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
@@ -73,7 +73,7 @@ const Contact = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-gold-50 dark:bg-gold-900/20 rounded-xl text-gold-600">
+                  <div className="p-3 bg-accent-50 dark:bg-accent-900/20 rounded-xl text-accent-600">
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
@@ -86,7 +86,7 @@ const Contact = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-gold-50 dark:bg-gold-900/20 rounded-xl text-gold-600">
+                  <div className="p-3 bg-accent-50 dark:bg-accent-900/20 rounded-xl text-accent-600">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
@@ -107,7 +107,7 @@ const Contact = () => {
               <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
               <div className="relative z-10">
                 <h3 className="text-xl font-display font-bold mb-4 flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-gold-400" />
+                  <MessageSquare className="w-5 h-5 text-accent-400" />
                   {t('contact.info.chat.title')}
                 </h3>
                 <p className="text-olive-100 mb-6">{t('contact.info.chat.desc')}</p>
@@ -147,7 +147,7 @@ const Contact = () => {
                 <p className="text-gray-600 dark:text-gray-300">{t('contact.form.success.desc')}</p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="mt-8 text-gold-600 font-medium hover:text-gold-700"
+                  className="mt-8 text-accent-600 font-medium hover:text-accent-700"
                 >
                   {t('contact.form.success.new')}
                 </button>
@@ -197,7 +197,7 @@ const Contact = () => {
                   type="submit"
                   variant="primary"
                   fullWidth
-                  className="py-4 text-lg shadow-lg shadow-gold-500/20"
+                  className="py-4 text-lg shadow-lg shadow-accent-500/20"
                 >
                   {t('contact.form.submit')}
                   <Send className="w-5 h-5 ms-2" />

@@ -117,7 +117,7 @@ const RecipeDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream-50 dark:bg-dark-900 py-20 px-4">
+      <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <SkeletonCard />
         </div>
@@ -130,12 +130,12 @@ const RecipeDetail = () => {
   const scalingFactor = servings / recipe.servings;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900">
       {/* Back Button */}
       <div className="absolute top-24 left-4 z-20 md:left-8">
         <Link
           to="/explore"
-          className="inline-flex items-center px-4 py-2 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-lg text-gray-700 dark:text-gray-200 hover:bg-gold-500 hover:text-white transition-all duration-300"
+          className="inline-flex items-center px-4 py-2 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-lg text-gray-700 dark:text-gray-200 hover:bg-accent-500 hover:text-white transition-all duration-300"
         >
           <ArrowLeft className="w-5 h-5 ms-2 rtl:mr-2 rtl:ms-0 rtl:rotate-180" />
           {t('common.back')}
@@ -156,7 +156,7 @@ const RecipeDetail = () => {
               'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2940';
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-graphite-900 via-graphite-900/40 to-transparent" />
 
         <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16 text-white max-w-7xl mx-auto">
           <motion.div
@@ -168,7 +168,7 @@ const RecipeDetail = () => {
               {recipe.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-4 py-1.5 bg-gold-500 text-white text-sm font-bold rounded-full shadow-lg"
+                  className="px-4 py-1.5 bg-accent-500 text-white text-sm font-bold rounded-full shadow-lg"
                 >
                   {tag}
                 </span>
@@ -181,17 +181,17 @@ const RecipeDetail = () => {
 
             <div className="flex flex-wrap items-center gap-8 text-lg">
               <div className="flex items-center gap-2">
-                <ChefHat className="w-6 h-6 text-gold-400" />
+                <ChefHat className="w-6 h-6 text-accent-400" />
                 <span className="font-medium">{recipe.author.name}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-6 h-6 text-gold-400" />
+                <Clock className="w-6 h-6 text-accent-400" />
                 <span>
                   {recipe.prepTime + recipe.cookTime} {t('common.min')}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Users className="w-6 h-6 text-gold-400" />
+                <Users className="w-6 h-6 text-accent-400" />
                 <span>
                   {recipe.servings} {t('details.servings')}
                 </span>
@@ -296,7 +296,7 @@ const RecipeDetail = () => {
               <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-6">
                 {t('details.instructions')}
               </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed italic border-l-4 border-gold-500 pl-6">
+              <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed italic border-l-4 border-accent-500 pl-6">
                 "{recipe.description}"
               </p>
 
@@ -314,7 +314,7 @@ const RecipeDetail = () => {
                     <div
                       className={`absolute left-[-12px] top-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                         activeStep === index
-                          ? 'bg-gold-500 text-white scale-125 shadow-lg'
+                          ? 'bg-accent-500 text-white scale-125 shadow-lg'
                           : 'bg-gray-200 dark:bg-gray-700 text-gray-500'
                       }`}
                     >
@@ -344,7 +344,7 @@ const RecipeDetail = () => {
             {recipe.chefNote && (
               <div className="bg-olive-800 rounded-3xl p-8 md:p-12 text-white shadow-xl overflow-hidden relative">
                 <div className="relative z-10 flex items-center gap-6">
-                  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-gold-500">
+                  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-accent-500">
                     <img
                       src={getImageUrl(recipe.author.image)}
                       alt={recipe.author.name}

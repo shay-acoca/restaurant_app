@@ -114,7 +114,7 @@ const Settings = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -147,7 +147,7 @@ const Settings = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
                       activeTab === tab.id
-                        ? 'bg-gold-500 text-white shadow-md'
+                        ? 'bg-accent-500 text-white shadow-md'
                         : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                     }`}
                   >
@@ -192,7 +192,7 @@ const Settings = () => {
                           onClick={() => setValue('language', 'fr')}
                           className={`flex-1 py-3 border rounded-xl flex items-center justify-center gap-2 transition-all ${
                             currentLanguage === 'fr'
-                              ? 'border-gold-500 bg-gold-50 text-gold-700 font-bold'
+                              ? 'border-accent-500 bg-accent-50 text-accent-700 font-bold'
                               : 'border-gray-200 text-gray-500 hover:bg-gray-50'
                           }`}
                         >
@@ -203,7 +203,7 @@ const Settings = () => {
                           onClick={() => setValue('language', 'en')}
                           className={`flex-1 py-3 border rounded-xl flex items-center justify-center gap-2 transition-all ${
                             currentLanguage === 'en'
-                              ? 'border-gold-500 bg-gold-50 text-gold-700 font-bold'
+                              ? 'border-accent-500 bg-accent-50 text-accent-700 font-bold'
                               : 'border-gray-200 text-gray-500 hover:bg-gray-50'
                           }`}
                         >
@@ -214,7 +214,7 @@ const Settings = () => {
                           onClick={() => setValue('language', 'he')}
                           className={`flex-1 py-3 border rounded-xl flex items-center justify-center gap-2 transition-all ${
                             currentLanguage === 'he'
-                              ? 'border-gold-500 bg-gold-50 text-gold-700 font-bold'
+                              ? 'border-accent-500 bg-accent-50 text-accent-700 font-bold'
                               : 'border-gray-200 text-gray-500 hover:bg-gray-50'
                           }`}
                         >
@@ -233,7 +233,7 @@ const Settings = () => {
                           onClick={() => setValue('theme', 'light')}
                           className={`flex-1 py-3 border rounded-xl flex items-center justify-center gap-2 transition-all ${
                             currentTheme === 'light'
-                              ? 'border-gold-500 bg-gold-50 text-gold-700 font-bold'
+                              ? 'border-accent-500 bg-accent-50 text-accent-700 font-bold'
                               : 'border-gray-200 text-gray-500 hover:bg-gray-50'
                           }`}
                         >
@@ -244,7 +244,7 @@ const Settings = () => {
                           onClick={() => setValue('theme', 'dark')}
                           className={`flex-1 py-3 border rounded-xl flex items-center justify-center gap-2 transition-all ${
                             currentTheme === 'dark'
-                              ? 'border-gold-500 bg-gold-50 text-gold-700 font-bold'
+                              ? 'border-accent-500 bg-accent-50 text-accent-700 font-bold'
                               : 'border-gray-200 text-gray-500 hover:bg-gray-50'
                           }`}
                         >
@@ -313,7 +313,7 @@ const Settings = () => {
                       <input
                         type="checkbox"
                         {...register('notifications.email')}
-                        className="w-5 h-5 text-gold-600 rounded focus:ring-gold-500"
+                        className="w-5 h-5 text-accent-600 rounded focus:ring-accent-500"
                       />
                     </label>
 
@@ -334,7 +334,7 @@ const Settings = () => {
                       <input
                         type="checkbox"
                         {...register('notifications.marketing')}
-                        className="w-5 h-5 text-gold-600 rounded focus:ring-gold-500"
+                        className="w-5 h-5 text-accent-600 rounded focus:ring-accent-500"
                       />
                     </label>
                   </div>
@@ -344,7 +344,7 @@ const Settings = () => {
                   <Button
                     type="submit"
                     variant="primary"
-                    className="shadow-lg shadow-gold-500/20"
+                    className="shadow-lg shadow-accent-500/20"
                     disabled={loading}
                   >
                     {loading ? (

@@ -95,7 +95,7 @@ const RecipeList = () => {
   if (loading) return <LoadingSpinner fullScreen />;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -104,7 +104,7 @@ const RecipeList = () => {
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-gold-500/10 backdrop-blur-sm border border-gold-500/20 text-gold-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent-500/10 backdrop-blur-sm border border-accent-500/20 text-accent-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
                 <BookOpen className="w-3 h-3" />
                 {t('dashboard.yourCreations')}
               </div>
@@ -117,7 +117,7 @@ const RecipeList = () => {
             </div>
 
             <Link to="/dashboard/recipes/create">
-              <Button variant="primary" className="shadow-lg shadow-gold-500/20">
+              <Button variant="primary" className="shadow-lg shadow-accent-500/20">
                 <Plus className="w-5 h-5 me-2" />
                 {t('dashboard.createRecipe')}
               </Button>
@@ -131,7 +131,7 @@ const RecipeList = () => {
 
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
               <h3 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                <Filter className="w-4 h-4 text-gold-500" />
+                <Filter className="w-4 h-4 text-accent-500" />
                 {t('dashboard.filters')}
               </h3>
 
@@ -147,7 +147,7 @@ const RecipeList = () => {
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder={t('dashboard.searchPlaceholder')}
-                      className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all text-sm"
+                      className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all text-sm"
                     />
                   </div>
                 </div>
@@ -172,7 +172,7 @@ const RecipeList = () => {
                   {searchTerm ? t('dashboard.noResultsDesc') : t('dashboard.noRecipesAdded')}
                 </p>
                 <Link to="/dashboard/recipes/create">
-                  <Button variant="primary" className="shadow-lg shadow-gold-500/20">
+                  <Button variant="primary" className="shadow-lg shadow-accent-500/20">
                     <Plus className="w-5 h-5 mr-2" />
                     {t('dashboard.createRecipe')}
                   </Button>
@@ -210,7 +210,7 @@ const RecipeList = () => {
                             recipe.difficulty === 'facile'
                               ? 'bg-green-500'
                               : recipe.difficulty === 'moyen'
-                                ? 'bg-yellow-500'
+                                ? 'bg-accent-600'
                                 : 'bg-red-500'
                           }`}
                         >
@@ -221,7 +221,7 @@ const RecipeList = () => {
 
                     <div className="p-5">
                       <div className="mb-4">
-                        <h3 className="text-xl font-bold font-display text-gray-900 dark:text-white mb-1 group-hover:text-gold-600 transition-colors line-clamp-1">
+                        <h3 className="text-xl font-bold font-display text-gray-900 dark:text-white mb-1 group-hover:text-accent-600 transition-colors line-clamp-1">
                           {recipe.title}
                         </h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 h-10">
@@ -258,7 +258,7 @@ const RecipeList = () => {
                           variant="outline"
                           size="sm"
                           onClick={() => navigate(`/dashboard/recipes/${recipe._id}/edit`)}
-                          className="flex-1 border-gray-200 dark:border-gray-600 hover:border-gold-400 hover:text-gold-600"
+                          className="flex-1 border-gray-200 dark:border-gray-600 hover:border-accent-400 hover:text-accent-600"
                         >
                           <Edit2 className="w-4 h-4 me-2" />
                           {t('common.edit')}

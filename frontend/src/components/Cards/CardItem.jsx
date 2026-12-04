@@ -34,7 +34,7 @@ const CardItem = ({ card, onLike, onDelete, isOwner }) => {
           {onLike && (
             <button
               onClick={() => onLike(card._id)}
-              className="p-2 bg-white/90 dark:bg-dark-900/90 backdrop-blur-sm rounded-full shadow-lg text-red-500 hover:scale-110 transition-transform"
+              className="p-2 bg-white/90 dark:bg-graphite-900/90 backdrop-blur-sm rounded-full shadow-lg text-red-500 hover:scale-110 transition-transform"
             >
               <Heart className={`w-5 h-5 ${card.likes?.includes('me') ? 'fill-current' : ''}`} />
             </button>
@@ -55,11 +55,11 @@ const CardItem = ({ card, onLike, onDelete, isOwner }) => {
 
         <div className="space-y-2 mb-6">
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-            <MapPin className="w-4 h-4 text-gold-500 shrink-0" />
+            <MapPin className="w-4 h-4 text-accent-500 shrink-0" />
             <span className="truncate">{card.bizAddress}</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-            <Phone className="w-4 h-4 text-gold-500 shrink-0" />
+            <Phone className="w-4 h-4 text-accent-500 shrink-0" />
             <span>{card.bizPhone}</span>
           </div>
         </div>
@@ -71,7 +71,7 @@ const CardItem = ({ card, onLike, onDelete, isOwner }) => {
                 variant="outline"
                 size="sm"
                 fullWidth
-                className="border-gray-200 hover:border-gold-500 hover:text-gold-500"
+                className="border-gray-200 hover:border-accent-500 hover:text-accent-500"
               >
                 <Edit2 className="w-4 h-4 me-2" />
                 {t('common.edit')}

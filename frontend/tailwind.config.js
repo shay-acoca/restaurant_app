@@ -1,47 +1,62 @@
 /** @type {import('tailwindcss').Config} */
+/*
+ * Flavors of Israel design tokens
+ *   cream     warm off-white surfaces
+ *   graphite  text and dark surfaces
+ *   accent    deep olive, the single accent colour (olive is an alias)
+ * Accent 600 on white and white on accent 600 both pass WCAG AA (> 4.5:1).
+ */
+const accent = {
+  50: '#f5f6ef',
+  100: '#e8ebdb',
+  200: '#d2d8b9',
+  300: '#b3bd8e',
+  400: '#919e66',
+  500: '#6f7d45',
+  600: '#556233',
+  700: '#434d29',
+  800: '#373f23',
+  900: '#2f351f',
+  950: '#181c0e',
+};
+
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
+        accent,
+        olive: accent,
         cream: {
-          50: '#fcfaf7',
-          100: '#faf8f5',
-          200: '#f5f0e8',
-          300: '#ede4d3',
-          400: '#e3d5bb',
-          500: '#d4c4a8',
+          50: '#fcfaf6',
+          100: '#f8f4ec',
+          200: '#f1eadc',
+          300: '#e6dbc6',
+          400: '#d8c9ab',
+          500: '#c4b18d',
         },
-        olive: {
-          50: '#f6f7f4',
-          100: '#e8ebe3',
-          200: '#d1d7c7',
-          300: '#b0baa1',
-          400: '#8d9a78',
-          500: '#6d7a5a',
-          600: '#556147',
-          700: '#444d3a',
+        graphite: {
+          50: '#f6f6f5',
+          100: '#e8e8e6',
+          200: '#d1d1cd',
+          300: '#a9a9a3',
+          400: '#7c7c75',
+          500: '#5c5c56',
+          600: '#46463f',
+          700: '#35352f',
+          800: '#262622',
+          900: '#1b1b18',
+          950: '#111110',
         },
-        gold: {
-          400: '#fbbf24',
-          500: '#D4AF37', // Updated to match the design's primary gold
-          600: '#d97706',
-          DEFAULT: '#D4AF37',
-        },
-        dark: {
-          900: '#1a1a1a', // Common dark background
-        },
-        coffee: {
-          900: '#2c1810',
-        }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+      },
+      boxShadow: {
+        soft: '0 1px 2px rgba(27,27,24,0.04), 0 8px 24px -12px rgba(27,27,24,0.18)',
+        lift: '0 2px 4px rgba(27,27,24,0.05), 0 24px 48px -20px rgba(27,27,24,0.35)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in',
@@ -49,10 +64,7 @@ export default {
         'scale-in': 'scaleIn 0.3s ease-out',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
+        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
         slideUp: {
           '0%': { transform: 'translateY(20px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
@@ -65,4 +77,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

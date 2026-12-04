@@ -132,7 +132,7 @@ const ExploreDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream-50 dark:bg-dark-900 py-20 px-4">
+      <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <SkeletonCard />
         </div>
@@ -153,13 +153,13 @@ const ExploreDetail = () => {
     post.likes?.includes(user?._id) || post.likes?.some((like) => like._id === user?._id);
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pb-20 pt-28">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pb-20 pt-28">
       {/* Navbar Placeholder / Back Button */}
       <div className="sticky top-20 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
         <div className="container-custom py-4">
           <Link
             to="/explore"
-            className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-gold-500 transition-colors"
+            className="inline-flex items-center text-gray-600 dark:text-gray-300 hover:text-accent-500 transition-colors"
           >
             <ArrowLeft className="w-5 h-5 ms-2 rtl:mr-2 rtl:ms-0 rtl:rotate-180" />
             {t('exploreDetail.back')}
@@ -192,7 +192,7 @@ const ExploreDetail = () => {
                 {/* Badges Overlay */}
                 <div className="absolute top-6 left-6 right-6 flex justify-between items-start">
                   {post.isKosher && (
-                    <span className="bg-gold-500/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-lg">
+                    <span className="bg-accent-500/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-lg">
                       {t('dishDetail.cacherout')}
                     </span>
                   )}
@@ -231,7 +231,7 @@ const ExploreDetail = () => {
 
                   <button
                     onClick={handleShare}
-                    className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gold-500 transition-colors"
+                    className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-accent-500 transition-colors"
                   >
                     <Share2 className="w-7 h-7" />
                   </button>
@@ -320,12 +320,12 @@ const ExploreDetail = () => {
                       onChange={(e) => setCommentText(e.target.value)}
                       placeholder={t('exploreDetail.commentPlaceholder')}
                       rows={1}
-                      className="w-full px-6 py-4 pr-12 bg-gray-50 dark:bg-gray-700/50 rounded-2xl border-none focus:ring-2 focus:ring-gold-500 text-gray-900 dark:text-white placeholder-gray-400 resize-none min-h-[60px]"
+                      className="w-full px-6 py-4 pr-12 bg-gray-50 dark:bg-gray-700/50 rounded-2xl border-none focus:ring-2 focus:ring-accent-500 text-gray-900 dark:text-white placeholder-gray-400 resize-none min-h-[60px]"
                     />
                     <button
                       type="submit"
                       disabled={!commentText.trim() || submittingComment}
-                      className="absolute right-3 bottom-3 p-2 bg-gold-500 text-white rounded-xl hover:bg-gold-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                      className="absolute right-3 bottom-3 p-2 bg-accent-500 text-white rounded-xl hover:bg-accent-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                     >
                       <Send className="w-4 h-4" />
                     </button>
@@ -399,7 +399,7 @@ const ExploreDetail = () => {
               className="sticky top-24 space-y-6"
             >
               <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-100 dark:border-gray-700 text-center">
-                <div className="w-24 h-24 mx-auto mb-4 p-1 rounded-full border-2 border-gold-500 border-dashed">
+                <div className="w-24 h-24 mx-auto mb-4 p-1 rounded-full border-2 border-accent-500 border-dashed">
                   <img
                     src={getImageUrl(post.userId.avatar)}
                     alt={post.userId.name}
@@ -425,14 +425,14 @@ const ExploreDetail = () => {
               </div>
 
               {/* Advertisement / Promo (Optional) */}
-              <div className="bg-gold-500 rounded-3xl p-8 text-white text-center shadow-lg relative overflow-hidden">
+              <div className="bg-accent-500 rounded-3xl p-8 text-white text-center shadow-lg relative overflow-hidden">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
                 <div className="relative z-10">
                   <h4 className="font-display font-bold text-2xl mb-2">
                     {t('exploreDetail.contest.title')}
                   </h4>
-                  <p className="text-gold-100 mb-4 text-sm">{t('exploreDetail.contest.text')}</p>
-                  <button className="px-6 py-2 bg-white text-gold-600 font-bold rounded-full text-sm hover:bg-gold-50 transition-colors">
+                  <p className="text-accent-100 mb-4 text-sm">{t('exploreDetail.contest.text')}</p>
+                  <button className="px-6 py-2 bg-white text-accent-600 font-bold rounded-full text-sm hover:bg-accent-50 transition-colors">
                     {t('exploreDetail.contest.button')}
                   </button>
                 </div>
