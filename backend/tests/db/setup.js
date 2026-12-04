@@ -21,7 +21,10 @@ const connectDB = async () => {
     memoryServer = await MongoMemoryServer.create();
     uri = memoryServer.getUri();
   }
-  await mongoose.connect(uri);
+  // Jest runs test files in parallel: give each file its own database, otherwise
+  // one file's clearDB() wipes the documents another file is using.
+  const dbName = `flavors-test-${process.env.JEST_WORKER_ID || 0}-${Date.now().toString(36)}`;
+  await mongoose.connect(uri, { dbName });
 };
 
 const closeDB = async () => {
