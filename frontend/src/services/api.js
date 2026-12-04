@@ -15,7 +15,8 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = useAuthStore.getState().token;
-  if (token) {
+  // Offline demo sessions have no server-side identity: never send them.
+  if (token && !token.startsWith('offline-')) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -24,11 +25,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Handle 401 unauthorized
-    if (error.response?.status === 401) {
+    // Expired or invalid session: sign out and send the user to the login page.
+    const { token } = useAuthStore.getState();
+    if (error.response?.status === 401 && token && !token.startsWith('offline-')) {
       useAuthStore.getState().logout();
       if (window.location.pathname !== '/login') {
-        window.location.href = '/login';
+        window.location.href = '/login?expired=1';
       }
     }
 
@@ -65,6 +67,11 @@ export const authAPI = {
   getUserLikes: () => api.get('/like/user'),
   forgotPassword: (email) => api.post('/users/forgot-password', { email }),
   resetPassword: (token, password) => api.post('/users/reset-password', { token, password }),
+};
+
+export const demoAPI = {
+  /** POST /api/demo/session → { token, user } for a shared demo account */
+  startSession: (role = 'user') => api.post('/demo/session', { role }),
 };
 
 export const usersAPI = {
