@@ -23,7 +23,8 @@ i18n
       escapeValue: false,
     },
     detection: {
-      order: ['queryString', 'cookie', 'localStorage', 'navigator', 'htmlTag', 'path', 'subdomain'],
+      // detector ids are case-sensitive: 'querystring' (not 'queryString') enables ?lng=he
+      order: ['querystring', 'localStorage', 'cookie', 'navigator', 'htmlTag'],
       caches: ['localStorage', 'cookie'],
     },
   });
