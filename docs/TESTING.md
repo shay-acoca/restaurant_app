@@ -7,9 +7,9 @@ Every number below comes from a real run on branch `improvement/portfolio-2026` 
 | Suite | Tool | Command | Result |
 |---|---|---|---|
 | Backend without database | Jest + Supertest | `cd backend && SKIP_DB_TESTS=true npm test` | **26 passed** (4 suites) |
-| Backend with MongoDB | Jest + Supertest | `cd backend && npm test` (uses `MONGODB_TEST_URI` or mongodb-memory-server) | **20 tests, not run locally**: the sandbox could not obtain a MongoDB binary. They run in GitHub Actions against `mongo:7`. |
+| Backend with MongoDB | Jest + Supertest | `cd backend && npm test` (uses `MONGODB_TEST_URI` or mongodb-memory-server) | **46 passed** in GitHub Actions against `mongo:7` ([run 47421490536](https://github.com/shay-acoca/restaurant_app/actions/runs/47421490536)), including the 20 database tests. Not run locally: the sandbox could not obtain a MongoDB binary. |
 | Frontend unit | Vitest + Testing Library | `cd frontend && npm run test:unit` | **21 passed** (4 files) |
-| End-to-end | Playwright (Chrome) | `cd frontend && npm run test:e2e` | **21 passed, 7 skipped** (width checks run in the desktop project only) |
+| End-to-end | Playwright (Chrome) | `cd frontend && npm run test:e2e` | **21 passed, 7 skipped** locally and in CI (width checks run in the desktop project only) |
 | Lint | ESLint + Prettier | `cd frontend && npm run lint` | 0 errors, 0 warnings |
 | Data | custom script | `cd frontend && npm run validate:data` | 0 errors, 15 warnings (menu coverage: some restaurants have no dishes) |
 | Build | Vite 8 | `cd frontend && npm run build` | OK |
@@ -70,7 +70,7 @@ Reading the numbers honestly:
 
 ## Not tested yet
 
-- MongoDB suites locally (CI only)
+- MongoDB suites locally (they run in CI). The first CI run caught a flaw in the test setup itself (parallel files sharing one database); fixed in `tests/db/setup.js`.
 - Cloudinary uploads (needs credentials)
 - Google Places import (needs an API key and billing)
 - Lighthouse on the deployed site, with photos

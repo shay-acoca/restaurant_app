@@ -215,9 +215,9 @@ erDiagram
 | Suite | Command | Result (this branch) |
 |---|---|---|
 | Backend, no database (API surface, validation, auth guards, CORS, env masking, catalog mapping) | `cd backend && SKIP_DB_TESTS=true npm test` | 26 passed |
-| Backend, MongoDB (auth flows, cards, authorization regressions) | `cd backend && npm test` | 20 tests, run in CI; not run locally (no MongoDB in the build environment) |
+| Backend, full suite with MongoDB (auth flows, cards, authorization regressions) | `cd backend && npm test` | 46 passed in GitHub Actions (MongoDB 7 service) |
 | Frontend unit (auth store, catalog, API client, protected route) | `cd frontend && npm run test:unit` | 21 passed |
-| End-to-end (Playwright, production build, API unreachable) | `cd frontend && npm run test:e2e` | 21 passed, 7 skipped (desktop-only width checks) |
+| End-to-end (Playwright, production build, API unreachable) | `cd frontend && npm run test:e2e` | 21 passed, 7 skipped (desktop-only width checks), locally and in CI |
 | Lint | `npm run lint` | 0 errors, 0 warnings |
 
 Lighthouse, measured locally on the production build (photos blocked by the network, so treat performance as indicative): mobile 82 / 100 / 96 / 100 and desktop 99 / 100 / 96 / 100 for Performance / Accessibility / Best Practices / SEO on the home page. Details and the other pages: [docs/TESTING.md](docs/TESTING.md).
