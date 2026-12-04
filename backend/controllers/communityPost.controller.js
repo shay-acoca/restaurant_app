@@ -1,10 +1,19 @@
 const CommunityPost = require('../models/CommunityPost');
+const mongoose = require('mongoose');
 const cloudinary = require('../config/cloudinary');
+const { pick, parsePagination, parseSort, queryString, paginationMeta } = require('../utils/http');
+
+// Author-editable fields. likes / comments / views / userId are server-managed.
+const POST_FIELDS = [
+  'title', 'description', 'image', 'imagePublicId', 'tags',
+  'dishType', 'isKosher', 'isVegetarian', 'isVegan', 'isPublished',
+];
+const SORTABLE = ['createdAt', 'views', 'title'];
 
 exports.createPost = async (req, res) => {
   try {
     const postData = {
-      ...req.body,
+      ...pick(req.body, POST_FIELDS),
       userId: req.userId
     };
     
@@ -24,30 +33,23 @@ exports.createPost = async (req, res) => {
 
 exports.getAllPosts = async (req, res) => {
   try {
-    const { page = 1, limit = 12, sort = '-createdAt', tag, dishType } = req.query;
-    
+    const pagination = parsePagination(req.query);
     const filter = { isPublished: true };
+    const tag = queryString(req.query.tag);
+    const dishType = queryString(req.query.dishType);
     if (tag) filter.tags = tag;
     if (dishType) filter.dishType = dishType;
-    
-    const skip = (page - 1) * limit;
-    
-    const posts = await CommunityPost.find(filter)
-      .populate('userId', 'name avatar')
-      .skip(skip)
-      .limit(parseInt(limit))
-      .sort(sort);
-    
-    const total = await CommunityPost.countDocuments(filter);
-    
-    res.json({
-      posts,
-      pagination: {
-        total,
-        page: parseInt(page),
-        pages: Math.ceil(total / limit)
-      }
-    });
+
+    const [posts, total] = await Promise.all([
+      CommunityPost.find(filter)
+        .populate('userId', 'name avatar')
+        .sort(parseSort(req.query.sort, SORTABLE))
+        .skip(pagination.skip)
+        .limit(pagination.limit),
+      CommunityPost.countDocuments(filter),
+    ]);
+
+    res.json({ posts, pagination: paginationMeta(total, pagination) });
   } catch (error) {
     res.status(500).json({ message: 'Error fetching posts', error: error.message });
   }
@@ -55,8 +57,11 @@ exports.getAllPosts = async (req, res) => {
 
 exports.getPostById = async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
     const post = await CommunityPost.findById(req.params.id)
-      .populate('userId', 'name avatar email')
+      .populate('userId', 'name avatar')
       .populate('likes', 'name avatar')
       .populate('comments.userId', 'name avatar');
     
@@ -64,8 +69,7 @@ exports.getPostById = async (req, res) => {
       return res.status(404).json({ message: 'Post not found' });
     }
     
-    post.views += 1;
-    await post.save();
+    await CommunityPost.updateOne({ _id: post._id }, { $inc: { views: 1 } });
     
     res.json({ post });
   } catch (error) {
@@ -87,7 +91,7 @@ exports.updatePost = async (req, res) => {
     
     const updatedPost = await CommunityPost.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      pick(req.body, POST_FIELDS),
       { new: true, runValidators: true }
     ).populate('userId', 'name avatar');
     
@@ -153,9 +157,11 @@ exports.likePost = async (req, res) => {
 
 exports.addComment = async (req, res) => {
   try {
-    const { text } = req.body;
-    
-    if (!text || text.trim().length === 0) {
+    // The frontend historically sent { content }; accept both field names.
+    const raw = req.body.text ?? req.body.content;
+    const text = typeof raw === 'string' ? raw : '';
+
+    if (text.trim().length === 0) {
       return res.status(400).json({ message: 'Comment text is required' });
     }
     
@@ -166,7 +172,7 @@ exports.addComment = async (req, res) => {
     
     post.comments.push({
       userId: req.userId,
-      text: text.trim()
+      text: text.trim().slice(0, 500)
     });
     
     await post.save();
@@ -199,7 +205,8 @@ exports.deleteComment = async (req, res) => {
       return res.status(403).json({ message: 'Not authorized to delete this comment' });
     }
     
-    comment.remove();
+    // Subdocument#remove() no longer exists in Mongoose 7+: it threw a TypeError (HTTP 500).
+    comment.deleteOne();
     await post.save();
     
     res.json({ message: 'Comment deleted successfully' });

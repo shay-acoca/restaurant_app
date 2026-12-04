@@ -8,7 +8,8 @@ exports.uploadImage = async (req, res) => {
     }
 
     const result = await uploadBuffer(req.file.buffer, {
-      folder: 'flavors-of-israel',
+      // One folder per user: deleteImage can then verify ownership from the public id.
+      folder: `flavors-of-israel/users/${req.userId}`,
       transformation: [
         { width: 1200, height: 800, crop: 'limit' },
         { quality: 'auto' },
@@ -22,18 +23,23 @@ exports.uploadImage = async (req, res) => {
       publicId: result.public_id
     });
   } catch (error) {
-    res.status(500).json({ message: 'Error uploading image', error: error.message });
+    res.status(500).json({ message: 'Error uploading image' });
   }
 };
 
 exports.deleteImage = async (req, res) => {
   try {
     const { publicId } = req.body;
-    
-    if (!publicId) {
+
+    if (typeof publicId !== 'string' || !publicId) {
       return res.status(400).json({ message: 'Public ID is required' });
     }
-    
+    // Previously any signed-in user could delete any Cloudinary asset by id.
+    const ownFolder = `flavors-of-israel/users/${req.userId}/`;
+    if (!publicId.startsWith(ownFolder) && !req.user.isAdmin) {
+      return res.status(403).json({ message: 'You can only delete your own uploads' });
+    }
+
     await cloudinary.uploader.destroy(publicId);
     
     res.json({ message: 'Image deleted successfully' });

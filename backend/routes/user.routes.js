@@ -4,12 +4,24 @@ const userController = require('../controllers/user.controller');
 const { auth, isAdmin } = require('../middleware/auth');
 const { validateRegister, validateLogin } = require('../middleware/validation');
 const upload = require('../middleware/upload');
+const rateLimit = require('express-rate-limit');
+
+// Brute-force protection on credential endpoints (per IP), on top of the
+// per-account lockout in the User model.
+const credentialLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test',
+  message: { message: 'Too many attempts, please try again in 15 minutes.' },
+});
 
 // Public routes
-router.post('/', validateRegister, userController.register);
-router.post('/login', validateLogin, userController.login);
-router.post('/forgot-password', userController.forgotPassword);
-router.post('/reset-password', userController.resetPassword);
+router.post('/', credentialLimiter, validateRegister, userController.register);
+router.post('/login', credentialLimiter, validateLogin, userController.login);
+router.post('/forgot-password', credentialLimiter, userController.forgotPassword);
+router.post('/reset-password', credentialLimiter, userController.resetPassword);
 
 // Protected: own profile (specific routes BEFORE /:id)
 router.get('/profile', auth, userController.getMe);

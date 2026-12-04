@@ -52,7 +52,16 @@ const cards = [
   }
 ];
 
+/**
+ * LOCAL DEVELOPMENT ONLY: wipes users and cards, then creates three accounts
+ * with a known password (including an admin). It refuses to run in production;
+ * use `npm run seed:demo` for the public demo environment.
+ */
 const seedDB = async () => {
+  if (process.env.NODE_ENV === 'production' || process.env.ALLOW_DEV_SEED !== 'true') {
+    console.error('Refusing to run: set NODE_ENV=development and ALLOW_DEV_SEED=true (local database only).');
+    process.exit(1);
+  }
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('✅ Connected to MongoDB');

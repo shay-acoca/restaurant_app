@@ -57,10 +57,29 @@ const userSchema = new mongoose.Schema({
   },
   resetPasswordExpire: {
     type: Date
+  },
+  // Shared public demo accounts: cannot change credentials or be deleted.
+  isDemo: {
+    type: Boolean,
+    default: false
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: {
+    transform(doc, ret) {
+      delete ret.password;
+      delete ret.resetPasswordToken;
+      delete ret.resetPasswordExpire;
+      delete ret.loginAttempts;
+      delete ret.lockUntil;
+      delete ret.__v;
+      return ret;
+    }
+  }
 });
+
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCK_DURATION_MS = 15 * 60 * 1000;
 
 userSchema.pre('save', async function(next) {
   if (!this.isModified('password')) return next();
@@ -87,10 +106,10 @@ userSchema.methods.incLoginAttempts = function() {
   }
   
   const updates = { $inc: { loginAttempts: 1 } };
-  const needsLock = this.loginAttempts + 1 >= 3;
-  
+  const needsLock = this.loginAttempts + 1 >= MAX_LOGIN_ATTEMPTS;
+
   if (needsLock) {
-    updates.$set = { lockUntil: Date.now() + 24 * 60 * 60 * 1000 };
+    updates.$set = { lockUntil: Date.now() + LOCK_DURATION_MS };
   }
   
   return this.updateOne(updates);
@@ -104,3 +123,5 @@ userSchema.methods.resetLoginAttempts = function() {
 };
 
 module.exports = mongoose.model('User', userSchema);
+module.exports.MAX_LOGIN_ATTEMPTS = MAX_LOGIN_ATTEMPTS;
+module.exports.LOCK_DURATION_MS = LOCK_DURATION_MS;
