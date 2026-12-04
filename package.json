@@ -1,12 +1,19 @@
 {
-  "name": "flavors-of-israel-root",
-  "version": "1.0.0",
+  "name": "flavors-of-israel",
+  "private": true,
+  "description": "Restaurant and dish guide for Israel: React SPA + Express/MongoDB API",
   "scripts": {
-    "build": "cd frontend && npm install && npm run build",
-    "dev": "cd frontend && npm run dev",
-    "lint": "cd frontend && npm run lint",
-    "test:unit": "cd frontend && npm run test:unit",
-    "test:e2e": "cd frontend && npm run test:e2e",
-    "validate:data": "cd frontend && npm run validate:data"
+    "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "test": "npm --prefix backend test && npm --prefix frontend run test:unit",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm --prefix frontend run build",
+    "seed:demo": "npm --prefix backend run seed:demo",
+    "screenshots": "node frontend/scripts/capture-screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
