@@ -3,7 +3,7 @@
  * Progressive city-based restaurant import to avoid quota/cost explosion
  */
 
-export const ISRAEL_CITY_IMPORT_PLAN = [
+const ISRAEL_CITY_IMPORT_PLAN = [
   {
     city: "Tel Aviv",
     queries: [
@@ -109,3 +109,5 @@ export const ISRAEL_CITY_IMPORT_PLAN = [
     ]
   }
 ];
+
+module.exports = { ISRAEL_CITY_IMPORT_PLAN };

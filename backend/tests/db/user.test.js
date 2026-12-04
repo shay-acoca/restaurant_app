@@ -1,15 +1,18 @@
 const request = require('supertest');
-const app = require('../server');
-const { connectDB, closeDB, clearDB } = require('./setup');
-const User = require('../models/User');
+const { createApp } = require('../../app');
+const { connectDB, closeDB, clearDB, describeDb } = require('./setup');
+
+const app = createApp();
+const User = require('../../models/User');
 
 jest.setTimeout(30000); // Increase timeout to 30 seconds
 
-beforeAll(async () => await connectDB());
-afterEach(async () => await clearDB());
-afterAll(async () => await closeDB());
 
-describe('User Routes', () => {
+describeDb('User Routes', () => {
+  beforeAll(async () => await connectDB());
+  afterEach(async () => await clearDB());
+  afterAll(async () => await closeDB());
+
   const userPayload = {
     name: 'Test User',
     email: 'test@example.com',

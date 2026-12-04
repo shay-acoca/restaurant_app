@@ -1,16 +1,19 @@
 const request = require('supertest');
-const app = require('../server');
-const { connectDB, closeDB, clearDB } = require('./setup');
-const User = require('../models/User');
-const Card = require('../models/Card');
+const { createApp } = require('../../app');
+const { connectDB, closeDB, clearDB, describeDb } = require('./setup');
+
+const app = createApp();
+const User = require('../../models/User');
+const Card = require('../../models/Card');
 
 jest.setTimeout(30000); // Increase timeout to 30 seconds
 
-beforeAll(async () => await connectDB());
-afterEach(async () => await clearDB());
-afterAll(async () => await closeDB());
 
-describe('Card Routes', () => {
+describeDb('Card Routes', () => {
+  beforeAll(async () => await connectDB());
+  afterEach(async () => await clearDB());
+  afterAll(async () => await closeDB());
+
   let userToken;
   let businessToken;
   let businessUserId;
