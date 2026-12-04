@@ -75,6 +75,7 @@ function createApp() {
   });
 
   app.use('/api/users', require('./routes/user.routes'));
+  app.use('/api/demo', require('./routes/demo.routes'));
   app.use('/api/cards', require('./routes/card.routes'));
   app.use('/api/restaurants', require('./routes/restaurant.routes'));
   app.use('/api/dishes', require('./routes/dish.routes'));

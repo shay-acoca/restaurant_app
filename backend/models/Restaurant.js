@@ -9,6 +9,12 @@ const restaurantSchema = new mongoose.Schema({
     minlength: 2,
     maxlength: 100
   },
+  // URL-friendly identifier, shared by the API and the offline catalog.
+  slug: {
+    type: String,
+    trim: true,
+    lowercase: true
+  },
   description: {
     type: String,
     required: [true, 'Description is required'],
@@ -104,6 +110,20 @@ const restaurantSchema = new mongoose.Schema({
     type: String,
     trim: true
   },
+  tags: [{
+    type: String,
+    trim: true
+  }],
+  // Illustrative score shipped with the demo catalog (not collected from users).
+  demoRating: {
+    average: { type: Number, min: 0, max: 5 },
+    count: { type: Number, min: 0 }
+  },
+  // True for documents created by the demo seed: the UI labels them as demo data.
+  isDemoData: {
+    type: Boolean,
+    default: false
+  },
   reservationAvailable: {
     type: Boolean,
     default: false
@@ -128,7 +148,8 @@ const restaurantSchema = new mongoose.Schema({
 });
 
 restaurantSchema.index({ googlePlaceId: 1 }, { unique: true, sparse: true });
-restaurantSchema.index({ city: 1, kosherLevel: 1 });
+restaurantSchema.index({ slug: 1 }, { unique: true, sparse: true });
+restaurantSchema.index({ isActive: 1, status: 1, city: 1 });
 restaurantSchema.index({ source: 1 });
 
 module.exports = mongoose.model('Restaurant', restaurantSchema);
