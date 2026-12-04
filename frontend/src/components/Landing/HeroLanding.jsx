@@ -53,14 +53,10 @@ export default function HeroLanding() {
           >
             {t('showcase.heroEyebrow')}
           </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05 }}
-            className="font-display text-[2.6rem] leading-[1.05] tracking-tight text-graphite-900 sm:text-6xl lg:text-[4.25rem]"
-          >
+          {/* The headline is the LCP element: render it immediately, no entrance animation. */}
+          <h1 className="font-display text-[2.6rem] leading-[1.05] tracking-tight text-graphite-900 sm:text-6xl lg:text-[4.25rem]">
             {t('showcase.heroTitle')}
-          </motion.h1>
+          </h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

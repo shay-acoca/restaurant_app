@@ -10,13 +10,14 @@ import { useFavoritesStore } from '../../store/favoritesStore';
  * Restaurant card used on the landing page, the list and favorites.
  * Kashrut is shown only when the place is kosher ("None" is not a badge).
  */
-export default function RestaurantCard({ restaurant, priority = false }) {
+export default function RestaurantCard({ restaurant, priority = false, headingLevel = 3 }) {
   const { t, i18n } = useTranslation();
   const isFavorite = useFavoritesStore((s) => s.restaurants.includes(restaurant.id));
   const toggle = useFavoritesStore((s) => s.toggle);
   const kosher =
     restaurant.cacherout && restaurant.cacherout !== 'None' ? restaurant.cacherout : null;
   const description = localizeValue(restaurant.description, i18n.language);
+  const Heading = `h${headingLevel}`;
 
   return (
     <TiltCard className="group rounded-2xl">
@@ -60,14 +61,14 @@ export default function RestaurantCard({ restaurant, priority = false }) {
 
         <div className="flex flex-1 flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display text-xl leading-tight text-graphite-900">
+            <Heading className="font-display text-xl leading-tight text-graphite-900">
               <Link
                 to={`/restaurants/${restaurant.id}`}
                 className="after:absolute after:inset-0 focus:outline-none focus-visible:underline"
               >
                 {restaurant.name}
               </Link>
-            </h3>
+            </Heading>
             {restaurant.rating?.average > 0 && (
               <span
                 className="flex shrink-0 items-center gap-1 rounded-full bg-cream-100 px-2 py-0.5 text-sm font-semibold text-graphite-800"

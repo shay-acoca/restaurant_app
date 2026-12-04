@@ -254,7 +254,7 @@ const RestaurantDetail = () => {
                   type="button"
                   onClick={() => setReservationOpen(true)}
                   aria-label={`${t('restaurantDetail.cta.reserve')} ${localizeValue(restaurant.name, i18n.language)}`}
-                  className="flex items-center justify-center gap-2 w-full py-4 border-2 border-accent-500 text-accent-500 hover:bg-accent-500 hover:text-white font-bold rounded-full transition-all"
+                  className="flex items-center justify-center gap-2 w-full py-4 border-2 border-accent-600 text-accent-700 hover:bg-accent-600 hover:text-white font-bold rounded-full transition-all"
                 >
                   <Calendar className="w-5 h-5" />
                   {t('restaurantDetail.cta.reserve')}

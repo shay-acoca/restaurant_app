@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
+// Self-hosted fonts (no render-blocking third-party stylesheet)
+import './styles/fonts.css';
 import './index.css';
 import './i18n/config';
 import { useAuthStore } from './store/authStore';

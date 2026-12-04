@@ -4,7 +4,7 @@
  *   cream     warm off-white surfaces
  *   graphite  text and dark surfaces
  *   accent    deep olive, the single accent colour (olive is an alias)
- * Accent 600 on white and white on accent 600 both pass WCAG AA (> 4.5:1).
+ * Accent 500-950 on white (and white on them) pass WCAG AA for body text (>= 4.5:1).
  */
 const accent = {
   50: '#f5f6ef',
@@ -12,7 +12,7 @@ const accent = {
   200: '#d2d8b9',
   300: '#b3bd8e',
   400: '#919e66',
-  500: '#6f7d45',
+  500: '#65733d', // 5.2:1 on white, usable for small text
   600: '#556233',
   700: '#434d29',
   800: '#373f23',
@@ -41,7 +41,7 @@ export default {
           100: '#e8e8e6',
           200: '#d1d1cd',
           300: '#a9a9a3',
-          400: '#7c7c75',
+          400: '#6d6d66', // 4.9:1 on white (was 4.2:1)
           500: '#5c5c56',
           600: '#46463f',
           700: '#35352f',
@@ -51,7 +51,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
         display: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       boxShadow: {
