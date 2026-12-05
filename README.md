@@ -6,7 +6,7 @@ A restaurant and dish guide for Israel: search by city, cuisine and kashrut, ope
 
 | | URL | Status |
 |---|---|---|
-| Web app | https://restaurant-app-projet-607a8e5b.vercel.app | Not yet redeployed from this branch, and Vercel Authentication must be turned off for public access (see [Deployment](#deployment)) |
+| Web app | https://flavors-of-israel.onrender.com | Render static site (see [Deployment](#deployment)) |
 | API | https://restaurant-app-wm0p.onrender.com/api/health | Render free tier: the first request after a pause can take 30–60 s |
 
 Open the app and press **Explore live demo**: you are signed in with a shared demo account in one click. If the API is still waking up, the app opens a clearly labelled offline demo instead.
@@ -243,7 +243,9 @@ Lighthouse, measured locally on the production build (photos blocked by the netw
 
 **API (Render).** `render.yaml` describes the service (`rootDir: backend`, `npm ci`, health check `/api/health`). Set `MONGODB_URI`, `CLIENT_URL` (the Vercel URL), `DEMO_MODE=true` and optionally `CORS_ORIGIN_PATTERN`. The demo data is seeded automatically on start.
 
-**Web (Vercel).** Root directory `frontend`, framework Vite, `VITE_API_URL=https://<render-service>.onrender.com/api`. `frontend/vercel.json` handles SPA rewrites, caching and security headers. For a public portfolio link, disable *Vercel Authentication* in Settings → Deployment Protection.
+**Web (Render static site).** Build command `cd frontend && npm ci && npm run build:static`, publish directory `frontend/dist`, env `VITE_API_URL=https://<render-service>.onrender.com/api`. `build:static` writes an `index.html` for every public route (with its own title and description) plus `404.html`, so deep links work without a host rewrite rule. Add the site's URL to the API's `CLIENT_URL`.
+
+**Web (Vercel, alternative).** Root directory `frontend`, framework Vite, same `VITE_API_URL`; `frontend/vercel.json` handles SPA rewrites, caching and security headers. The project was moved off Vercel because the Vercel team hosting it is suspended.
 
 **CI.** `.github/workflows/ci.yml` runs the backend suite against a MongoDB 7 service, then lint, unit tests, data validation, build and Playwright.
 
