@@ -119,13 +119,22 @@ export default function UserDashboard() {
 
         {user?.isBusiness && (
           <section className="mt-14" aria-labelledby="owned-title">
-            <h2
-              id="owned-title"
-              className="flex items-center gap-2 font-display text-2xl text-graphite-900"
-            >
-              <Store className="h-5 w-5 text-accent-700" aria-hidden="true" />{' '}
-              {t('space.myRestaurants')}
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2
+                id="owned-title"
+                className="flex items-center gap-2 font-display text-2xl text-graphite-900"
+              >
+                <Store className="h-5 w-5 text-accent-700" aria-hidden="true" />{' '}
+                {t('space.myRestaurants')}
+              </h2>
+              <Link
+                to="/my-restaurants"
+                className="inline-flex items-center gap-2 rounded-full bg-graphite-900 px-4 py-2 text-sm font-semibold text-white hover:bg-graphite-800"
+              >
+                {t('space.manage')}{' '}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </div>
             {offline || owned === null ? (
               <>
                 <p className="mt-3 max-w-3xl text-sm text-graphite-500">

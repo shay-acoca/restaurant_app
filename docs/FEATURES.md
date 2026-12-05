@@ -18,11 +18,13 @@ Status legend: **Done** = implemented and covered by tests; **API only** = endpo
 | | Password reset by e-mail | API only (token returned in non-production, no e-mail sent) | `user.controller.js` |
 | Demo | Explore live demo (explorer, restaurant owner) | Done | `components/Demo/DemoLauncher.jsx`, `/api/demo/session` |
 | | Offline demo session, labelled | Done | `startDemo()` |
-| | Nightly reset of demo data | Done (needs `DEMO_MONGODB_URI` secret) | `.github/workflows/demo-reset.yml` |
+| | Automatic seed and daily reset of demo data | Done | `lib/demoSeed.js` (`ensureDemoData` at start-up) |
 | Personal | Favorites (restaurants, dishes), no account needed | Done | `store/favoritesStore.js` |
 | | Personal space with real figures and owned restaurants | Done | `pages/UserDashboard.jsx` |
 | | Reservations | Simulated in the browser, labelled | `components/Reservations/ReservationModal.jsx` |
-| Business | Submit / edit / delete restaurants and dishes | API only | `/api/restaurants`, `/api/dishes` |
+| Business | Submit / edit / delete restaurants, add / remove dishes | Done | `pages/OwnerRestaurants.jsx`, `/api/restaurants`, `/api/dishes` |
+| | Unapproved restaurants and their dishes stay private | Done | `visibleRestaurantFilter()` in `dish.controller.js` |
+| | Demo guards: catalog read-only, 5 restaurants / 20 dishes | Done | `config/demoLimits.js` |
 | Admin | Moderation queue, approve / reject | API only | `/api/admin` |
 | Community | Posts, comments, likes | API only | `/api/community-posts` |
 | Recipes | Recipe books and recipes | API only | `/api/recipe-books`, `/api/recipes` |

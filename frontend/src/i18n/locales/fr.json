@@ -1197,7 +1197,8 @@
     },
     "shortcuts": "Raccourcis",
     "browse": "Parcourir les restaurants",
-    "noRestaurants": "Aucun restaurant pour le moment."
+    "noRestaurants": "Aucun restaurant pour le moment.",
+    "manage": "Gérer mes restaurants"
   },
   "caseStudy": {
     "eyebrow": "Étude de cas",
@@ -1254,5 +1255,48 @@
       "Certains lieux sont réels, d’autres fictifs ; notes, prix et horaires sont indicatifs."
     ],
     "source": "Code source sur GitHub"
+  },
+  "owner": {
+    "title": "Gérer mes restaurants",
+    "subtitle": "Proposez un restaurant, modifiez-le et gérez sa carte. Les nouveaux restaurants restent privés jusqu’à leur validation par un administrateur.",
+    "demoNote": "Démo partagée : les restaurants du catalogue sont en lecture seule, vos ajouts sont supprimés chaque nuit (limite 5 restaurants, 20 plats).",
+    "offline": "La gestion des restaurants nécessite l’API en ligne. Le serveur se réveille peut-être : attendez une minute puis relancez la démo.",
+    "retry": "Relancer la démo en ligne",
+    "new": "Nouveau restaurant",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "readOnly": "Catalogue (lecture seule en démo)",
+    "dishes": "Carte",
+    "noDishes": "Aucun plat pour le moment.",
+    "addDish": "Ajouter un plat",
+    "view": "Voir la page",
+    "empty": "Vous n’avez pas encore de restaurant.",
+    "created": "Restaurant envoyé pour validation",
+    "updated": "Modifications enregistrées",
+    "deleted": "Supprimé",
+    "dishAdded": "Plat ajouté",
+    "confirmDelete": "Supprimer cet élément ? Cette action est définitive.",
+    "fields": {
+      "name": "Nom",
+      "city": "Ville",
+      "address": "Adresse",
+      "cuisineType": "Cuisine",
+      "kosherLevel": "Cacherout",
+      "priceRange": "Gamme de prix",
+      "description": "Description",
+      "coverImage": "URL de l’image de couverture (facultatif)",
+      "title": "Nom du plat",
+      "price": "Prix (₪)",
+      "category": "Catégorie"
+    },
+    "errors": {
+      "required": "Obligatoire",
+      "min": "Au moins {{count}} caractères",
+      "url": "Saisissez une URL complète (https://…)",
+      "price": "Saisissez un prix positif"
+    }
   }
 }

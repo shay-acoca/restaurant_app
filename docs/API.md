@@ -79,12 +79,15 @@ curl "$API/restaurants?city=Jerusalem&q=market&limit=3"
 
 | Method | Route | Access | Notes |
 |---|---|---|---|
-| GET | `/dishes` | public | Active only. Query: `category`, `season`, `region`, `restaurantId`, `sort` (`price`, `-price`, `title`, `createdAt`), `page`, `limit` (≤ 60). |
+| GET | `/dishes` | public | Active dishes of approved restaurants (owners also see their pending ones). Query: `category`, `season`, `region`, `restaurantId`, `sort` (`price`, `-price`, `title`, `createdAt`), `page`, `limit` (≤ 60). |
 | GET | `/dishes/:id` | public | |
 | POST | `/dishes` | business, owner of `restaurantId` | |
 | PUT | `/dishes/:id` | owner of the dish's restaurant or admin | Moving a dish requires owning the target restaurant too. |
 | DELETE | `/dishes/:id` | owner of the dish's restaurant or admin | Soft delete. |
 | POST | `/dishes/:id/like` | user | Toggle; also updates `user.likedDishes`. |
+
+### Demo accounts
+Demo accounts receive `403` when they try to modify catalog content (`isDemoData`), and `429` beyond 5 restaurants or 20 dishes. Everything they create is removed at the next daily reset.
 
 ## Moderation (admin)
 

@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Store,
   User,
   X,
 } from 'lucide-react';
@@ -66,6 +67,7 @@ export default function Navbar() {
 
   const userLinks = [
     { to: '/user-dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
+    ...(user?.isBusiness ? [{ to: '/my-restaurants', label: t('space.manage'), icon: Store }] : []),
     { to: '/favorites', label: t('nav.favorites'), icon: Heart },
     { to: '/reservations', label: t('reservations.pageTitle'), icon: Calendar },
     { to: '/profile', label: t('nav.profile'), icon: User },

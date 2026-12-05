@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
 import LoadingSpinner from './components/UI/LoadingSpinner';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
@@ -21,6 +21,7 @@ const AboutProject = lazy(() => import('./pages/AboutProject'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Unauthorized = lazy(() => import('./pages/Unauthorized'));
 const FeatureUnavailable = lazy(() => import('./pages/FeatureUnavailable'));
+const OwnerRestaurants = lazy(() => import('./pages/OwnerRestaurants'));
 const UserDashboard = lazy(() => import('./pages/UserDashboard'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Favorites = lazy(() => import('./pages/Favorites'));
@@ -88,13 +89,14 @@ function App() {
 
             {/* Business Dashboard */}
             <Route
-              path="dashboard"
+              path="my-restaurants"
               element={
                 <ProtectedRoute requireBusiness>
-                  <FeatureUnavailable />
+                  <OwnerRestaurants />
                 </ProtectedRoute>
               }
             />
+            <Route path="dashboard" element={<Navigate to="/my-restaurants" replace />} />
             <Route
               path="dashboard/*"
               element={

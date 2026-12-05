@@ -28,6 +28,9 @@ Work done with AI assistance (Claude), reviewed commit by commit. See `INTERVIEW
 - Production dependencies: 9 vulnerabilities (2 critical) → 1 moderate
 
 ### Added
+- Restaurant owner workspace (`/my-restaurants`): create, edit, delete restaurants; add and remove dishes
+- Automatic demo seed at API start-up and daily reset (no stored database credentials needed)
+- Demo guards: catalog read-only for demo accounts, creation limits; dishes of unapproved restaurants are private
 - MongoDB-backed catalog (40 restaurants, 60 dishes) seeded from the frontend dataset; slugs; search and filters on the API
 - Moderation flow: new restaurants are pending until approved
 - Explore live demo: `POST /api/demo/session`, shared demo accounts, nightly reset workflow, offline demo fallback

@@ -1228,7 +1228,8 @@
     },
     "shortcuts": "Shortcuts",
     "browse": "Browse restaurants",
-    "noRestaurants": "No restaurant yet."
+    "noRestaurants": "No restaurant yet.",
+    "manage": "Manage my restaurants"
   },
   "caseStudy": {
     "eyebrow": "Case study",
@@ -1285,5 +1286,48 @@
       "Some venues are real, others fictional; scores, prices and hours are illustrative."
     ],
     "source": "Source code on GitHub"
+  },
+  "owner": {
+    "title": "Manage my restaurants",
+    "subtitle": "Submit a restaurant, edit it and manage its menu. New restaurants stay private until an administrator approves them.",
+    "demoNote": "Shared demo: catalog restaurants are read-only, your additions are removed every night (limit 5 restaurants, 20 dishes).",
+    "offline": "Managing restaurants needs the live API. The server may be waking up: wait a minute, then start the demo again.",
+    "retry": "Restart the live demo",
+    "new": "New restaurant",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "readOnly": "Catalog (read-only in the demo)",
+    "dishes": "Menu",
+    "noDishes": "No dish yet.",
+    "addDish": "Add a dish",
+    "view": "View page",
+    "empty": "You have no restaurant yet.",
+    "created": "Restaurant submitted for review",
+    "updated": "Changes saved",
+    "deleted": "Deleted",
+    "dishAdded": "Dish added",
+    "confirmDelete": "Delete this item? This cannot be undone.",
+    "fields": {
+      "name": "Name",
+      "city": "City",
+      "address": "Address",
+      "cuisineType": "Cuisine",
+      "kosherLevel": "Kashrut",
+      "priceRange": "Price range",
+      "description": "Description",
+      "coverImage": "Cover image URL (optional)",
+      "title": "Dish name",
+      "price": "Price (₪)",
+      "category": "Category"
+    },
+    "errors": {
+      "required": "Required",
+      "min": "At least {{count}} characters",
+      "url": "Enter a full URL (https://…)",
+      "price": "Enter a price of 0 or more"
+    }
   }
 }

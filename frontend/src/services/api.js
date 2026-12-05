@@ -102,14 +102,9 @@ export const likeAPI = {
 export const restaurantAPI = {
   getAll: (params) => api.get('/restaurants', { params }),
   getById: (id) => api.get(`/restaurants/${id}`),
-  create: (data) =>
-    api.post('/restaurants', data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
-  update: (id, data) =>
-    api.put(`/restaurants/${id}`, data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
+  // JSON bodies: these routes validate with Joi and do not accept multipart.
+  create: (data) => api.post('/restaurants', data),
+  update: (id, data) => api.put(`/restaurants/${id}`, data),
   delete: (id) => api.delete(`/restaurants/${id}`),
   getMyRestaurants: () => api.get('/restaurants/my-restaurants'),
 };
@@ -117,14 +112,8 @@ export const restaurantAPI = {
 export const dishAPI = {
   getAll: (params) => api.get('/dishes', { params }),
   getById: (id) => api.get(`/dishes/${id}`),
-  create: (data) =>
-    api.post('/dishes', data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
-  update: (id, data) =>
-    api.put(`/dishes/${id}`, data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
+  create: (data) => api.post('/dishes', data),
+  update: (id, data) => api.put(`/dishes/${id}`, data),
   delete: (id) => api.delete(`/dishes/${id}`),
   like: (id) => api.post(`/dishes/${id}/like`),
 };

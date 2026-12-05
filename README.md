@@ -36,12 +36,13 @@ Implemented and tested:
 - **Accounts**: register, log in, log out, profile; JWT authentication, roles (user / business / admin)
 - **Explore live demo**: one-click session on a shared demo account (explorer or restaurant owner)
 - **Personal space** with real figures only (favorites, simulated reservations, owned restaurants with moderation status)
+- **Restaurant owner workspace**: submit, edit and delete restaurants, add and remove dishes; new restaurants and their dishes stay private until approved
 - **Simulated reservations**, clearly labelled: nothing is sent to a restaurant
 - **Three languages**: English, French and Hebrew with right-to-left layout
 - **Accessibility**: skip link, keyboard menus, visible focus, WCAG AA contrast, `prefers-reduced-motion`
 - **Motion**: two-plane scroll parallax, 3D pointer tilt, perspective transitions; disabled on touch screens and with reduced motion
 
-API only (endpoints exist and are protected, no finished UI yet): restaurant and dish management for business accounts, admin moderation, recipes, community posts, Google Places import. See [Current Limitations](#current-limitations).
+API only (endpoints exist and are protected, no finished UI yet): admin moderation, recipes, community posts, Google Places import. See [Current Limitations](#current-limitations).
 
 ## Tech Stack
 
@@ -152,7 +153,8 @@ Secrets are never committed; the startup log masks secrets and the credentials i
 
 ## Demo Mode
 
-- `npm run seed:demo` (also run nightly by `.github/workflows/demo-reset.yml`) loads the catalog and recreates two shared accounts: **Demo Explorer** (user) and **Demo Restaurant Owner** (business, owns two catalog restaurants and one submission waiting for moderation). There is no demo administrator.
+- With `DEMO_MODE=true`, the API seeds the demo on its first start and resets it at start-up once a day (`lib/demoSeed.js`; a free Render instance restarts after sleeping). `npm run seed:demo` forces a reset. It loads the catalog and recreates two shared accounts: **Demo Explorer** (user) and **Demo Restaurant Owner** (business, owns two catalog restaurants and one submission waiting for moderation). There is no demo administrator.
+- In the owner workspace, catalog restaurants and dishes are read-only for demo accounts; demo owners can create up to 5 restaurants and 20 dishes, which stay private (pending) and are removed at the next reset.
 - **Explore live demo** calls `POST /api/demo/session`, which returns a 2-hour token. It is rate limited (20 sessions / 15 min / IP) and only enabled with `DEMO_MODE=true`.
 - Demo accounts cannot change their e-mail or password, request a reset or be deleted. Content they create is removed at the next reset.
 - If the API does not answer, the app starts an **offline demo**: labelled in the header, never sent to the API, no admin rights. Favorites and simulated reservations still work in the browser.
@@ -239,7 +241,7 @@ Lighthouse, measured locally on the production build (photos blocked by the netw
 
 ## Deployment
 
-**API (Render).** `render.yaml` describes the service (`rootDir: backend`, `npm ci`, health check `/api/health`). Set `MONGODB_URI`, `CLIENT_URL` (the Vercel URL) and optionally `CORS_ORIGIN_PATTERN`, then run `npm run seed:demo` once (locally with the production `MONGODB_URI`, or through the *Reset demo data* workflow with the `DEMO_MONGODB_URI` secret).
+**API (Render).** `render.yaml` describes the service (`rootDir: backend`, `npm ci`, health check `/api/health`). Set `MONGODB_URI`, `CLIENT_URL` (the Vercel URL), `DEMO_MODE=true` and optionally `CORS_ORIGIN_PATTERN`. The demo data is seeded automatically on start.
 
 **Web (Vercel).** Root directory `frontend`, framework Vite, `VITE_API_URL=https://<render-service>.onrender.com/api`. `frontend/vercel.json` handles SPA rewrites, caching and security headers. For a public portfolio link, disable *Vercel Authentication* in Settings → Deployment Protection.
 
@@ -247,7 +249,7 @@ Lighthouse, measured locally on the production build (photos blocked by the netw
 
 ## Current Limitations
 
-- Business dashboard (restaurant and dish forms), admin console, recipes and community posts: API ready, UI not finished.
+- Admin console, recipes and community posts: API ready, UI not finished.
 - Reservations are simulated in the browser.
 - Favorites are stored per browser.
 - Some catalog venues are fictional; scores, prices, hours and menus are illustrative.
