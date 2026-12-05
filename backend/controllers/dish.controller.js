@@ -3,6 +3,7 @@ const Dish = require('../models/Dish');
 const Restaurant = require('../models/Restaurant');
 const User = require('../models/User');
 const { pick, parsePagination, parseSort, queryString, paginationMeta } = require('../utils/http');
+const { DEMO_LIMITS, READ_ONLY_MESSAGE, isDemoCatalogEdit } = require('../config/demoLimits');
 
 const DISH_FIELDS = [
   'title', 'description', 'price', 'season', 'region', 'image',
@@ -11,6 +12,18 @@ const DISH_FIELDS = [
 const SORTABLE = ['createdAt', 'price', 'title'];
 
 /** True when the authenticated user owns the restaurant (or is an admin). */
+/**
+ * Dishes are public only when their restaurant is approved and active.
+ * Owners (and admins) also see the dishes of their pending restaurants.
+ */
+async function visibleRestaurantFilter(user) {
+  const approved = await Restaurant.find({ isActive: true, status: 'approved' }).distinct('_id');
+  if (!user) return { $in: approved };
+  if (user.isAdmin) return null;
+  const own = await Restaurant.find({ ownerId: user._id, isActive: true }).distinct('_id');
+  return { $in: [...approved, ...own] };
+}
+
 async function canManageRestaurant(restaurantId, user) {
   if (user.isAdmin) return true;
   if (!mongoose.isValidObjectId(restaurantId)) return false;
@@ -30,6 +43,16 @@ exports.createDish = async (req, res) => {
     if (!(await canManageRestaurant(restaurant._id, req.user))) {
       return res.status(403).json({ message: 'Not authorized to add dishes to this restaurant' });
     }
+    if (isDemoCatalogEdit(req.user, restaurant)) {
+      return res.status(403).json({ message: READ_ONLY_MESSAGE });
+    }
+    if (req.user.isDemo) {
+      const own = await Restaurant.find({ ownerId: req.userId, source: { $ne: 'seed' } }).distinct('_id');
+      const count = await Dish.countDocuments({ restaurantId: { $in: own }, isActive: true });
+      if (count >= DEMO_LIMITS.dishes) {
+        return res.status(429).json({ message: `Demo limit reached (${DEMO_LIMITS.dishes} dishes).` });
+      }
+    }
 
     const dish = await Dish.create(data);
     res.status(201).json({ message: 'Dish created successfully', dish });
@@ -46,12 +69,17 @@ exports.getAllDishes = async (req, res) => {
       const value = queryString(req.query[key]);
       if (value) filter[key] = value;
     }
+    const visible = await visibleRestaurantFilter(req.user);
     const restaurantId = queryString(req.query.restaurantId);
     if (restaurantId) {
-      if (!mongoose.isValidObjectId(restaurantId)) {
+      const allowed = mongoose.isValidObjectId(restaurantId) &&
+        (!visible || visible.$in.some((id) => id.toString() === restaurantId));
+      if (!allowed) {
         return res.json({ dishes: [], pagination: paginationMeta(0, pagination) });
       }
       filter.restaurantId = restaurantId;
+    } else if (visible) {
+      filter.restaurantId = visible;
     }
 
     const [dishes, total] = await Promise.all([
@@ -75,7 +103,12 @@ exports.getDishById = async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(404).json({ message: 'Dish not found' });
     }
-    const dish = await Dish.findOne({ _id: req.params.id, isActive: true })
+    const visible = await visibleRestaurantFilter(req.user);
+    const dish = await Dish.findOne({
+      _id: req.params.id,
+      isActive: true,
+      ...(visible ? { restaurantId: visible } : {}),
+    })
       .populate('restaurantId', 'name slug city address kosherLevel logo website')
       .lean();
 
@@ -99,6 +132,9 @@ exports.updateDish = async (req, res) => {
     }
     if (!(await canManageRestaurant(dish.restaurantId, req.user))) {
       return res.status(403).json({ message: 'Not authorized to update this dish' });
+    }
+    if (isDemoCatalogEdit(req.user, dish)) {
+      return res.status(403).json({ message: READ_ONLY_MESSAGE });
     }
 
     const data = pick(req.body, DISH_FIELDS);
@@ -131,6 +167,9 @@ exports.deleteDish = async (req, res) => {
     // Previously any business account could delete any dish (missing ownership check).
     if (!(await canManageRestaurant(dish.restaurantId, req.user))) {
       return res.status(403).json({ message: 'Not authorized to delete this dish' });
+    }
+    if (isDemoCatalogEdit(req.user, dish)) {
+      return res.status(403).json({ message: READ_ONLY_MESSAGE });
     }
 
     dish.isActive = false; // soft delete keeps likes/favorites history consistent

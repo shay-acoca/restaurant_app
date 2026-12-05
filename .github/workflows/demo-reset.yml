@@ -1,12 +1,11 @@
 name: Reset demo data
 
-# Re-seeds the public demo database: catalog, shared demo accounts, and removal
-# of content created by demo visitors. Requires the repository secret
-# DEMO_MONGODB_URI (Settings > Secrets and variables > Actions).
+# Manual reset of the public demo database. The API already re-seeds itself
+# at start-up once a day when DEMO_MODE=true (lib/demoSeed.js), so this is only
+# needed to force a reset. Requires the repository secret DEMO_MONGODB_URI
+# (Settings > Secrets and variables > Actions).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 3 * * *' # daily, 03:17 UTC
 
 permissions:
   contents: read

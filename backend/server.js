@@ -6,6 +6,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const { validateEnv } = require('./utils/envValidator');
 const { createApp } = require('./app');
+const { ensureDemoData } = require('./lib/demoSeed');
 
 const PORT = process.env.PORT || 5000;
 
@@ -27,6 +28,15 @@ async function start() {
     console.log('MongoDB connected');
   } catch (err) {
     console.error('MongoDB connection failed:', err.message);
+    return;
+  }
+
+  if (process.env.DEMO_MODE === 'true') {
+    try {
+      await ensureDemoData();
+    } catch (err) {
+      console.error('Demo seed failed:', err.message);
+    }
   }
 }
 

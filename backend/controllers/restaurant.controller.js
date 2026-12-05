@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Restaurant = require('../models/Restaurant');
 const Dish = require('../models/Dish');
 const { pick, parsePagination, queryString, paginationMeta } = require('../utils/http');
+const { DEMO_LIMITS, READ_ONLY_MESSAGE, isDemoCatalogEdit } = require('../config/demoLimits');
 
 // Fields a business owner may set. status / ownerId / isActive are server-managed.
 const RESTAURANT_FIELDS = [
@@ -38,6 +39,12 @@ async function uniqueSlug(name, city) {
 
 exports.createRestaurant = async (req, res) => {
   try {
+    if (req.user.isDemo) {
+      const count = await Restaurant.countDocuments({ ownerId: req.userId, source: { $ne: 'seed' }, isActive: true });
+      if (count >= DEMO_LIMITS.restaurants) {
+        return res.status(429).json({ message: `Demo limit reached (${DEMO_LIMITS.restaurants} restaurants).` });
+      }
+    }
     const data = pick(req.body, RESTAURANT_FIELDS);
     const restaurant = await Restaurant.create({
       ...data,
@@ -114,6 +121,9 @@ exports.getRestaurantById = async (req, res) => {
 exports.updateRestaurant = async (req, res) => {
   try {
     // Ownership is enforced by isOwnerOrAdmin(Restaurant) in the route.
+    if (isDemoCatalogEdit(req.user, req.resource)) {
+      return res.status(403).json({ message: READ_ONLY_MESSAGE });
+    }
     const restaurant = await Restaurant.findByIdAndUpdate(
       req.params.id,
       pick(req.body, RESTAURANT_FIELDS),
@@ -130,6 +140,9 @@ exports.updateRestaurant = async (req, res) => {
 
 exports.deleteRestaurant = async (req, res) => {
   try {
+    if (isDemoCatalogEdit(req.user, req.resource)) {
+      return res.status(403).json({ message: READ_ONLY_MESSAGE });
+    }
     const restaurant = await Restaurant.findByIdAndUpdate(
       req.params.id,
       { isActive: false },
