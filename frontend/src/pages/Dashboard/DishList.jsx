@@ -88,7 +88,7 @@ const DishList = () => {
   if (loading) return <LoadingSpinner fullScreen />;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -97,7 +97,7 @@ const DishList = () => {
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-gold-500/10 backdrop-blur-sm border border-gold-500/20 text-gold-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent-500/10 backdrop-blur-sm border border-accent-500/20 text-accent-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
                 <UtensilsCrossed className="w-3 h-3" />
                 {t('dashboard.menuManagement')}
               </div>
@@ -110,7 +110,7 @@ const DishList = () => {
             </div>
 
             <Link to="/dashboard/dishes/create">
-              <Button variant="primary" className="shadow-lg shadow-gold-500/20">
+              <Button variant="primary" className="shadow-lg shadow-accent-500/20">
                 <Plus className="w-5 h-5 me-2" />
                 {t('dashboard.createDish')}
               </Button>
@@ -124,7 +124,7 @@ const DishList = () => {
 
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
               <h3 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                <Filter className="w-4 h-4 text-gold-500" />
+                <Filter className="w-4 h-4 text-accent-500" />
                 {t('dashboard.filters')}
               </h3>
 
@@ -140,7 +140,7 @@ const DishList = () => {
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       placeholder={t('dashboard.searchPlaceholder')}
-                      className="w-full ps-9 pe-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all text-sm"
+                      className="w-full ps-9 pe-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all text-sm"
                     />
                   </div>
                 </div>
@@ -152,7 +152,7 @@ const DishList = () => {
                   <select
                     value={selectedRestaurant}
                     onChange={(e) => setSelectedRestaurant(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all text-sm"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all text-sm"
                   >
                     <option value="all">{t('dashboard.allRestaurants')}</option>
                     {restaurants.map((restaurant) => (
@@ -185,7 +185,7 @@ const DishList = () => {
                     : t('dashboard.noDishesAdded')}
                 </p>
                 <Link to="/dashboard/dishes/create">
-                  <Button variant="primary" className="shadow-lg shadow-gold-500/20">
+                  <Button variant="primary" className="shadow-lg shadow-accent-500/20">
                     <Plus className="w-5 h-5 me-2" />
                     {t('dashboard.createDish')}
                   </Button>
@@ -218,7 +218,7 @@ const DishList = () => {
                         </div>
                       )}
                       <div className="absolute top-4 right-4">
-                        <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-gold-600 font-bold rounded-full shadow-sm text-sm">
+                        <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-accent-600 font-bold rounded-full shadow-sm text-sm">
                           ₪{dish.price}
                         </span>
                       </div>
@@ -227,7 +227,7 @@ const DishList = () => {
                     <div className="p-5">
                       <div className="flex justify-between items-start mb-2">
                         <div>
-                          <h3 className="text-xl font-bold font-display text-gray-900 dark:text-white mb-1 group-hover:text-gold-600 transition-colors">
+                          <h3 className="text-xl font-bold font-display text-gray-900 dark:text-white mb-1 group-hover:text-accent-600 transition-colors">
                             {dish.name}
                           </h3>
                           <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
@@ -242,7 +242,7 @@ const DishList = () => {
 
                       <div className="flex items-center gap-4 mb-5 text-sm text-gray-500 dark:text-gray-400 pb-5 border-b border-gray-100 dark:border-gray-700">
                         <span className="flex items-center gap-1.5 bg-gray-50 dark:bg-gray-900 px-2 py-1 rounded-lg">
-                          <Star className="w-3.5 h-3.5 fill-gold-500 text-gold-500" />
+                          <Star className="w-3.5 h-3.5 fill-accent-500 text-accent-500" />
                           <span className="font-medium text-gray-900 dark:text-white">
                             {dish.rating?.average?.toFixed(1) || 0}
                           </span>
@@ -269,7 +269,7 @@ const DishList = () => {
                           variant="outline"
                           size="sm"
                           onClick={() => navigate(`/dashboard/dishes/${dish._id}/edit`)}
-                          className="flex-1 border-gray-200 dark:border-gray-600 hover:border-gold-400 hover:text-gold-600"
+                          className="flex-1 border-gray-200 dark:border-gray-600 hover:border-accent-400 hover:text-accent-600"
                         >
                           <Edit2 className="w-4 h-4 me-2" />
                           {t('common.edit')}

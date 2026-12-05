@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, TrendingUp, ChefHat, Flame, Leaf } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import PremiumDishCard from '../components/Dishes/PremiumDishCard';
 import StickyFilters from '../components/Dishes/StickyFilters';
 import QuickActions from '../components/Dishes/QuickActions';
@@ -26,7 +26,11 @@ const Dishes = () => {
   const [dishes, setDishes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [filters, setFilters] = useState({});
+  const [searchParams] = useSearchParams();
+  // Landing page category links open this page pre-filtered (?category=Grill).
+  const [filters, setFilters] = useState(() =>
+    searchParams.get('category') ? { category: searchParams.get('category') } : {}
+  );
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
@@ -48,14 +52,11 @@ const Dishes = () => {
 
         const data = sortDishes(await filterDishes(filters), filters.sort);
 
-        // Dedupe by _id then by image
+        // Dedupe by id (dishes sharing a photo are still listed)
         const seenIds = new Set();
-        const seenImages = new Set();
         const unique = data.filter((d) => {
           if (!d?._id || seenIds.has(d._id)) return false;
-          if (d.image && seenImages.has(d.image)) return false;
           seenIds.add(d._id);
-          if (d.image) seenImages.add(d.image);
           return true;
         });
 
@@ -123,11 +124,11 @@ const Dishes = () => {
   const activeFilterCount = Object.keys(filters).length;
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pb-24 md:pb-0">
-      <div className="relative pt-32 pb-24 bg-gradient-to-r from-coffee-900 via-dark-900 to-coffee-900 overflow-hidden">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pb-24 md:pb-0">
+      <div className="relative pt-32 pb-24 bg-gradient-to-r from-graphite-950 via-graphite-900 to-graphite-950 overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=2940')] bg-cover bg-center bg-fixed opacity-30 mix-blend-overlay"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-cream-50 dark:to-dark-900"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-cream-50 dark:to-graphite-900"></div>
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -137,7 +138,7 @@ const Dishes = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white rounded-full mb-6 shadow-lg shadow-gold-500/20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-accent-500 to-accent-600 text-white rounded-full mb-6 shadow-lg shadow-accent-500/20">
               <Sparkles className="w-4 h-4" />
               <span className="font-semibold tracking-wide text-sm uppercase">
                 {t('dishesPage.hero.badge')}
@@ -145,7 +146,7 @@ const Dishes = () => {
             </div>
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight drop-shadow-lg">
               {t('dishesPage.hero.title')}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-gold-500 via-gold-200 to-gold-500">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent-500 via-accent-200 to-accent-500">
                 {t('dishesPage.hero.subtitle')}
               </span>
             </h1>
@@ -178,7 +179,7 @@ const Dishes = () => {
                 <motion.div key={`featured-${dish._id}`} whileHover={{ y: -5 }}>
                   <Link
                     to={`/dishes/${dish._id}`}
-                    className="relative group block overflow-hidden rounded-2xl shadow-xl bg-white dark:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                    className="relative group block overflow-hidden rounded-2xl shadow-xl bg-white dark:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
                   >
                     <div className="absolute top-0 right-0 z-10 p-3">
                       <div className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-red-900 flex items-center gap-1 shadow-sm">
@@ -194,7 +195,7 @@ const Dishes = () => {
                         onError={imageOnError('dish')}
                       />
                     </div>
-                    <div className="p-4 border-b-4 border-gold-500">
+                    <div className="p-4 border-b-4 border-accent-500">
                       <h3 className="font-display font-bold text-lg text-gray-900 dark:text-white mb-1 truncate">
                         {localizeValue(dish.name, i18n.language)}
                       </h3>
@@ -231,7 +232,7 @@ const Dishes = () => {
             className="text-center py-24 bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-cream-300"
           >
             <div className="bg-cream-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-              <TrendingUp className="w-10 h-10 text-gold-500" />
+              <TrendingUp className="w-10 h-10 text-accent-500" />
             </div>
             <h3 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-3">
               {t('dishesPage.noResults')}
@@ -267,7 +268,7 @@ const Dishes = () => {
                   variant="outline"
                   onClick={handleLoadMore}
                   disabled={loadingMore}
-                  className="px-10 py-4 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-white transition-all duration-300 uppercase tracking-widest font-semibold text-sm"
+                  className="px-10 py-4 border-accent-500 text-accent-500 hover:bg-accent-500 hover:text-white transition-all duration-300 uppercase tracking-widest font-semibold text-sm"
                 >
                   {loadingMore ? (
                     <>

@@ -1,21 +1,19 @@
 import HeroLanding from '../components/Landing/HeroLanding';
-import DishesCarousel from '../components/Landing/DishesCarousel';
+import CitiesSection from '../components/Landing/CitiesSection';
 import RestaurantsSection from '../components/Landing/RestaurantsSection';
-import CTASection from '../components/Landing/CTASection';
-import AdvantagesSection from '../components/Landing/AdvantagesSection';
-import TechStackSection from '../components/Landing/TechStackSection';
+import DishesRail from '../components/Landing/DishesRail';
+import CategoriesSection from '../components/Landing/CategoriesSection';
+import DemoSection from '../components/Landing/DemoSection';
 
-const LandingPage = () => {
-  return (
-    <div className="overflow-x-hidden">
-      <HeroLanding />
-      <RestaurantsSection />
-      <DishesCarousel />
-      <AdvantagesSection />
-      <TechStackSection />
-      <CTASection />
-    </div>
-  );
-};
+const LandingPage = () => (
+  <div className="overflow-x-hidden">
+    <HeroLanding />
+    <CitiesSection />
+    <RestaurantsSection />
+    <DishesRail />
+    <CategoriesSection />
+    <DemoSection />
+  </div>
+);
 
 export default LandingPage;

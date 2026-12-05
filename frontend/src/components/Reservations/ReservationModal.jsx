@@ -203,7 +203,7 @@ const ReservationModal = ({ isOpen, onClose, restaurant }) => {
                 value={form.note}
                 onChange={(e) => handleChange('note', e.target.value)}
                 rows={3}
-                className="w-full ps-10 pe-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gold-500"
+                className="w-full ps-10 pe-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500"
                 placeholder={t('reservations.fields.notePlaceholder')}
               />
             </div>
@@ -240,7 +240,7 @@ const Field = ({ icon: Icon, label, value, onChange, error, type = 'text', ...re
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full ps-10 pe-4 py-3 border rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gold-500 ${
+        className={`w-full ps-10 pe-4 py-3 border rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500 ${
           error ? 'border-red-500' : 'border-gray-200 dark:border-gray-700'
         }`}
         {...rest}

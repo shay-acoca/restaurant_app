@@ -75,8 +75,8 @@ const ResetPassword = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <div className="w-16 h-16 bg-gold-500/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm border border-gold-500/30">
-              <ChefHat className="w-10 h-10 text-gold-400" />
+            <div className="w-16 h-16 bg-accent-500/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm border border-accent-500/30">
+              <ChefHat className="w-10 h-10 text-accent-400" />
             </div>
             <h1
               className="text-5xl font-display font-bold mb-6 leading-tight"
@@ -160,7 +160,7 @@ const ResetPassword = () => {
                   variant="primary"
                   fullWidth
                   disabled={loading || !formData.password || !formData.confirmPassword}
-                  className="py-4 text-lg shadow-lg shadow-gold-500/20"
+                  className="py-4 text-lg shadow-lg shadow-accent-500/20"
                 >
                   {loading ? (
                     <div className="flex items-center justify-center">

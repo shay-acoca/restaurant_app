@@ -3,14 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --color-gold-500: #d4af37;
-    --color-cream-50: #fcfaf7;
-    --color-dark-900: #1a1a1a;
-  }
-
   body {
-    @apply bg-cream-50 text-gray-900 font-sans;
+    @apply bg-cream-50 text-graphite-900 font-sans antialiased;
   }
 
   html,
@@ -64,12 +58,24 @@
   }
 }
 
-* {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 ::selection {
-  @apply bg-gold-500/30 text-gold-600;
+  @apply bg-accent-200 text-graphite-900;
 }
 
 ::-webkit-scrollbar {
@@ -81,11 +87,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gold-500/50 rounded-full hover:bg-gold-500 transition-colors;
+  @apply bg-accent-500/50 rounded-full hover:bg-accent-500 transition-colors;
 }
 
 .dark body {
-  @apply bg-dark-900 text-gray-100;
+  @apply bg-graphite-900 text-gray-100;
 }
 
 .dark .card {

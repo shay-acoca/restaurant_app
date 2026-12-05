@@ -1,91 +1,52 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { dishAPI } from '../services/api';
-import { useAuthStore } from '../store/authStore';
+import { getDishById, getRelatedDishes } from '../services/dish.service';
+import { useFavoritesStore } from '../store/favoritesStore';
+import { useCatalogStore } from '../services/catalog';
 import { Heart, MapPin, Star, ArrowLeft, Share2, Award, Clock, Store } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Toast from '../components/UI/Toast';
 import SkeletonCard from '../components/UI/SkeletonCard';
-import { mockDishes } from '../data/mockDishes';
 import { localizeValue } from '../utils/helpers';
 import { getSafeImage, imageOnError } from '../data/images.registry';
 
 const DishDetail = () => {
   const { t, i18n } = useTranslation();
   const { id } = useParams();
-  const { isAuthenticated } = useAuthStore();
   const [moreDishes, setMoreDishes] = useState([]);
   const [dish, setDish] = useState(null);
-  const [isLiked, setIsLiked] = useState(false);
   const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
   const [loading, setLoading] = useState(true);
+  const catalogSource = useCatalogStore((s) => s.source);
+  const isLiked = useFavoritesStore((s) => (dish ? s.dishes.includes(dish.id) : false));
+  const toggleFavorite = useFavoritesStore((s) => s.toggle);
 
   const fetchDish = useCallback(async () => {
     try {
-      // Check if it's a mock ID first
-      if (mockDishes[id]) {
-        // Simulate loading delay for better UX
-        await new Promise((resolve) => setTimeout(resolve, 500));
-        setDish(mockDishes[id]);
-        return;
-      }
-
-      const response = await dishAPI.getById(id);
-      setDish(response.data);
+      // Bug fix: the page used to index an array with a string id (mockDishes['dish_001']),
+      // so every dish page fell through to a failing API call and showed "not found".
+      const found = await getDishById(id);
+      setDish(found);
+      setMoreDishes(found ? await getRelatedDishes(found.id, 3) : []);
     } catch {
-      // fallback to first mock dish if ID fails but looks somewhat valid or just error
       setToast({ show: true, message: t('dishDetail.loadError'), type: 'error' });
     } finally {
       setLoading(false);
     }
   }, [id, t]);
 
-  const fetchMoreDishes = useCallback(async () => {
-    if (!dish || !dish.restaurant) return;
-
-    const dishes = Object.values(mockDishes);
-    const sameRestaurant = dishes.filter(
-      (item) => item.restaurant?._id === dish.restaurant._id && item._id !== id
-    );
-    const fallback = dishes.filter(
-      (item) =>
-        item._id !== id &&
-        (item.region === dish.region ||
-          item.category === dish.category ||
-          item.cacherout === dish.cacherout)
-    );
-    setMoreDishes((sameRestaurant.length > 0 ? sameRestaurant : fallback).slice(0, 3));
-  }, [dish, id]);
-
   useEffect(() => {
     fetchDish();
-  }, [fetchDish]);
+  }, [fetchDish, catalogSource]);
 
-  useEffect(() => {
-    if (dish && dish.restaurant) {
-      fetchMoreDishes();
-    }
-  }, [dish, fetchMoreDishes]);
-
-  // Mock function for like - real implementation would call API
-  const handleLike = async () => {
-    if (!isAuthenticated) {
-      setToast({ show: true, message: t('common.loginToLike'), type: 'info' });
-      return;
-    }
-
-    try {
-      // await dishAPI.like(id); // Assuming this endpoint exists
-      setIsLiked(!isLiked);
-      setToast({
-        show: true,
-        message: isLiked ? t('common.unliked') : t('common.liked'),
-        type: 'success',
-      });
-    } catch {
-      // Error liking dish
-    }
+  const handleLike = () => {
+    const nowLiked = toggleFavorite('dishes', dish);
+    setToast({
+      show: true,
+      message: nowLiked ? t('common.liked') : t('common.unliked'),
+      type: 'success',
+    });
   };
 
   const handleShare = () => {
@@ -101,7 +62,7 @@ const DishDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream-50 dark:bg-dark-900 py-20 px-4 pb-24 md:pb-0">
+      <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 py-20 px-4 pb-24 md:pb-0">
         <div className="max-w-7xl mx-auto">
           <SkeletonCard />
         </div>
@@ -111,12 +72,12 @@ const DishDetail = () => {
 
   if (!dish) {
     return (
-      <div className="min-h-screen bg-cream-50 dark:bg-dark-900 flex items-center justify-center pb-24 md:pb-0">
+      <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 flex items-center justify-center pb-24 md:pb-0">
         <div className="text-center">
           <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-4">
             {t('dishDetail.notFound')}
           </h2>
-          <Link to="/dishes" className="text-gold-500 hover:underline">
+          <Link to="/dishes" className="text-accent-500 hover:underline">
             {t('dishDetail.backList')}
           </Link>
         </div>
@@ -125,7 +86,7 @@ const DishDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pb-24 md:pb-0">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pb-24 md:pb-0">
       {/* Hero Banner for Dish */}
       <div className="relative h-[70vh] w-full overflow-hidden">
         <motion.img
@@ -137,7 +98,7 @@ const DishDetail = () => {
           onError={imageOnError('dish')}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-graphite-900 via-graphite-900/40 to-transparent" />
 
         <div className="absolute top-28 left-4 md:left-8 z-20">
           <Link
@@ -156,12 +117,14 @@ const DishDetail = () => {
             transition={{ delay: 0.2 }}
           >
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="px-4 py-1.5 bg-gold-500 text-white text-sm font-bold rounded-full shadow-lg">
+              <span className="px-4 py-1.5 bg-accent-500 text-white text-sm font-bold rounded-full shadow-lg">
                 {localizeValue(dish.category, i18n.language)}
               </span>
-              <span className="px-4 py-1.5 bg-olive-600 text-white text-sm font-bold rounded-full shadow-lg flex items-center gap-2">
+              <span className="px-4 py-1.5 bg-white/15 text-white text-sm font-bold rounded-full backdrop-blur flex items-center gap-2">
                 <Award className="w-4 h-4" />
-                {localizeValue(dish.cacherout, i18n.language)}
+                {dish.cacherout && dish.cacherout !== 'None'
+                  ? `${t('restaurantsList.kosherShort')} · ${localizeValue(dish.cacherout, i18n.language)}`
+                  : t('restaurantsList.notKosher')}
               </span>
               {dish.isVegetarian && (
                 <span className="px-4 py-1.5 bg-green-600 text-white text-sm font-bold rounded-full shadow-lg">
@@ -174,7 +137,7 @@ const DishDetail = () => {
                 </span>
               )}
               {dish.isGlutenFree && (
-                <span className="px-4 py-1.5 bg-orange-500 text-white text-sm font-bold rounded-full shadow-lg">
+                <span className="px-4 py-1.5 bg-accent-600 text-white text-sm font-bold rounded-full shadow-lg">
                   {t('dishDetail.badges.glutenFree')}
                 </span>
               )}
@@ -185,21 +148,21 @@ const DishDetail = () => {
             </h1>
 
             <div className="flex flex-wrap items-center gap-6 text-cream-100 text-lg">
+              {dish.restaurant?.city && (
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-accent-200" />
+                  {dish.restaurant.city}
+                </div>
+              )}
               <div className="flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-gold-400" />
-                {localizeValue(dish.region, i18n.language)}
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-gold-400" />
+                <Clock className="w-5 h-5 text-accent-400" />
                 {localizeValue(dish.season, i18n.language)}
               </div>
               {dish.rating?.average > 0 && (
                 <div className="flex items-center gap-2">
-                  <Star className="w-5 h-5 text-gold-400 fill-gold-400" />
+                  <Star className="w-5 h-5 text-accent-400 fill-accent-400" />
                   <span className="font-semibold">{dish.rating.average.toFixed(1)}</span>
-                  <span className="text-sm opacity-80">
-                    ({dish.rating.count} {t('common.reviews')})
-                  </span>
+                  <span className="text-sm opacity-80">{t('data.score')}</span>
                 </div>
               )}
             </div>
@@ -217,7 +180,7 @@ const DishDetail = () => {
             className="bg-white dark:bg-gray-800 rounded-3xl p-8 md:p-10 shadow-xl border border-gray-100 dark:border-gray-700"
           >
             <div className="flex items-center justify-between mb-8 pb-8 border-b border-gray-100 dark:border-gray-700">
-              <span className="text-4xl font-display font-bold text-gold-500">₪{dish.price}</span>
+              <span className="text-4xl font-display font-bold text-accent-500">₪{dish.price}</span>
               <div className="flex gap-3">
                 <button
                   onClick={handleLike}
@@ -258,10 +221,10 @@ const DishDetail = () => {
               </div>
               <div className="p-4 bg-cream-50 dark:bg-gray-700 rounded-2xl text-center">
                 <span className="block text-olive-600 font-bold text-sm uppercase mb-1">
-                  {t('dishDetail.badges.region')}
+                  {t('restaurantsList.city')}
                 </span>
                 <span className="font-display font-semibold text-gray-900 dark:text-white">
-                  {localizeValue(dish.region, i18n.language)}
+                  {dish.restaurant?.city || '—'}
                 </span>
               </div>
               <div className="p-4 bg-cream-50 dark:bg-gray-700 rounded-2xl text-center">
@@ -294,7 +257,7 @@ const DishDetail = () => {
               className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-100 dark:border-gray-700 sticky top-24"
             >
               <h3 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-6 flex items-center">
-                <span className="w-1 h-8 bg-gold-500 rounded-full ms-3 rtl:mr-3 rtl:ms-0"></span>
+                <span className="w-1 h-8 bg-accent-500 rounded-full ms-3 rtl:mr-3 rtl:ms-0"></span>
                 {t('dishDetail.proposedBy')}
               </h3>
 
@@ -322,20 +285,19 @@ const DishDetail = () => {
               </div>
 
               <div className="space-y-4 mb-8">
-                <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-3">
-                  {localizeValue(dish.restaurant.description, i18n.language)}
-                </p>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-gray-500">{t('dishDetail.cacherout')}</span>
-                  <span className="font-semibold text-gold-500">
-                    {localizeValue(dish.restaurant.cacherout, i18n.language)}
+                  <span className="font-semibold text-accent-700">
+                    {dish.cacherout && dish.cacherout !== 'None'
+                      ? localizeValue(dish.cacherout, i18n.language)
+                      : t('restaurantsList.notKosher')}
                   </span>
                 </div>
               </div>
 
               <Link
-                to={dish.restaurant?._id ? `/restaurants/${dish.restaurant._id}` : '/restaurants'}
-                className="flex items-center justify-center gap-2 w-full py-4 bg-gold-500 hover:bg-gold-600 text-white text-center font-bold rounded-full transition-all shadow-lg shadow-gold-500/20"
+                to={dish.restaurant?.slug ? `/restaurants/${dish.restaurant.slug}` : '/restaurants'}
+                className="flex items-center justify-center gap-2 w-full py-4 bg-accent-500 hover:bg-accent-600 text-white text-center font-bold rounded-full transition-all shadow-lg shadow-accent-500/20"
               >
                 <Store className="w-5 h-5" />
                 {t('dishDetail.viewRestaurant')}
@@ -354,9 +316,7 @@ const DishDetail = () => {
             viewport={{ once: true }}
             className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-8"
           >
-            {t('dishDetail.moreFrom', {
-              name: localizeValue(dish.restaurant?.name, i18n.language),
-            })}
+            {t('dishDetail.related')}
           </motion.h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {moreDishes.map((moreDish, index) => (
@@ -368,7 +328,7 @@ const DishDetail = () => {
                 transition={{ delay: index * 0.1 }}
               >
                 {/* Simplified card or reuse PremiumDishCard with overrides */}
-                <Link to={`/dishes/${moreDish._id}`}>
+                <Link to={`/dishes/${moreDish.id}`}>
                   <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group">
                     <div className="relative h-48 overflow-hidden">
                       <img
@@ -386,7 +346,7 @@ const DishDetail = () => {
                       <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-1">
                         {localizeValue(moreDish.name, i18n.language)}
                       </h4>
-                      <p className="text-gold-500 font-bold">₪{moreDish.price}</p>
+                      <p className="text-accent-500 font-bold">₪{moreDish.price}</p>
                     </div>
                   </div>
                 </Link>

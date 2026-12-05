@@ -149,19 +149,19 @@ const GooglePlacesHealth = () => {
             title="Without Photo"
             value={health.restaurantsWithoutGooglePhoto || 0}
             icon={ImageIcon}
-            color={health.restaurantsWithoutGooglePhoto > 0 ? 'text-orange-600' : 'text-green-600'}
+            color={health.restaurantsWithoutGooglePhoto > 0 ? 'text-accent-600' : 'text-green-600'}
           />
           <StatCard
             title="Without Phone"
             value={health.restaurantsWithoutPhone || 0}
             icon={Phone}
-            color={health.restaurantsWithoutPhone > 0 ? 'text-orange-600' : 'text-green-600'}
+            color={health.restaurantsWithoutPhone > 0 ? 'text-accent-600' : 'text-green-600'}
           />
           <StatCard
             title="Without Rating"
             value={health.restaurantsWithoutRating || 0}
             icon={Star}
-            color={health.restaurantsWithoutRating > 0 ? 'text-orange-600' : 'text-green-600'}
+            color={health.restaurantsWithoutRating > 0 ? 'text-accent-600' : 'text-green-600'}
           />
           <StatCard
             title="Total Issues"

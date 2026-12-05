@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { authAPI } from '../services/api';
+import { authAPI, demoAPI } from '../services/api';
 
 const isNetworkError = (error) =>
   !error?.response ||
@@ -8,18 +8,30 @@ const isNetworkError = (error) =>
   error?.code === 'ECONNABORTED' ||
   error?.message === 'Network Error';
 
-const buildMockUser = ({ name, email, isBusiness = false, isAdmin = false }) => ({
-  _id: `mock-${Date.now()}`,
-  name: name || email?.split('@')[0] || 'Utilisateur',
-  email,
-  isBusiness,
-  isAdmin,
-  avatar: null,
-  createdAt: new Date().toISOString(),
-  mock: true,
-});
+const SERVER_UNAVAILABLE =
+  'The server is waking up or unavailable. Try again in a moment, or use the live demo.';
 
-const buildMockToken = () => `mock-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+/**
+ * Offline demo session, used only when the API cannot be reached.
+ * It is explicit (started from the "Explore live demo" button), labelled in
+ * the UI, never sent to the API, and grants no server-side permission.
+ */
+const offlineDemoSession = (role) => ({
+  token: `offline-${Date.now().toString(36)}`,
+  user: {
+    _id: `offline-${role}`,
+    name: role === 'business' ? 'Demo Restaurant Owner' : 'Demo Explorer',
+    email:
+      role === 'business'
+        ? 'owner@demo.flavors-of-israel.app'
+        : 'explorer@demo.flavors-of-israel.app',
+    isBusiness: role === 'business',
+    isAdmin: false,
+    isDemo: true,
+    offline: true,
+    avatar: null,
+  },
+});
 
 export const useAuthStore = create(
   persist(
@@ -33,122 +45,71 @@ export const useAuthStore = create(
       login: async (email, password) => {
         set({ loading: true, error: null });
         try {
-          const response = await authAPI.login({ email, password });
-          const { token, user } = response.data;
-
-          set({
-            user,
-            token,
-            isAuthenticated: true,
-            loading: false,
-          });
-
+          const { data } = await authAPI.login({ email, password });
+          set({ user: data.user, token: data.token, isAuthenticated: true, loading: false });
           return { success: true };
         } catch (error) {
-          // Mock fallback when backend is unreachable (demo mode)
-          if (isNetworkError(error)) {
-            if (!email || !password || password.length < 6) {
-              set({ loading: false, error: 'Invalid credentials' });
-              return { success: false, error: 'Invalid credentials' };
-            }
-            const mockUser = buildMockUser({
-              email,
-              isAdmin: email.includes('admin'),
-              isBusiness: email.includes('business') || email.includes('pro'),
-            });
-            const token = buildMockToken();
-            set({
-              user: mockUser,
-              token,
-              isAuthenticated: true,
-              loading: false,
-              error: null,
-            });
-            return { success: true, mock: true };
-          }
-          set({
-            error: error.response?.data?.message || 'Login failed',
-            loading: false,
-          });
-          return {
-            success: false,
-            error: error.response?.data?.message || 'Invalid credentials',
-          };
+          const message = isNetworkError(error)
+            ? SERVER_UNAVAILABLE
+            : error.response?.data?.message || 'Invalid credentials';
+          set({ error: message, loading: false });
+          return { success: false, error: message };
         }
       },
 
       register: async (name, email, password, isBusiness = false) => {
         set({ loading: true, error: null });
         try {
-          const response = await authAPI.register({
-            name,
-            email,
-            password,
-            isBusiness,
-          });
-          const { token, user } = response.data;
+          const { data } = await authAPI.register({ name, email, password, isBusiness });
+          set({ user: data.user, token: data.token, isAuthenticated: true, loading: false });
+          return { success: true };
+        } catch (error) {
+          const message = isNetworkError(error)
+            ? SERVER_UNAVAILABLE
+            : error.response?.data?.message || 'Registration failed';
+          set({ error: message, loading: false });
+          return { success: false, error: message };
+        }
+      },
 
+      /**
+       * Start a demo session. Uses the API demo account when the backend runs
+       * in demo mode; falls back to a clearly labelled offline session.
+       * @param {'user'|'business'} role
+       * @returns {Promise<{success: boolean, offline: boolean}>}
+       */
+      startDemo: async (role = 'user') => {
+        set({ loading: true, error: null });
+        try {
+          const { data } = await demoAPI.startSession(role);
           set({
-            user,
-            token,
+            user: { ...data.user, isDemo: true },
+            token: data.token,
             isAuthenticated: true,
             loading: false,
           });
-
-          return { success: true };
-        } catch (error) {
-          // Mock fallback when backend is unreachable (demo mode)
-          if (isNetworkError(error)) {
-            if (!email || !password || password.length < 6 || !name) {
-              set({ loading: false, error: 'Invalid registration data' });
-              return { success: false, error: 'Invalid registration data' };
-            }
-            const mockUser = buildMockUser({ name, email, isBusiness });
-            const token = buildMockToken();
-            set({
-              user: mockUser,
-              token,
-              isAuthenticated: true,
-              loading: false,
-              error: null,
-            });
-            return { success: true, mock: true };
-          }
-          set({
-            error: error.response?.data?.message || 'Registration failed',
-            loading: false,
-          });
-          return {
-            success: false,
-            error: error.response?.data?.message || 'Registration error',
-          };
+          return { success: true, offline: false };
+        } catch {
+          const session = offlineDemoSession(role);
+          set({ ...session, isAuthenticated: true, loading: false });
+          return { success: true, offline: true };
         }
       },
 
       logout: () => {
-        set({
-          user: null,
-          token: null,
-          isAuthenticated: false,
-        });
+        set({ user: null, token: null, isAuthenticated: false, error: null });
       },
 
       checkAuth: async () => {
-        const { token, user } = get();
+        const { token } = get();
         if (!token) return;
-
+        if (token.startsWith('offline-')) return; // nothing to verify server-side
         try {
-          if (token.startsWith('mock-')) {
-            if (user) {
-              set({ isAuthenticated: true });
-              return;
-            }
-          }
-
-          const response = await authAPI.getProfile();
-          set({ user: response.data.user, isAuthenticated: true });
-        } catch {
-          get().logout();
+          const { data } = await authAPI.getProfile();
+          set({ user: { ...get().user, ...data.user }, isAuthenticated: true });
+        } catch (error) {
+          // Keep the session through a cold start; drop it only if the API rejects it.
+          if (!isNetworkError(error)) get().logout();
         }
       },
 

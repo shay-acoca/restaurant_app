@@ -26,7 +26,7 @@ exports.getAllRecipeBooks = async (req, res) => {
     
     const recipeBooks = await RecipeBook.find(filter)
       .skip(skip)
-      .limit(parseInt(limit))
+      .limit(Math.min(Number.parseInt(limit, 10) || 12, 50))
       .sort({ createdAt: -1 });
     
     const total = await RecipeBook.countDocuments(filter);

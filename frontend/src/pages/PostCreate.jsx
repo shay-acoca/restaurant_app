@@ -118,14 +118,14 @@ const PostCreate = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4 max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/20 text-gold-500 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent-500/20 text-accent-500 rounded-full mb-4">
             <Sparkles className="w-4 h-4" />
             <span className="font-semibold tracking-wide text-sm uppercase">
               {t('postCreate.badge')}
@@ -186,8 +186,8 @@ const PostCreate = () => {
                 ) : (
                   <label className="flex flex-col items-center justify-center w-full h-[400px] border-3 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl cursor-pointer bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all group">
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                      <div className="w-20 h-20 bg-gold-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <Upload className="w-8 h-8 text-gold-500" />
+                      <div className="w-20 h-20 bg-accent-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <Upload className="w-8 h-8 text-accent-500" />
                       </div>
                       <p className="mb-2 text-lg font-medium text-gray-600 dark:text-gray-300">
                         {t('postCreate.form.clickToUpload')}
@@ -210,7 +210,7 @@ const PostCreate = () => {
                   label={t('postCreate.form.description') + ' *'}
                   placeholder={t('postCreate.form.descPlaceholder')}
                   rows={4}
-                  className="bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 focus:ring-gold-500 rounded-xl"
+                  className="bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 focus:ring-accent-500 rounded-xl"
                   error={errors.description?.message}
                   {...register('description')}
                   required
@@ -231,7 +231,7 @@ const PostCreate = () => {
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gold-200 dark:border-gold-900 text-gold-700 dark:text-gold-300 rounded-lg text-sm font-medium shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-gray-800 border border-accent-200 dark:border-accent-900 text-accent-700 dark:text-accent-300 rounded-lg text-sm font-medium shadow-sm"
                       >
                         #{tag}
                         <button
@@ -264,7 +264,7 @@ const PostCreate = () => {
                     variant="outline"
                     onClick={addCustomTag}
                     disabled={!customTag.trim()}
-                    className="border-gray-300 hover:border-gold-500 hover:text-gold-500 rounded-xl"
+                    className="border-gray-300 hover:border-accent-500 hover:text-accent-500 rounded-xl"
                   >
                     <Plus className="w-5 h-5" />
                   </Button>
@@ -281,8 +281,8 @@ const PostCreate = () => {
                       onClick={() => toggleTag(tag)}
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                         tags.includes(tag)
-                          ? 'bg-gold-500 text-white shadow-md'
-                          : 'bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gold-50 dark:hover:bg-gray-600 hover:border-gold-200'
+                          ? 'bg-accent-500 text-white shadow-md'
+                          : 'bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-accent-50 dark:hover:bg-gray-600 hover:border-accent-200'
                       }`}
                     >
                       #{localizeValue(tag, i18n.language)}
@@ -298,7 +298,7 @@ const PostCreate = () => {
                   variant="primary"
                   fullWidth
                   disabled={isSubmitting || !imageFile}
-                  className="bg-gold-500 hover:bg-gold-600 text-white shadow-xl shadow-gold-500/20 py-4 text-lg rounded-xl"
+                  className="bg-accent-500 hover:bg-accent-600 text-white shadow-xl shadow-accent-500/20 py-4 text-lg rounded-xl"
                 >
                   {isSubmitting ? (
                     <>
@@ -336,26 +336,26 @@ const PostCreate = () => {
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                 <div className="relative z-10">
                   <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm">
-                    <ChefHat className="w-8 h-8 text-gold-400" />
+                    <ChefHat className="w-8 h-8 text-accent-400" />
                   </div>
                   <h3 className="font-display font-bold text-2xl mb-4">
                     {t('postCreate.tips.title')}
                   </h3>
                   <ul className="space-y-4 text-olive-100">
                     <li className="flex gap-3">
-                      <span className="w-6 h-6 rounded-full bg-gold-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-accent-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         1
                       </span>
                       <span className="text-sm">{t('postCreate.tips.1')}</span>
                     </li>
                     <li className="flex gap-3">
-                      <span className="w-6 h-6 rounded-full bg-gold-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-accent-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         2
                       </span>
                       <span className="text-sm">{t('postCreate.tips.2')}</span>
                     </li>
                     <li className="flex gap-3">
-                      <span className="w-6 h-6 rounded-full bg-gold-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-accent-500 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         3
                       </span>
                       <span className="text-sm">{t('postCreate.tips.3')}</span>
@@ -369,7 +369,7 @@ const PostCreate = () => {
                   {t('postCreate.inspiration.text')} <br />
                   <button
                     onClick={() => navigate('/explore')}
-                    className="text-gold-500 font-bold hover:underline mt-1"
+                    className="text-accent-500 font-bold hover:underline mt-1"
                   >
                     {t('postCreate.inspiration.link')}
                   </button>

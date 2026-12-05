@@ -24,34 +24,19 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
+        // Keep React in a long-lived vendor chunk; let the bundler split the rest
+        // per route (forcing form/i18n/ui chunks made the home page load them all).
         manualChunks(id) {
-          if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) {
             return 'vendor';
           }
-          if (id.includes('framer-motion') || id.includes('lucide-react')) {
-            return 'ui';
-          }
-          if (id.includes('react-hook-form') || id.includes('@hookform') || id.includes('yup')) {
-            return 'forms';
-          }
-          if (id.includes('i18next')) {
-            return 'i18n';
-          }
-          if (id.includes('zustand')) {
-            return 'state';
-          }
-          if (id.includes('axios')) {
-            return 'utils';
-          }
-          if (id.includes('swiper')) {
-            return 'swiper';
-          }
-        }
-      }
+          return undefined;
+        },
+      },
     },
     chunkSizeWarningLimit: 1000,
     reportCompressedSize: true,
-    target: 'es2015'
+    target: 'es2020'
   },
   test: {
     globals: true,

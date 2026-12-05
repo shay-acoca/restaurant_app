@@ -1,208 +1,170 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import { Store } from 'lucide-react';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import PremiumRestaurantCard from '../components/Restaurants/PremiumRestaurantCard';
-import RestaurantStickyFilters from '../components/Restaurants/RestaurantStickyFilters';
-import SkeletonCard from '../components/UI/SkeletonCard';
-import Toast from '../components/UI/Toast';
-import Button from '../components/UI/Button';
-import { filterRestaurants } from '../services/restaurant.service';
+import { Search, SlidersHorizontal, X, Sparkles } from 'lucide-react';
+import RestaurantCard from '../components/Restaurants/RestaurantCard';
+import DataNotice from '../components/Demo/DataNotice';
+import useCatalog from '../hooks/useCatalog';
+import { filterRestaurantList, recommendRestaurants } from '../services/catalog';
 
-const sortRestaurants = (items) =>
-  [...items].sort((a, b) => (b.rating?.average || 0) - (a.rating?.average || 0));
+const FILTER_KEYS = ['search', 'city', 'cuisine', 'cacherout', 'priceRange'];
+const sorted = (values) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
-const Restaurants = () => {
+/**
+ * Restaurant catalogue. Filters live in the URL (?city=Haifa&cuisine=Seafood),
+ * so every filtered view can be shared, bookmarked and reached from the landing page.
+ */
+export default function Restaurants() {
   const { t } = useTranslation();
-  const [restaurants, setRestaurants] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [filters, setFilters] = useState({});
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
+  const { restaurants } = useCatalog();
+  const [params, setParams] = useSearchParams();
 
-  const fetchRestaurants = useCallback(
-    async (reset = false) => {
-      try {
-        if (reset) {
-          setLoading(true);
-          setPage(1);
-        } else {
-          setLoadingMore(true);
-        }
-
-        // Service layer: tries API first, falls back to mock automatically
-        const data = await filterRestaurants(filters);
-        const sorted = sortRestaurants(data);
-
-        // Dedupe by _id then by coverImage to avoid visual duplicates
-        const seenIds = new Set();
-        const seenImages = new Set();
-        const unique = sorted.filter((r) => {
-          const id = r._id || r.slug;
-          if (!id || seenIds.has(id)) return false;
-          const img = r.coverImage || r.imageUrl || r.logo;
-          if (img && seenImages.has(img)) return false;
-          seenIds.add(id);
-          if (img) seenImages.add(img);
-          return true;
-        });
-
-        setHasMore(false); // single-page render with mock fallback
-        if (reset) {
-          setRestaurants(unique);
-        } else {
-          setRestaurants((prev) => {
-            const existing = new Set(prev.map((item) => item._id));
-            return [...prev, ...unique.filter((item) => !existing.has(item._id))];
-          });
-        }
-      } catch {
-        setRestaurants([]);
-      } finally {
-        setLoading(false);
-        setLoadingMore(false);
-      }
-    },
-    [filters]
+  const filters = useMemo(
+    () => Object.fromEntries(FILTER_KEYS.map((k) => [k, params.get(k) || ''])),
+    [params]
+  );
+  const options = useMemo(
+    () => ({
+      city: sorted(restaurants.map((r) => r.city)),
+      cuisine: sorted(restaurants.map((r) => r.cuisineType)),
+      cacherout: sorted(restaurants.map((r) => r.cacherout)),
+      priceRange: sorted(restaurants.map((r) => r.priceRange)).sort((a, b) => a.length - b.length),
+    }),
+    [restaurants]
   );
 
-  useEffect(() => {
-    fetchRestaurants(true);
-  }, [fetchRestaurants]);
+  const results = useMemo(
+    () =>
+      [...filterRestaurantList(restaurants, filters)].sort(
+        (a, b) => (b.rating?.average || 0) - (a.rating?.average || 0)
+      ),
+    [restaurants, filters]
+  );
+  const activeCount = FILTER_KEYS.filter((k) => filters[k]).length;
+  const recommended = useMemo(
+    () => (activeCount ? recommendRestaurants(restaurants, filters, 3) : []),
+    [restaurants, filters, activeCount]
+  );
 
-  const handleLoadMore = () => {
-    const nextPage = page + 1;
-    setPage(nextPage);
-    fetchRestaurants(false);
+  const update = (key, value) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
   };
 
-  const handleFilterChange = (key, value) => {
-    setFilters((prev) => {
-      if (!value) {
-        const { [key]: _, ...rest } = prev;
-        return rest;
-      }
-      return { ...prev, [key]: value };
-    });
-  };
-
-  const handleClearFilters = () => {
-    setFilters({});
-  };
-
-  const hideToast = () => {
-    setToast({ show: false, message: '', type: 'success' });
-  };
-
-  const activeFilterCount = Object.keys(filters).length;
+  const selects = [
+    ['city', t('restaurantsList.city')],
+    ['cuisine', t('restaurantsList.cuisine')],
+    ['cacherout', t('restaurantsList.kosher')],
+    ['priceRange', t('restaurantsList.price')],
+  ];
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900">
-      <div className="relative pt-32 pb-24 bg-gradient-to-r from-coffee-900 via-dark-900 to-coffee-900 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2940')] bg-cover bg-center bg-fixed opacity-30 mix-blend-overlay"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-cream-50 dark:to-dark-900"></div>
-        </div>
+    <div className="min-h-screen bg-cream-50 pb-24 pt-28 md:pt-32">
+      <div className="container mx-auto px-5 md:px-8">
+        <header className="max-w-3xl">
+          <h1 className="font-display text-4xl text-graphite-900 md:text-6xl">
+            {t('restaurantsList.title')}
+          </h1>
+          <p className="mt-4 text-lg text-graphite-500">{t('restaurantsList.subtitle')}</p>
+        </header>
 
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white rounded-full mb-6 shadow-lg shadow-gold-500/20">
-              <Store className="w-4 h-4" />
-              <span className="font-semibold tracking-wide text-sm uppercase">
-                {t('restaurantsPage.hero.badge')}
-              </span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight drop-shadow-lg">
-              {t('restaurantsPage.hero.title')}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500">
-                {t('restaurantsPage.hero.subtitle')}
-              </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-cream-200 max-w-3xl mx-auto font-light leading-relaxed">
-              {t('restaurantsPage.hero.description')}
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 -mt-16 relative z-20">
-        <RestaurantStickyFilters
-          filters={filters}
-          onFilterChange={handleFilterChange}
-          onClearFilters={handleClearFilters}
-          activeCount={activeFilterCount}
-        />
-
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[...Array(6)].map((_, i) => (
-              <SkeletonCard key={i} />
+        <section
+          aria-label={t('restaurantsList.searchLabel')}
+          className="sticky top-[4.5rem] z-30 mt-8 rounded-2xl border border-graphite-100 bg-white/90 p-3 shadow-soft backdrop-blur md:p-4"
+        >
+          <div className="grid gap-3 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+            <label className="relative block">
+              <span className="sr-only">{t('restaurantsList.searchLabel')}</span>
+              <Search
+                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={filters.search}
+                onChange={(e) => update('search', e.target.value)}
+                placeholder={t('showcase.searchPlaceholder')}
+                className="h-11 w-full rounded-xl border border-graphite-200 bg-white ps-9 pe-3 text-sm text-graphite-900 placeholder:text-graphite-400 focus:border-accent-400 focus:outline-none focus:ring-4 focus:ring-accent-100"
+              />
+            </label>
+            {selects.map(([key, label]) => (
+              <label key={key} className="block">
+                <span className="sr-only">{label}</span>
+                <select
+                  value={filters[key]}
+                  onChange={(e) => update(key, e.target.value)}
+                  className="h-11 w-full rounded-xl border border-graphite-200 bg-white px-3 text-sm text-graphite-800 focus:border-accent-400 focus:outline-none focus:ring-4 focus:ring-accent-100"
+                >
+                  <option value="">
+                    {label}: {t('restaurantsList.all')}
+                  </option>
+                  {options[key].map((value) => (
+                    <option key={value} value={value}>
+                      {key === 'cacherout' && value === 'None'
+                        ? t('restaurantsList.notKosher')
+                        : value}
+                    </option>
+                  ))}
+                </select>
+              </label>
             ))}
           </div>
-        ) : restaurants.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-24 bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-cream-200"
-          >
-            <div className="bg-cream-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Store className="w-10 h-10 text-gold-500" />
-            </div>
-            <h3 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-3">
-              {t('restaurantsPage.noResults')}
-            </h3>
-            <p className="text-gray-500 dark:text-gray-400 font-light">
-              {t('restaurantsPage.noResultsDesc')}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-graphite-500">
+            <p aria-live="polite" className="flex items-center gap-2">
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              {t('restaurantsList.results', { count: results.length })}
             </p>
-          </motion.div>
+            {activeCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setParams({}, { replace: true })}
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium text-graphite-700 transition hover:bg-cream-100"
+              >
+                <X className="h-4 w-4" aria-hidden="true" /> {t('restaurantsList.clear')}
+              </button>
+            )}
+          </div>
+        </section>
+
+        {results.length === 0 ? (
+          <div className="mt-16 rounded-2xl border border-dashed border-graphite-200 bg-white p-12 text-center">
+            <p className="text-graphite-600">{t('restaurantsList.empty')}</p>
+            <button
+              type="button"
+              onClick={() => setParams({}, { replace: true })}
+              className="mt-4 rounded-full bg-graphite-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-graphite-800"
+            >
+              {t('restaurantsList.clear')}
+            </button>
+          </div>
         ) : (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {restaurants.map((restaurant, index) => (
-                <motion.div
-                  key={restaurant._id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  <PremiumRestaurantCard restaurant={restaurant} />
-                </motion.div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((r, i) => (
+              <RestaurantCard key={r.id} restaurant={r} priority={i < 3} headingLevel={2} />
+            ))}
+          </div>
+        )}
+
+        {recommended.length > 0 && (
+          <section className="mt-14" aria-labelledby="recommended-title">
+            <h2
+              id="recommended-title"
+              className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-accent-700"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('restaurantsList.recommended')}
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {recommended.map((r) => (
+                <RestaurantCard key={`rec-${r.id}`} restaurant={r} />
               ))}
             </div>
-
-            {hasMore && (
-              <div className="text-center pb-24 md:pb-20">
-                <Button
-                  variant="outline"
-                  onClick={handleLoadMore}
-                  disabled={loadingMore}
-                  className="px-10 py-4 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-white transition-all duration-300 uppercase tracking-widest font-semibold text-sm"
-                >
-                  {loadingMore ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2" />
-                      {t('common.loading')}
-                    </>
-                  ) : (
-                    t('restaurantsPage.loadMore')
-                  )}
-                </Button>
-              </div>
-            )}
-          </>
+          </section>
         )}
-      </div>
 
-      <Toast message={toast.message} type={toast.type} isVisible={toast.show} onClose={hideToast} />
+        <DataNotice className="mt-12 max-w-3xl" />
+      </div>
     </div>
   );
-};
-
-export default Restaurants;
+}

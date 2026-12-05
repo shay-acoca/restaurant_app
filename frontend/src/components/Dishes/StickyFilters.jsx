@@ -23,7 +23,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
             <SlidersHorizontal className="w-5 h-5" />
             {t('filters.title')}
             {activeCount > 0 && (
-              <span className="px-2 py-0.5 bg-gold-500 text-white rounded-full text-xs">
+              <span className="px-2 py-0.5 bg-accent-500 text-white rounded-full text-xs">
                 {activeCount}
               </span>
             )}
@@ -31,7 +31,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
           {activeCount > 0 && (
             <button
               onClick={onClearFilters}
-              className="text-sm text-gold-600 hover:text-gold-700 dark:text-gold-400 flex items-center gap-1"
+              className="text-sm text-accent-600 hover:text-accent-700 dark:text-accent-400 flex items-center gap-1"
             >
               <X className="w-4 h-4" />
               {t('filters.clearAll')}
@@ -58,7 +58,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
                 value={filters.search || ''}
                 onChange={(e) => onFilterChange('search', e.target.value)}
                 placeholder={t('common.search')}
-                className="w-full min-h-11 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gold-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="w-full min-h-11 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-accent-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
               />
             </div>
 
@@ -73,7 +73,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
                 id="dish-city"
                 value={filters.city || ''}
                 onChange={(e) => onFilterChange('city', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gold-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-accent-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
               >
                 <option value="">{t('filters.all')}</option>
                 {CITIES.map((city) => (
@@ -95,7 +95,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
                 id="dish-cacherout"
                 value={filters.cacherout || ''}
                 onChange={(e) => onFilterChange('cacherout', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gold-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-accent-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
               >
                 <option value="">{t('filters.all')}</option>
                 {CACHEROUT.map((option) => (
@@ -117,7 +117,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
                 id="dish-category"
                 value={filters.category || ''}
                 onChange={(e) => onFilterChange('category', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gold-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-accent-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
               >
                 <option value="">{t('filters.all')}</option>
                 {CATEGORIES.map((cat) => (
@@ -139,7 +139,7 @@ const StickyFilters = ({ filters, onFilterChange, onClearFilters, activeCount })
                 id="dish-sort"
                 value={filters.sort || 'popular'}
                 onChange={(e) => onFilterChange('sort', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-gold-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-accent-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
               >
                 <option value="popular">{t('filters.sort.popular')}</option>
                 <option value="recent">{t('filters.sort.recent')}</option>

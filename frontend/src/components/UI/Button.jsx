@@ -14,19 +14,19 @@ const Button = ({
   icon: Icon,
 }) => {
   const baseClasses =
-    'relative min-h-11 font-display font-medium rounded-full transition-all duration-300 flex items-center justify-center gap-2 tracking-wide overflow-hidden group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 disabled:pointer-events-none';
+    'relative min-h-11 font-display font-medium rounded-full transition-all duration-300 flex items-center justify-center gap-2 tracking-wide overflow-hidden group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 disabled:pointer-events-none';
 
   const variants = {
     primary:
-      'bg-gradient-to-r from-gold-500 to-gold-600 text-white shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 border border-transparent',
+      'bg-gradient-to-r from-accent-500 to-accent-600 text-white shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 border border-transparent',
     secondary:
       'bg-olive-600 hover:bg-olive-700 text-white shadow-lg shadow-olive-600/20 hover:shadow-olive-600/40 border border-transparent',
     outline:
-      'bg-transparent border-2 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-white',
+      'bg-transparent border-2 border-accent-500 text-accent-500 hover:bg-accent-500 hover:text-white',
     ghost:
-      'text-gray-600 dark:text-gray-300 hover:text-gold-500 hover:bg-gold-50 dark:hover:bg-gold-900/10',
+      'text-gray-600 dark:text-gray-300 hover:text-accent-500 hover:bg-accent-50 dark:hover:bg-accent-900/10',
     luxury:
-      'bg-black text-gold-500 border border-gold-500/30 hover:border-gold-500 hover:bg-gold-500 hover:text-white shadow-xl shadow-gold-900/20',
+      'bg-black text-accent-500 border border-accent-500/30 hover:border-accent-500 hover:bg-accent-500 hover:text-white shadow-xl shadow-accent-900/20',
     danger:
       'bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg shadow-red-500/20 hover:shadow-red-500/40',
   };

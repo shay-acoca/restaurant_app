@@ -1,302 +1,288 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAuthStore } from '../../store/authStore';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Menu,
-  X,
-  User,
-  LogOut,
+  Calendar,
+  ChevronDown,
   Globe,
-  ChefHat,
   Heart,
   LayoutDashboard,
-  Calendar,
+  LogOut,
+  Menu,
+  Store,
+  User,
+  X,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Button from '../UI/Button';
-import { getImageUrl } from '../../utils/helpers';
+import { useAuthStore } from '../../store/authStore';
+import DemoLauncher from '../Demo/DemoLauncher';
 
-const Navbar = () => {
+const LANGUAGES = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'he', label: 'עברית' },
+];
+
+function useClickOutside(ref, onOutside) {
+  useEffect(() => {
+    const handler = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) onOutside();
+    };
+    document.addEventListener('pointerdown', handler);
+    return () => document.removeEventListener('pointerdown', handler);
+  }, [ref, onOutside]);
+}
+
+export default function Navbar() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated, user, logout } = useAuthStore();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [open, setOpen] = useState(null); // 'lang' | 'user' | 'mobile' | null
   const [scrolled, setScrolled] = useState(false);
+  const menusRef = useRef(null);
 
-  // Handle scroll effect for navbar background
+  useClickOutside(menusRef, () => setOpen((v) => (v === 'mobile' ? v : null)));
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => setOpen(null), [location.pathname]);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setOpen(null);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  const links = [
+    { to: '/restaurants', label: t('nav.restaurants') },
+    { to: '/dishes', label: t('nav.dishes') },
+    { to: '/about-project', label: t('nav.aboutProject') },
+  ];
+
+  const userLinks = [
+    { to: '/user-dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
+    ...(user?.isBusiness ? [{ to: '/my-restaurants', label: t('space.manage'), icon: Store }] : []),
+    { to: '/favorites', label: t('nav.favorites'), icon: Heart },
+    { to: '/reservations', label: t('reservations.pageTitle'), icon: Calendar },
+    { to: '/profile', label: t('nav.profile'), icon: User },
+  ];
 
   const handleLogout = () => {
     logout();
+    setOpen(null);
     navigate('/');
-    setUserMenuOpen(false);
   };
 
-  const changeLanguage = (lng) => {
-    i18n.changeLanguage(lng);
-    document.documentElement.dir = lng === 'he' ? 'rtl' : 'ltr';
-    setUserMenuOpen(false);
-  };
-
-  const navLinks = [
-    { to: '/', label: t('nav.home') },
-    { to: '/restaurants', label: t('nav.restaurants') },
-    { to: '/dishes', label: t('nav.dishes') },
-    { to: '/contact', label: t('nav.contact') },
-  ];
-
-  const isHome = location.pathname === '/';
+  const linkClass = ({ isActive }) =>
+    `rounded-full px-3.5 py-2 text-sm font-medium transition ${
+      isActive
+        ? 'bg-graphite-900 text-white'
+        : 'text-graphite-600 hover:bg-cream-100 hover:text-graphite-900'
+    }`;
 
   return (
-    <nav
-      className={`fixed top-0 start-0 end-0 z-50 transition-all duration-500 ease-in-out ${
-        scrolled || !isHome ? 'bg-black/80 backdrop-blur-md shadow-2xl py-2' : 'bg-transparent py-6'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || location.pathname !== '/'
+          ? 'border-b border-graphite-100 bg-cream-50/90 backdrop-blur-xl'
+          : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-6">
-        <div className="flex justify-between items-center">
-          {/* Logo Section */}
-          <Link to="/" className="group flex items-center gap-3">
-            <div className="relative w-12 h-12 flex items-center justify-center">
-              <div className="absolute inset-0 bg-gold-500/20 rounded-full blur-xl group-hover:bg-gold-500/30 transition-all duration-500" />
-              <div className="relative w-10 h-10 border-2 border-gold-500 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-sm group-hover:scale-105 transition-transform duration-500">
-                <ChefHat className="w-6 h-6 text-gold-500" />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-2xl font-display font-bold text-white tracking-wide">
-                FOOD
-                <span className="text-gold-500">.</span>
-              </span>
-              <span className="text-[0.65rem] uppercase tracking-[0.2em] text-gold-400 font-medium">
-                APP
-              </span>
-            </div>
-          </Link>
+      <nav
+        className="container mx-auto flex h-[4.5rem] items-center justify-between gap-4 px-5 md:px-8"
+        aria-label="Main"
+      >
+        <Link to="/" className="flex items-center gap-2.5" aria-label={t('brand.name')}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-graphite-900 font-display text-lg text-cream-50">
+            F
+          </span>
+          <span className="leading-tight">
+            <span className="block font-display text-lg text-graphite-900">{t('brand.name')}</span>
+            <span className="block text-[0.7rem] uppercase tracking-[0.16em] text-graphite-500">
+              {t('brand.tagline')}
+            </span>
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`relative text-sm font-medium tracking-wide uppercase transition-colors duration-300 ${
-                  location.pathname === link.to ? 'text-gold-500' : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                {link.label}
-                {location.pathname === link.to && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute -bottom-2 start-0 end-0 h-0.5 bg-gold-500 shadow-[0_0_10px_rgba(212,175,55,0.5)]"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </Link>
-            ))}
+        <div className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} className={linkClass}>
+              {l.label}
+            </NavLink>
+          ))}
+        </div>
+
+        <div ref={menusRef} className="flex items-center gap-2">
+          {/* Language */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setOpen(open === 'lang' ? null : 'lang')}
+              aria-expanded={open === 'lang'}
+              aria-haspopup="menu"
+              aria-label={t('language.select')}
+              className="flex h-10 items-center gap-1 rounded-full px-3 text-sm font-medium text-graphite-700 transition hover:bg-cream-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+            >
+              <Globe className="h-4 w-4" aria-hidden="true" />
+              <span className="uppercase">{i18n.language?.slice(0, 2)}</span>
+            </button>
+            <AnimatePresence>
+              {open === 'lang' && (
+                <motion.ul
+                  role="menu"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute end-0 mt-2 w-40 overflow-hidden rounded-xl border border-graphite-100 bg-white py-1 shadow-lift"
+                >
+                  {LANGUAGES.map((l) => (
+                    <li key={l.code} role="none">
+                      <button
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={i18n.language?.startsWith(l.code)}
+                        onClick={() => {
+                          i18n.changeLanguage(l.code);
+                          setOpen(null);
+                        }}
+                        className="flex w-full items-center justify-between px-4 py-2 text-start text-sm text-graphite-700 hover:bg-cream-100"
+                      >
+                        {l.label}
+                        {i18n.language?.startsWith(l.code) && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent-600" />
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Right Section */}
-          <div className="flex items-center gap-6">
-            {/* Language Selector */}
+          {isAuthenticated && user ? (
             <div className="relative hidden md:block">
               <button
-                onClick={() => setUserMenuOpen(userMenuOpen === 'lang' ? false : 'lang')}
-                aria-label={t('language.select')}
-                className="text-gray-300 hover:text-gold-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-full p-2"
+                type="button"
+                onClick={() => setOpen(open === 'user' ? null : 'user')}
+                aria-expanded={open === 'user'}
+                aria-haspopup="menu"
+                className="flex h-10 items-center gap-2 rounded-full border border-graphite-200 bg-white ps-1 pe-3 text-sm font-medium text-graphite-800 transition hover:border-graphite-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
               >
-                <Globe className="w-5 h-5" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-100 font-semibold text-accent-800">
+                  {(user.name || '?').slice(0, 1).toUpperCase()}
+                </span>
+                <span className="max-w-[9rem] truncate">{user.name}</span>
+                {user.isDemo && (
+                  <span className="rounded-full bg-accent-600 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-white">
+                    {user.offline ? t('demo.offline') : t('demo.badge')}
+                  </span>
+                )}
+                <ChevronDown className="h-4 w-4 text-graphite-500" aria-hidden="true" />
               </button>
               <AnimatePresence>
-                {userMenuOpen === 'lang' && (
+                {open === 'user' && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute end-0 top-full mt-4 w-40 bg-dark-900 border border-white/10 rounded-xl shadow-2xl py-2 overflow-hidden"
+                    role="menu"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute end-0 mt-2 w-60 overflow-hidden rounded-xl border border-graphite-100 bg-white py-1 shadow-lift"
                   >
-                    {[
-                      { code: 'fr', label: 'Français' },
-                      { code: 'en', label: 'English' },
-                      { code: 'he', label: 'עברית' },
-                    ].map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => changeLanguage(lang.code)}
-                        className={`block w-full text-start px-4 py-2 text-sm transition-colors ${
-                          i18n.language === lang.code
-                            ? 'bg-gold-500/10 text-gold-500'
-                            : 'text-gray-400 hover:bg-white/5 hover:text-white'
-                        }`}
+                    {userLinks.map(({ to, label, icon: Icon }) => (
+                      <Link
+                        key={to}
+                        to={to}
+                        role="menuitem"
+                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-graphite-700 hover:bg-cream-100"
                       >
-                        {lang.label}
-                      </button>
+                        <Icon className="h-4 w-4 text-graphite-400" aria-hidden="true" /> {label}
+                      </Link>
                     ))}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-3 border-t border-graphite-100 px-4 py-2.5 text-start text-sm text-graphite-700 hover:bg-cream-100"
+                    >
+                      <LogOut className="h-4 w-4 text-graphite-400" aria-hidden="true" />{' '}
+                      {t('nav.logout')}
+                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
+          ) : (
+            <div className="hidden items-center gap-2 md:flex">
+              <Link
+                to="/login"
+                className="rounded-full px-4 py-2 text-sm font-medium text-graphite-700 transition hover:bg-cream-100"
+              >
+                {t('nav.login')}
+              </Link>
+              <DemoLauncher className="!min-h-10 !px-4 !py-2" />
+            </div>
+          )}
 
-            {isAuthenticated ? (
-              <div className="relative">
-                <button
-                  onClick={() => setUserMenuOpen(userMenuOpen === 'user' ? false : 'user')}
-                  aria-label={t('nav.profile')}
-                  className="flex items-center gap-3 ps-4 border-s border-white/10 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-full"
-                >
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 p-[1px] group-hover:shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all duration-300">
-                    <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden">
-                      {user?.avatar ? (
-                        <img
-                          src={getImageUrl(user.avatar)}
-                          alt={user.name}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.target.style.display = 'none';
-                            e.target.nextSibling.style.display = 'block';
-                          }}
-                        />
-                      ) : (
-                        <User className="w-4 h-4 text-gold-500" />
-                      )}
-                      <User className="w-4 h-4 text-gold-500 hidden" />
-                    </div>
-                  </div>
-                  <span className="hidden sm:block text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
-                    {user?.name}
-                  </span>
-                </button>
-
-                <AnimatePresence>
-                  {userMenuOpen === 'user' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                      className="absolute end-0 top-full mt-4 w-60 bg-dark-900 border border-white/10 rounded-xl shadow-2xl py-2 overflow-hidden"
-                    >
-                      <div className="px-4 py-3 border-b border-white/5 mb-2">
-                        <p className="text-sm font-medium text-white">{user?.name}</p>
-                        <p className="text-xs text-gray-500 truncate">{user?.email}</p>
-                      </div>
-
-                      <Link
-                        to="/user-dashboard"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <LayoutDashboard className="w-4 h-4 text-gold-500" />
-                        {t('nav.dashboard')}
-                      </Link>
-                      <Link
-                        to="/profile"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <User className="w-4 h-4 text-gold-500" />
-                        {t('nav.profile')}
-                      </Link>
-                      <Link
-                        to="/favorites"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <Heart className="w-4 h-4 text-gold-500" />
-                        {t('nav.favorites')}
-                      </Link>
-                      <Link
-                        to="/reservations"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <Calendar className="w-4 h-4 text-gold-500" />
-                        {t('reservations.pageTitle')}
-                      </Link>
-
-                      <div className="mt-2 pt-2 border-t border-white/5">
-                        <button
-                          onClick={handleLogout}
-                          className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors"
-                        >
-                          <LogOut className="w-4 h-4" />
-                          {t('nav.logout')}
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ) : (
-              <div className="hidden md:flex items-center gap-4 ps-4 border-s border-white/10">
-                <Link
-                  to="/login"
-                  className="text-sm font-medium text-gray-300 hover:text-white transition-colors"
-                >
-                  {t('nav.login')}
-                </Link>
-                <Link to="/register">
-                  <Button variant="primary" size="sm">
-                    {t('nav.register')}
-                  </Button>
-                </Link>
-              </div>
-            )}
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-              className="md:hidden text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-full p-2"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}
+            aria-expanded={open === 'mobile'}
+            aria-controls="mobile-menu"
+            aria-label={open === 'mobile' ? t('nav.closeMenu') : t('nav.openMenu')}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-graphite-800 hover:bg-cream-100 md:hidden"
+          >
+            {open === 'mobile' ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {open === 'mobile' && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-dark-900 border-t border-white/10 overflow-hidden"
+            className="overflow-hidden border-b border-graphite-100 bg-cream-50 md:hidden"
           >
-            <div className="container mx-auto px-6 py-6 space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-lg font-medium text-gray-300 hover:text-gold-500 transition-colors"
-                >
-                  {link.label}
-                </Link>
+            <div className="flex flex-col gap-1 px-5 pb-6 pt-2">
+              {links.map((l) => (
+                <NavLink key={l.to} to={l.to} className={linkClass}>
+                  {l.label}
+                </NavLink>
               ))}
-
-              {!isAuthenticated && (
-                <div className="pt-4 mt-4 border-t border-white/10 flex flex-col gap-4">
+              <div className="my-2 border-t border-graphite-100" />
+              {isAuthenticated ? (
+                <>
+                  {userLinks.map(({ to, label }) => (
+                    <NavLink key={to} to={to} className={linkClass}>
+                      {label}
+                    </NavLink>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="rounded-full px-3.5 py-2 text-start text-sm font-medium text-graphite-600 hover:bg-cream-100"
+                  >
+                    {t('nav.logout')}
+                  </button>
+                </>
+              ) : (
+                <div className="flex flex-col gap-2 pt-1">
+                  <DemoLauncher className="w-full" />
                   <Link
                     to="/login"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-center py-2 text-gray-300 hover:text-white"
+                    className="rounded-full border border-graphite-200 px-4 py-2.5 text-center text-sm font-medium text-graphite-800"
                   >
                     {t('nav.login')}
-                  </Link>
-                  <Link to="/register" onClick={() => setMobileMenuOpen(false)} className="w-full">
-                    <Button variant="primary" fullWidth>
-                      {t('nav.register')}
-                    </Button>
                   </Link>
                 </div>
               )}
@@ -304,8 +290,6 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

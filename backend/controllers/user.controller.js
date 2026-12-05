@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const Restaurant = require('../models/Restaurant');
 const Dish = require('../models/Dish');
@@ -7,6 +8,14 @@ const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const cloudinary = require('../config/cloudinary');
 const { uploadBuffer } = require('../utils/cloudinaryUpload');
+const { pick } = require('../utils/http');
+
+// Fields a user may change on their own profile. Everything else (roles,
+// lockout counters, reset tokens, favorites arrays...) is server-managed.
+const PROFILE_FIELDS = ['name', 'email'];
+
+const demoForbidden = (res) =>
+  res.status(403).json({ message: 'Demo accounts are shared: this action is disabled in demo mode.' });
 
 const generateToken = (userId, isAdmin, isBusiness) => {
   return jwt.sign({ _id: userId, isAdmin, isBusiness }, process.env.JWT_SECRET, {
@@ -28,7 +37,7 @@ exports.register = async (req, res) => {
       name,
       email,
       password,
-      isBusiness: isBusiness || false
+      isBusiness: isBusiness === true
     });
     
     await user.save();
@@ -49,7 +58,7 @@ exports.register = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json({ message: 'Registration failed', error: error.message });
+    res.status(500).json({ message: 'Registration failed' });
   }
 };
 
@@ -95,7 +104,7 @@ exports.login = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json({ message: 'Login failed', error: error.message });
+    res.status(500).json({ message: 'Login failed' });
   }
 };
 
@@ -157,16 +166,9 @@ exports.updateUser = async (req, res) => {
       return res.status(403).json({ message: 'Access denied. You can only update your own profile.' });
     }
 
-    const { password, isAdmin, isBusiness, ...updateData } = req.body;
-    // Prevent updating password directly here if strictly following "Modify profile" usually implies names/details.
-    // If password update is allowed via this route, it should be hashed. User model pre-save hooks handle hashing if using .save(), but findByIdAndUpdate bypasses middleware unless careful.
-    // The previous implementation used findByIdAndUpdate. 
-    // To be safe and simple, let's allow updating name, avatar, etc.
-    // If password is sent, we might need to handle it.
-    
-    // PDF says "Modifier profil utilisateur". 
-    // Let's exclude password/roles from this general update to stay safe, unless specified otherwise.
-    
+    if (req.user.isDemo) return demoForbidden(res);
+    const updateData = pick(req.body, PROFILE_FIELDS);
+
     const user = await User.findByIdAndUpdate(
       req.params.id,
       updateData,
@@ -190,6 +192,7 @@ exports.updateIsBusiness = async (req, res) => {
       return res.status(403).json({ message: 'Access denied. You can only update your own status.' });
     }
 
+    if (req.user.isDemo) return demoForbidden(res);
     const { isBusiness } = req.body;
     if (typeof isBusiness !== 'boolean') {
       return res.status(400).json({ message: 'isBusiness must be a boolean' });
@@ -217,6 +220,10 @@ exports.deleteUser = async (req, res) => {
     if (req.userId.toString() !== req.params.id && !req.user.isAdmin) {
       return res.status(403).json({ message: 'Access denied' });
     }
+    if (req.user.isDemo) return demoForbidden(res);
+
+    const target = await User.findById(req.params.id);
+    if (target && target.isDemo) return demoForbidden(res);
 
     const user = await User.findByIdAndDelete(req.params.id);
     
@@ -233,7 +240,8 @@ exports.deleteUser = async (req, res) => {
 // PUT /users/profile - Update own profile (name, email)
 exports.updateProfile = async (req, res) => {
   try {
-    const { password, isAdmin, isBusiness, avatar, avatarPublicId, _id, ...updateData } = req.body;
+    const updateData = pick(req.body, PROFILE_FIELDS);
+    if (req.user.isDemo && updateData.email) return demoForbidden(res);
 
     const user = await User.findByIdAndUpdate(
       req.userId,
@@ -325,6 +333,7 @@ exports.addToFavorites = async (req, res) => {
                 : type === 'dish' || type === 'dishes' ? 'likedDishes'
                 : null;
     if (!field) return res.status(400).json({ message: 'Invalid favorite type' });
+    if (!mongoose.isValidObjectId(itemId)) return res.status(400).json({ message: 'Invalid itemId' });
 
     const user = await User.findByIdAndUpdate(
       req.userId,
@@ -369,9 +378,9 @@ exports.forgotPassword = async (req, res) => {
     const { email } = req.body;
     if (!email) return res.status(400).json({ message: 'Email is required' });
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: String(email) });
     // Always respond 200 to avoid email enumeration
-    if (!user) {
+    if (!user || user.isDemo) {
       return res.json({ message: 'If an account exists, a reset link has been sent.' });
     }
 
@@ -398,7 +407,7 @@ exports.resetPassword = async (req, res) => {
     if (!token || !password) {
       return res.status(400).json({ message: 'token and password are required' });
     }
-    if (password.length < 6) {
+    if (typeof token !== 'string' || typeof password !== 'string' || password.length < 6) {
       return res.status(400).json({ message: 'Password must be at least 6 characters' });
     }
 
@@ -463,8 +472,7 @@ exports.getDashboardStats = async (req, res) => {
       const totalRestaurants = restaurants.length;
       const totalDishes = dishes.length;
       const totalLikes = dishes.reduce((acc, dish) => acc + (dish.likes ? dish.likes.length : 0), 0);
-      const averageRating = 4.8; // Mock rating
-      
+
       // Top Dishes
       const topDishes = [...dishes]
         .sort((a, b) => (b.likes ? b.likes.length : 0) - (a.likes ? a.likes.length : 0))
@@ -473,7 +481,7 @@ exports.getDashboardStats = async (req, res) => {
           _id: dish._id,
           name: dish.title,
           image: dish.image,
-          rating: { average: 4.5, count: dish.likes ? dish.likes.length : 0 }
+          likes: dish.likes ? dish.likes.length : 0
         }));
 
       return res.json({
@@ -481,13 +489,14 @@ exports.getDashboardStats = async (req, res) => {
         overview: {
           totalRestaurants,
           totalDishes,
-          totalLikes,
-          averageRating
+          totalLikes
         },
         restaurants: restaurants.map(r => ({
           _id: r._id,
           name: r.name,
-          address: r.address ? (typeof r.address === 'string' ? JSON.parse(r.address) : r.address) : {}, 
+          address: r.address,
+          city: r.city,
+          status: r.status,
           logo: r.logo
         })),
         topDishes
@@ -497,8 +506,6 @@ exports.getDashboardStats = async (req, res) => {
       // Favorites
       const favoritesCount = (user.favoriteRecipes ? user.favoriteRecipes.length : 0) + (user.likedDishes ? user.likedDishes.length : 0);
       
-      // Posts created
-      // We need CommunityPost model here, let's require it at top or inline if circular dependency is an issue (it shouldn't be)
       const CommunityPost = require('../models/CommunityPost');
       const posts = await CommunityPost.find({ userId: userId });
       const postsCount = posts.length;

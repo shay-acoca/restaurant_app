@@ -21,10 +21,10 @@ const PremiumRestaurantCard = ({ restaurant }) => {
       transition={{ duration: 0.4 }}
       className="group"
     >
-      <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-gold-500/30">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border-2 border-transparent hover:border-accent-500/30">
         <Link
           to={`/restaurants/${restaurant._id}`}
-          className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
         >
           <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
             <motion.img
@@ -51,7 +51,7 @@ const PremiumRestaurantCard = ({ restaurant }) => {
 
             {restaurant.cacherout && (
               <div className="absolute top-4 start-4">
-                <span className="px-4 py-2 bg-gold-500 text-white text-sm font-bold rounded-full shadow-xl flex items-center gap-2">
+                <span className="px-4 py-2 bg-accent-500 text-white text-sm font-bold rounded-full shadow-xl flex items-center gap-2">
                   <Award className="w-4 h-4" />
                   {localizeValue(restaurant.cacherout, i18n.language)}
                 </span>
@@ -60,7 +60,7 @@ const PremiumRestaurantCard = ({ restaurant }) => {
 
             {restaurant.rating?.average > 0 && (
               <div className="absolute top-4 end-4 px-3 py-1 bg-white/95 backdrop-blur-sm rounded-full flex items-center gap-1">
-                <Star className="w-4 h-4 fill-gold-500 text-gold-500" />
+                <Star className="w-4 h-4 fill-accent-500 text-accent-500" />
                 <span className="font-bold text-gray-900">
                   {restaurant.rating.average.toFixed(1)}
                 </span>
@@ -68,7 +68,7 @@ const PremiumRestaurantCard = ({ restaurant }) => {
             )}
 
             <div className="absolute bottom-0 start-0 end-0 p-4 sm:p-6">
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-2 group-hover:text-gold-400 transition-colors line-clamp-1">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-2 group-hover:text-accent-400 transition-colors line-clamp-1">
                 {localizeValue(restaurant.name, i18n.language)}
               </h3>
               {(restaurant.address?.city || restaurant.address?.street) && (
@@ -86,7 +86,7 @@ const PremiumRestaurantCard = ({ restaurant }) => {
           </div>
         </Link>
 
-        <div className="p-4 sm:p-6 bg-gradient-to-br from-white to-cream-50 dark:from-gray-800 dark:to-dark-900">
+        <div className="p-4 sm:p-6 bg-gradient-to-br from-white to-cream-50 dark:from-gray-800 dark:to-graphite-900">
           <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
             {localizeValue(restaurant.description, i18n.language)}
           </p>
@@ -111,7 +111,7 @@ const PremiumRestaurantCard = ({ restaurant }) => {
 
           <Link
             to={`/restaurants/${restaurant._id}`}
-            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-600 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white shadow-md transition-all hover:from-gold-600 hover:to-gold-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent-500 to-accent-600 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white shadow-md transition-all hover:from-accent-600 hover:to-accent-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
           >
             <UtensilsCrossed className="w-4 h-4" aria-hidden="true" />
             {t('restaurantsPage.viewDetails')}

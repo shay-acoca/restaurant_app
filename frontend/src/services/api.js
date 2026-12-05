@@ -15,7 +15,8 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = useAuthStore.getState().token;
-  if (token) {
+  // Offline demo sessions have no server-side identity: never send them.
+  if (token && !token.startsWith('offline-')) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -24,11 +25,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Handle 401 unauthorized
-    if (error.response?.status === 401) {
+    // Expired or invalid session: sign out and send the user to the login page.
+    const { token } = useAuthStore.getState();
+    if (error.response?.status === 401 && token && !token.startsWith('offline-')) {
       useAuthStore.getState().logout();
       if (window.location.pathname !== '/login') {
-        window.location.href = '/login';
+        window.location.href = '/login?expired=1';
       }
     }
 
@@ -67,6 +69,11 @@ export const authAPI = {
   resetPassword: (token, password) => api.post('/users/reset-password', { token, password }),
 };
 
+export const demoAPI = {
+  /** POST /api/demo/session → { token, user } for a shared demo account */
+  startSession: (role = 'user') => api.post('/demo/session', { role }),
+};
+
 export const usersAPI = {
   getAll: (params) => api.get('/users', { params }),
   getById: (id) => api.get(`/users/${id}`),
@@ -95,14 +102,9 @@ export const likeAPI = {
 export const restaurantAPI = {
   getAll: (params) => api.get('/restaurants', { params }),
   getById: (id) => api.get(`/restaurants/${id}`),
-  create: (data) =>
-    api.post('/restaurants', data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
-  update: (id, data) =>
-    api.put(`/restaurants/${id}`, data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
+  // JSON bodies: these routes validate with Joi and do not accept multipart.
+  create: (data) => api.post('/restaurants', data),
+  update: (id, data) => api.put(`/restaurants/${id}`, data),
   delete: (id) => api.delete(`/restaurants/${id}`),
   getMyRestaurants: () => api.get('/restaurants/my-restaurants'),
 };
@@ -110,14 +112,8 @@ export const restaurantAPI = {
 export const dishAPI = {
   getAll: (params) => api.get('/dishes', { params }),
   getById: (id) => api.get(`/dishes/${id}`),
-  create: (data) =>
-    api.post('/dishes', data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
-  update: (id, data) =>
-    api.put(`/dishes/${id}`, data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
+  create: (data) => api.post('/dishes', data),
+  update: (id, data) => api.put(`/dishes/${id}`, data),
   delete: (id) => api.delete(`/dishes/${id}`),
   like: (id) => api.post(`/dishes/${id}/like`),
 };

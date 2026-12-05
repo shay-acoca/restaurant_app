@@ -1,0 +1,33 @@
+name: Reset demo data
+
+# Manual reset of the public demo database. The API already re-seeds itself
+# at start-up once a day when DEMO_MODE=true (lib/demoSeed.js), so this is only
+# needed to force a reset. Requires the repository secret DEMO_MONGODB_URI
+# (Settings > Secrets and variables > Actions).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'shay-acoca' }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --omit=dev
+      - name: Seed demo environment
+        env:
+          MONGODB_URI: ${{ secrets.DEMO_MONGODB_URI }}
+        run: |
+          if [ -z "$MONGODB_URI" ]; then echo "DEMO_MONGODB_URI secret is not set"; exit 1; fi
+          npm run seed:demo

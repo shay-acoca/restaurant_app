@@ -109,7 +109,7 @@
     "errors": {
       "required": "Required field",
       "invalidEmail": "Invalid email format",
-      "passwordMin": "Minimum 6 characters required",
+      "passwordMin": "Minimum 8 characters required",
       "passwordMatch": "Passwords do not match"
     }
   },
@@ -280,7 +280,8 @@
       "season": "Season",
       "yes": "Yes",
       "no": "No"
-    }
+    },
+    "related": "You may also like"
   },
   "filters": {
     "title": "Filters",
@@ -735,17 +736,17 @@
     "text": "This protected section is reserved for version 2. The public restaurant guide remains available."
   },
   "reservations": {
-    "title": "Book a table",
+    "title": "Plan a table (simulation)",
     "pageTitle": "My reservations",
-    "pageSubtitle": "Manage all your bookings in one place",
+    "pageSubtitle": "Simulated bookings, stored in this browser only.",
     "badge": "Personal space",
     "bookingAt": "Booking at",
-    "confirmButton": "Confirm reservation",
+    "confirmButton": "Save simulated reservation",
     "cancel": "Cancel",
     "cancelSuccess": "Reservation cancelled",
     "deleteSuccess": "Reservation deleted",
-    "successTitle": "Reservation confirmed",
-    "successMessage": "Your table is booked at {{restaurant}}",
+    "successTitle": "Simulated reservation saved",
+    "successMessage": "Saved in your browser for {{restaurant}}. No request was sent to the restaurant.",
     "successDetails": "On {{date}} at {{time}} for {{guests}} guests.",
     "viewMine": "View my reservations",
     "viewRestaurant": "View restaurant",
@@ -982,7 +983,7 @@
     "noResultsDesc": "Try other keywords or browse our categories."
   },
   "footer": {
-    "description": "The first digital platform dedicated to the promotion of Israeli cuisine worldwide.",
+    "description": "A restaurant and dish guide for Israel, built as a full-stack portfolio project: React, Node.js, Express and MongoDB.",
     "explore": "Explore",
     "account": "Member Area",
     "newsletter": {
@@ -1125,5 +1126,208 @@
     "quotaExceeded": "Google Places quota exceeded",
     "apiRestrictions": "Incorrect API restrictions",
     "serverRestrictions": "Incorrect server restrictions"
+  },
+  "brand": {
+    "name": "Flavors of Israel",
+    "tagline": "Restaurant guide"
+  },
+  "demo": {
+    "cta": "Explore live demo",
+    "explorer": "Food explorer",
+    "owner": "Restaurant owner",
+    "explorerHint": "Save favorites, plan a table, browse your space.",
+    "ownerHint": "See the owner space with restaurants and a pending submission.",
+    "badge": "Demo",
+    "offline": "Offline demo",
+    "starting": "Starting demo…",
+    "started": "Demo session started",
+    "startedOffline": "Offline demo: the server is asleep, data stays in this browser.",
+    "title": "Try it in two minutes",
+    "subtitle": "No sign-up. Pick a role and the app opens with a shared demo account.",
+    "note": "Demo accounts are shared and reset every night. They cannot change e-mail, password or be deleted.",
+    "or": "or"
+  },
+  "data": {
+    "notice": "Demo data. Some venues are real Israeli restaurants, others are fictional. Scores, prices, hours and menus are illustrative: check with the venue before you go.",
+    "short": "Illustrative demo data",
+    "score": "Demo score",
+    "sourceApi": "Live API",
+    "sourceLocal": "Offline dataset"
+  },
+  "showcase": {
+    "heroEyebrow": "A guide to eating well in Israel",
+    "heroTitle": "From the Carmel market to a Jerusalem tasting counter.",
+    "heroSubtitle": "Find restaurants and signature dishes by city, cuisine and kashrut, then keep the places you want to try.",
+    "searchPlaceholder": "Search a restaurant, a dish, a city…",
+    "search": "Search",
+    "statsRestaurants": "restaurants",
+    "statsCities": "cities",
+    "statsDishes": "dishes",
+    "citiesEyebrow": "Destinations",
+    "citiesTitle": "Explore by city",
+    "citiesSubtitle": "Hover a city to preview it, open it to see every restaurant there.",
+    "seeCity": "See {{city}}",
+    "popularEyebrow": "Highest demo scores",
+    "popularTitle": "Restaurants people come back to",
+    "viewAll": "View all restaurants",
+    "dishesEyebrow": "Traditional & modern",
+    "dishesTitle": "Dishes worth the trip",
+    "allDishes": "All dishes",
+    "categoriesEyebrow": "Categories",
+    "categoriesTitle": "What are you hungry for?",
+    "from": "from",
+    "restaurantsCount_one": "{{count}} restaurant",
+    "restaurantsCount_other": "{{count}} restaurants",
+    "dishesCount_one": "{{count}} dish",
+    "dishesCount_other": "{{count}} dishes"
+  },
+  "restaurantsList": {
+    "title": "Restaurants",
+    "subtitle": "Filter by city, cuisine, kashrut and budget. Results update instantly.",
+    "searchLabel": "Search",
+    "city": "City",
+    "cuisine": "Cuisine",
+    "kosher": "Kashrut",
+    "price": "Budget",
+    "all": "All",
+    "clear": "Clear filters",
+    "empty": "No restaurant matches these filters.",
+    "recommended": "Close matches outside your filters",
+    "notKosher": "Not kosher",
+    "kosherShort": "Kosher",
+    "results_one": "{{count}} restaurant",
+    "results_other": "{{count}} restaurants"
+  },
+  "restaurantMap": {
+    "title": "Location",
+    "open": "Open in OpenStreetMap",
+    "approx": "Approximate location"
+  },
+  "favoritesUi": {
+    "add": "Save to favorites",
+    "remove": "Remove from favorites",
+    "saved": "Saved to favorites",
+    "removed": "Removed from favorites"
+  },
+  "space": {
+    "title": "Your space",
+    "welcome": "Welcome, {{name}}",
+    "liveDemo": "You are using a shared demo account on the live API. Changes are reset every night.",
+    "offlineDemo": "Offline demo: the API is asleep, so this session lives only in your browser. Favorites and simulated reservations still work.",
+    "savedRestaurants": "Saved restaurants",
+    "savedDishes": "Saved dishes",
+    "reservations": "Simulated reservations",
+    "recent": "Recently saved",
+    "nothing": "Nothing saved yet. Tap the heart on a restaurant or a dish.",
+    "myRestaurants": "My restaurants",
+    "ownerOffline": "In the seeded database, these two catalog restaurants belong to the demo owner. Managing them needs the live API.",
+    "status": {
+      "approved": "Published",
+      "pending": "Waiting for review",
+      "rejected": "Rejected"
+    },
+    "shortcuts": "Shortcuts",
+    "browse": "Browse restaurants",
+    "noRestaurants": "No restaurant yet.",
+    "manage": "Manage my restaurants"
+  },
+  "caseStudy": {
+    "eyebrow": "Case study",
+    "title": "How Flavors of Israel is built",
+    "intro": "A full-stack restaurant guide: a React single-page app on Vercel, a Node.js / Express REST API on Render and a MongoDB Atlas database. The catalog is seeded from one dataset shared by the API and an offline fallback, so the site stays usable while the free-tier server wakes up.",
+    "archTitle": "Architecture",
+    "nodes": {
+      "browser": "Browser",
+      "spa": "React 19 SPA",
+      "spaDetail": "Vite, Tailwind, Zustand, i18next (EN/FR/HE + RTL), Framer Motion",
+      "api": "Express REST API",
+      "apiDetail": "JWT auth, Joi validation, Helmet, rate limits, role & ownership checks",
+      "db": "MongoDB Atlas",
+      "dbDetail": "Mongoose models: users, restaurants, dishes, posts, recipes",
+      "fallback": "Offline dataset",
+      "fallbackDetail": "Same catalog bundled with the app (code-split), used when the API is asleep"
+    },
+    "flowTitle": "What happens on a visit",
+    "flow": [
+      "The app asks the API for the catalog and waits at most 1.5 s.",
+      "If the API answers, pages show live MongoDB data; otherwise they render the bundled dataset and switch to live data when it arrives.",
+      "Links use slugs (/restaurants/machneyuda-jerusalem), so both sources share the same URLs.",
+      "“Explore live demo” requests a 2-hour token for a shared demo account; offline, it opens a clearly labelled browser-only session."
+    ],
+    "decisionsTitle": "Engineering decisions",
+    "decisions": [
+      [
+        "One catalog, two sources",
+        "The frontend dataset is exported to JSON and seeded into MongoDB, so the API and the fallback never drift apart."
+      ],
+      [
+        "Security by default",
+        "Whitelisted updates (no mass assignment), ownership checks on every write, filter sanitisation, credential rate limits, no secrets in logs."
+      ],
+      [
+        "Honest demo",
+        "Shared demo accounts cannot change credentials, reset nightly, never have admin rights. Demo data is labelled on every page."
+      ],
+      [
+        "Motion with restraint",
+        "Parallax and 3D tilt use GPU transforms only, never capture the scroll and switch off with prefers-reduced-motion or on touch screens."
+      ]
+    ],
+    "qualityTitle": "Quality",
+    "quality": [
+      "Backend: Jest + Supertest (API, validation, auth guards, authorization regressions against MongoDB in CI).",
+      "Frontend: Vitest unit tests (stores, catalog selectors) and Playwright end-to-end tests at 6 screen widths.",
+      "GitHub Actions runs everything on each push."
+    ],
+    "limitsTitle": "Current limitations",
+    "limits": [
+      "Recipes, community posts and the admin console have API endpoints but no finished UI yet.",
+      "Reservations are simulated in the browser; no request reaches a restaurant.",
+      "Some venues are real, others fictional; scores, prices and hours are illustrative."
+    ],
+    "source": "Source code on GitHub"
+  },
+  "owner": {
+    "title": "Manage my restaurants",
+    "subtitle": "Submit a restaurant, edit it and manage its menu. New restaurants stay private until an administrator approves them.",
+    "demoNote": "Shared demo: catalog restaurants are read-only, your additions are removed every night (limit 5 restaurants, 20 dishes).",
+    "offline": "Managing restaurants needs the live API. The server may be waking up: wait a minute, then start the demo again.",
+    "retry": "Restart the live demo",
+    "new": "New restaurant",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "readOnly": "Catalog (read-only in the demo)",
+    "dishes": "Menu",
+    "noDishes": "No dish yet.",
+    "addDish": "Add a dish",
+    "view": "View page",
+    "empty": "You have no restaurant yet.",
+    "created": "Restaurant submitted for review",
+    "updated": "Changes saved",
+    "deleted": "Deleted",
+    "dishAdded": "Dish added",
+    "confirmDelete": "Delete this item? This cannot be undone.",
+    "fields": {
+      "name": "Name",
+      "city": "City",
+      "address": "Address",
+      "cuisineType": "Cuisine",
+      "kosherLevel": "Kashrut",
+      "priceRange": "Price range",
+      "description": "Description",
+      "coverImage": "Cover image URL (optional)",
+      "title": "Dish name",
+      "price": "Price (₪)",
+      "category": "Category"
+    },
+    "errors": {
+      "required": "Required",
+      "min": "At least {{count}} characters",
+      "url": "Enter a full URL (https://…)",
+      "price": "Enter a price of 0 or more"
+    }
   }
 }

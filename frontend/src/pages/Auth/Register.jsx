@@ -18,7 +18,7 @@ const Register = () => {
   const schema = yup.object().shape({
     name: yup.string().required(t('auth.errors.required')),
     email: yup.string().email(t('auth.errors.invalidEmail')).required(t('auth.errors.required')),
-    password: yup.string().min(6, t('auth.errors.passwordMin')).required(t('auth.errors.required')),
+    password: yup.string().min(8, t('auth.errors.passwordMin')).required(t('auth.errors.required')),
     confirmPassword: yup
       .string()
       .oneOf([yup.ref('password'), null], t('auth.errors.passwordMatch'))
@@ -75,8 +75,8 @@ const Register = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <div className="w-16 h-16 bg-gold-500/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm border border-gold-500/30 rtl:ml-auto rtl:mr-0 ltr:mr-auto ltr:ml-0">
-              <ChefHat className="w-10 h-10 text-gold-400" />
+            <div className="w-16 h-16 bg-accent-500/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm border border-accent-500/30 rtl:ml-auto rtl:mr-0 ltr:mr-auto ltr:ml-0">
+              <ChefHat className="w-10 h-10 text-accent-400" />
             </div>
             <h1
               className="text-5xl font-display font-bold mb-6 leading-tight"
@@ -96,7 +96,7 @@ const Register = () => {
                   className="flex items-center justify-end gap-3"
                 >
                   <span className="text-gray-200 font-medium">{item}</span>
-                  <CheckCircle className="w-5 h-5 text-gold-400" />
+                  <CheckCircle className="w-5 h-5 text-accent-400" />
                 </motion.div>
               ))}
             </div>
@@ -170,7 +170,7 @@ const Register = () => {
               <input
                 type="checkbox"
                 id="isBusiness"
-                className="w-5 h-5 text-gold-600 rounded focus:ring-gold-500"
+                className="w-5 h-5 text-accent-600 rounded focus:ring-accent-500"
                 {...register('isBusiness')}
               />
               <label htmlFor="isBusiness" className="flex-1 cursor-pointer">
@@ -189,7 +189,7 @@ const Register = () => {
               variant="primary"
               fullWidth
               disabled={isSubmitting}
-              className="py-4 text-lg shadow-lg shadow-gold-500/20 mt-4"
+              className="py-4 text-lg shadow-lg shadow-accent-500/20 mt-4"
             >
               {isSubmitting ? (
                 <div className="flex items-center justify-center">
@@ -209,7 +209,7 @@ const Register = () => {
             {t('auth.hasAccount')}{' '}
             <Link
               to="/login"
-              className="text-gold-600 dark:text-gold-500 font-bold hover:underline"
+              className="text-accent-600 dark:text-accent-500 font-bold hover:underline"
             >
               {t('auth.login')}
             </Link>

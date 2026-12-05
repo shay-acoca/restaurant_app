@@ -7,7 +7,7 @@ const NotFound = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 flex items-center justify-center p-4 pt-24">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 flex items-center justify-center p-4 pt-24">
       <div className="text-center max-w-lg">
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
@@ -15,9 +15,9 @@ const NotFound = () => {
           transition={{ duration: 0.5 }}
           className="mb-8 relative"
         >
-          <div className="text-9xl font-display font-bold text-gold-500/20">404</div>
+          <div className="text-9xl font-display font-bold text-accent-500/20">404</div>
           <div className="absolute inset-0 flex items-center justify-center">
-            <UtensilsCrossed className="w-24 h-24 text-gold-500 rotate-45" />
+            <UtensilsCrossed className="w-24 h-24 text-accent-500 rotate-45" />
           </div>
         </motion.div>
 
@@ -33,7 +33,7 @@ const NotFound = () => {
 
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold-500 px-8 py-3 font-bold text-white shadow-lg transition-colors hover:bg-gold-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-500 px-8 py-3 font-bold text-white shadow-lg transition-colors hover:bg-accent-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
           >
             <Home className="w-5 h-5" aria-hidden="true" />
             {t('notFound.button')}

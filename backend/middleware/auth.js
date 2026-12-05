@@ -1,15 +1,21 @@
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
+
+const readToken = (req) => {
+  const header = req.header('Authorization') || '';
+  return header.startsWith('Bearer ') ? header.slice(7) : null;
+};
 
 const auth = async (req, res, next) => {
   try {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
-    
+    const token = readToken(req);
+
     if (!token) {
       return res.status(401).json({ message: 'No authentication token provided' });
     }
     
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
     const user = await User.findById(decoded._id).select('-password');
     
     if (!user) {
@@ -22,6 +28,23 @@ const auth = async (req, res, next) => {
   } catch (error) {
     res.status(401).json({ message: 'Invalid or expired token' });
   }
+};
+
+/** Attach req.user when a valid token is present, but never reject the request. */
+const optionalAuth = async (req, res, next) => {
+  const token = readToken(req);
+  if (!token) return next();
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
+    const user = await User.findById(decoded._id).select('-password');
+    if (user) {
+      req.user = user;
+      req.userId = user._id;
+    }
+  } catch (_) {
+    // invalid token on a public route: continue anonymously
+  }
+  next();
 };
 
 const isBusiness = (req, res, next) => {
@@ -42,6 +65,9 @@ const isOwnerOrAdmin = (Model) => {
   return async (req, res, next) => {
     try {
       const resourceId = req.params.id;
+      if (!mongoose.isValidObjectId(resourceId)) {
+        return res.status(404).json({ message: 'Resource not found' });
+      }
       const resource = await Model.findById(resourceId);
       
       if (!resource) {
@@ -60,9 +86,9 @@ const isOwnerOrAdmin = (Model) => {
       req.resource = resource;
       next();
     } catch (error) {
-      res.status(500).json({ message: 'Error checking ownership', error: error.message });
+      res.status(500).json({ message: 'Error checking ownership' });
     }
   };
 };
 
-module.exports = { auth, isBusiness, isAdmin, isOwnerOrAdmin };
+module.exports = { auth, optionalAuth, isBusiness, isAdmin, isOwnerOrAdmin };

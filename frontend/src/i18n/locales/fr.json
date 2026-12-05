@@ -109,7 +109,7 @@
     "errors": {
       "required": "Champ obligatoire",
       "invalidEmail": "Format d'email invalide",
-      "passwordMin": "6 caractères minimum requis",
+      "passwordMin": "8 caractères minimum requis",
       "passwordMatch": "Les mots de passe ne correspondent pas"
     }
   },
@@ -279,7 +279,8 @@
       "season": "Saison",
       "yes": "Oui",
       "no": "Non"
-    }
+    },
+    "related": "Vous aimerez aussi"
   },
   "filters": {
     "title": "Filtres",
@@ -734,17 +735,17 @@
     "text": "Cette section est protégée et reviendra dans une version 2. Les pages publiques du guide restent disponibles."
   },
   "reservations": {
-    "title": "Réserver une table",
+    "title": "Préparer une réservation (simulation)",
     "pageTitle": "Mes réservations",
-    "pageSubtitle": "Gérez toutes vos réservations en un seul endroit",
+    "pageSubtitle": "Réservations simulées, conservées uniquement dans ce navigateur.",
     "badge": "Espace personnel",
     "bookingAt": "Réservation chez",
-    "confirmButton": "Confirmer la réservation",
+    "confirmButton": "Enregistrer la réservation simulée",
     "cancel": "Annuler",
     "cancelSuccess": "Réservation annulée avec succès",
     "deleteSuccess": "Réservation supprimée",
-    "successTitle": "Réservation confirmée",
-    "successMessage": "Votre table est réservée chez {{restaurant}}",
+    "successTitle": "Réservation simulée enregistrée",
+    "successMessage": "Enregistrée dans votre navigateur pour {{restaurant}}. Aucune demande n’a été envoyée au restaurant.",
     "successDetails": "Le {{date}} à {{time}} pour {{guests}} personnes.",
     "viewMine": "Voir mes réservations",
     "viewRestaurant": "Voir le restaurant",
@@ -951,7 +952,7 @@
     "noResultsDesc": "Essayez d'autres mots-clés ou parcourez nos catégories."
   },
   "footer": {
-    "description": "La première plateforme digitale dédiée au rayonnement de la cuisine israélienne à travers le monde.",
+    "description": "Un guide des restaurants et des plats en Israël, réalisé comme projet portfolio full stack : React, Node.js, Express et MongoDB.",
     "explore": "Explorer",
     "account": "Espace Membre",
     "newsletter": {
@@ -1094,5 +1095,208 @@
     "quotaExceeded": "Quota Google Places dépassé",
     "apiRestrictions": "Restrictions API incorrectes",
     "serverRestrictions": "Restrictions serveur incorrectes"
+  },
+  "brand": {
+    "name": "Flavors of Israel",
+    "tagline": "Guide gastronomique"
+  },
+  "demo": {
+    "cta": "Explorer la démo",
+    "explorer": "Gourmet",
+    "owner": "Restaurateur",
+    "explorerHint": "Enregistrez des favoris, préparez une réservation, découvrez votre espace.",
+    "ownerHint": "Découvrez l’espace restaurateur avec ses restaurants et une demande en attente.",
+    "badge": "Démo",
+    "offline": "Démo hors ligne",
+    "starting": "Démarrage de la démo…",
+    "started": "Session de démo ouverte",
+    "startedOffline": "Démo hors ligne : le serveur est en veille, les données restent dans ce navigateur.",
+    "title": "Testez-la en deux minutes",
+    "subtitle": "Sans inscription. Choisissez un rôle et l’application s’ouvre avec un compte de démo partagé.",
+    "note": "Les comptes de démo sont partagés et réinitialisés chaque nuit. Leur e-mail et leur mot de passe ne peuvent pas être modifiés.",
+    "or": "ou"
+  },
+  "data": {
+    "notice": "Données de démonstration. Certains lieux sont de vrais restaurants israéliens, d’autres sont fictifs. Notes, prix, horaires et menus sont indicatifs : vérifiez auprès de l’établissement.",
+    "short": "Données de démonstration",
+    "score": "Note démo",
+    "sourceApi": "API en ligne",
+    "sourceLocal": "Jeu de données local"
+  },
+  "showcase": {
+    "heroEyebrow": "Le guide pour bien manger en Israël",
+    "heroTitle": "Du marché du Carmel au comptoir dégustation de Jérusalem.",
+    "heroSubtitle": "Trouvez restaurants et plats signature par ville, cuisine et cacherout, puis gardez ceux que vous voulez essayer.",
+    "searchPlaceholder": "Un restaurant, un plat, une ville…",
+    "search": "Rechercher",
+    "statsRestaurants": "restaurants",
+    "statsCities": "villes",
+    "statsDishes": "plats",
+    "citiesEyebrow": "Destinations",
+    "citiesTitle": "Explorer par ville",
+    "citiesSubtitle": "Survolez une ville pour la prévisualiser, ouvrez-la pour voir tous ses restaurants.",
+    "seeCity": "Voir {{city}}",
+    "popularEyebrow": "Meilleures notes démo",
+    "popularTitle": "Les adresses où l’on revient",
+    "viewAll": "Tous les restaurants",
+    "dishesEyebrow": "Tradition & modernité",
+    "dishesTitle": "Des plats qui valent le détour",
+    "allDishes": "Tous les plats",
+    "categoriesEyebrow": "Catégories",
+    "categoriesTitle": "Vous avez envie de quoi ?",
+    "from": "dès",
+    "restaurantsCount_one": "{{count}} restaurant",
+    "restaurantsCount_other": "{{count}} restaurants",
+    "dishesCount_one": "{{count}} plat",
+    "dishesCount_other": "{{count}} plats"
+  },
+  "restaurantsList": {
+    "title": "Restaurants",
+    "subtitle": "Filtrez par ville, cuisine, cacherout et budget. Les résultats se mettent à jour instantanément.",
+    "searchLabel": "Recherche",
+    "city": "Ville",
+    "cuisine": "Cuisine",
+    "kosher": "Cacherout",
+    "price": "Budget",
+    "all": "Tous",
+    "clear": "Effacer les filtres",
+    "empty": "Aucun restaurant ne correspond à ces filtres.",
+    "recommended": "Proches de votre recherche",
+    "notKosher": "Non casher",
+    "kosherShort": "Casher",
+    "results_one": "{{count}} restaurant",
+    "results_other": "{{count}} restaurants"
+  },
+  "restaurantMap": {
+    "title": "Localisation",
+    "open": "Ouvrir dans OpenStreetMap",
+    "approx": "Emplacement approximatif"
+  },
+  "favoritesUi": {
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "saved": "Ajouté aux favoris",
+    "removed": "Retiré des favoris"
+  },
+  "space": {
+    "title": "Votre espace",
+    "welcome": "Bienvenue, {{name}}",
+    "liveDemo": "Vous utilisez un compte de démo partagé sur l’API en ligne. Les changements sont réinitialisés chaque nuit.",
+    "offlineDemo": "Démo hors ligne : l’API est en veille, cette session n’existe que dans votre navigateur. Favoris et réservations simulées fonctionnent.",
+    "savedRestaurants": "Restaurants enregistrés",
+    "savedDishes": "Plats enregistrés",
+    "reservations": "Réservations simulées",
+    "recent": "Enregistrés récemment",
+    "nothing": "Rien d’enregistré. Touchez le cœur d’un restaurant ou d’un plat.",
+    "myRestaurants": "Mes restaurants",
+    "ownerOffline": "Dans la base de démo, ces deux restaurants du catalogue appartiennent au restaurateur de démo. Leur gestion nécessite l’API en ligne.",
+    "status": {
+      "approved": "Publié",
+      "pending": "En attente de validation",
+      "rejected": "Refusé"
+    },
+    "shortcuts": "Raccourcis",
+    "browse": "Parcourir les restaurants",
+    "noRestaurants": "Aucun restaurant pour le moment.",
+    "manage": "Gérer mes restaurants"
+  },
+  "caseStudy": {
+    "eyebrow": "Étude de cas",
+    "title": "Comment Flavors of Israel est construit",
+    "intro": "Un guide de restaurants full stack : une application React sur Vercel, une API REST Node.js / Express sur Render et une base MongoDB Atlas. Le catalogue provient d’un seul jeu de données partagé par l’API et par un mode hors ligne, pour que le site reste utilisable pendant le réveil du serveur gratuit.",
+    "archTitle": "Architecture",
+    "nodes": {
+      "browser": "Navigateur",
+      "spa": "SPA React 19",
+      "spaDetail": "Vite, Tailwind, Zustand, i18next (EN/FR/HE + RTL), Framer Motion",
+      "api": "API REST Express",
+      "apiDetail": "Auth JWT, validation Joi, Helmet, limitation de débit, contrôle des rôles et de la propriété",
+      "db": "MongoDB Atlas",
+      "dbDetail": "Modèles Mongoose : utilisateurs, restaurants, plats, publications, recettes",
+      "fallback": "Jeu de données hors ligne",
+      "fallbackDetail": "Le même catalogue intégré à l’application (chargé à la demande), utilisé quand l’API dort"
+    },
+    "flowTitle": "Ce qui se passe lors d’une visite",
+    "flow": [
+      "L’application demande le catalogue à l’API et attend au maximum 1,5 s.",
+      "Si l’API répond, les pages affichent les données MongoDB ; sinon elles affichent le jeu intégré puis basculent sur les données en ligne dès qu’elles arrivent.",
+      "Les liens utilisent des slugs (/restaurants/machneyuda-jerusalem) : les deux sources partagent les mêmes URL.",
+      "« Explorer la démo » demande un jeton de 2 h pour un compte de démo partagé ; hors ligne, une session locale clairement signalée s’ouvre."
+    ],
+    "decisionsTitle": "Choix techniques",
+    "decisions": [
+      [
+        "Un catalogue, deux sources",
+        "Le jeu de données du frontend est exporté en JSON puis chargé dans MongoDB : l’API et le mode hors ligne restent identiques."
+      ],
+      [
+        "Sécurité par défaut",
+        "Mises à jour filtrées (pas d’assignation de masse), contrôle de propriété à chaque écriture, filtres assainis, limitation des tentatives de connexion, aucun secret dans les logs."
+      ],
+      [
+        "Une démo honnête",
+        "Les comptes de démo partagés ne peuvent pas modifier leurs identifiants, sont réinitialisés chaque nuit et n’ont jamais de droits admin. Les données de démo sont signalées sur chaque page."
+      ],
+      [
+        "Des animations mesurées",
+        "Parallaxe et relief 3D n’utilisent que des transformations GPU, ne bloquent jamais le scroll et se désactivent avec la réduction des animations ou sur écran tactile."
+      ]
+    ],
+    "qualityTitle": "Qualité",
+    "quality": [
+      "Backend : Jest + Supertest (API, validation, authentification, régressions d’autorisation sur MongoDB en CI).",
+      "Frontend : tests unitaires Vitest (stores, sélecteurs du catalogue) et tests Playwright de bout en bout sur 6 largeurs d’écran.",
+      "GitHub Actions exécute l’ensemble à chaque push."
+    ],
+    "limitsTitle": "Limites actuelles",
+    "limits": [
+      "Recettes, publications et console d’administration ont des routes API mais pas encore d’interface finalisée.",
+      "Les réservations sont simulées dans le navigateur ; aucune demande n’est envoyée au restaurant.",
+      "Certains lieux sont réels, d’autres fictifs ; notes, prix et horaires sont indicatifs."
+    ],
+    "source": "Code source sur GitHub"
+  },
+  "owner": {
+    "title": "Gérer mes restaurants",
+    "subtitle": "Proposez un restaurant, modifiez-le et gérez sa carte. Les nouveaux restaurants restent privés jusqu’à leur validation par un administrateur.",
+    "demoNote": "Démo partagée : les restaurants du catalogue sont en lecture seule, vos ajouts sont supprimés chaque nuit (limite 5 restaurants, 20 plats).",
+    "offline": "La gestion des restaurants nécessite l’API en ligne. Le serveur se réveille peut-être : attendez une minute puis relancez la démo.",
+    "retry": "Relancer la démo en ligne",
+    "new": "Nouveau restaurant",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "readOnly": "Catalogue (lecture seule en démo)",
+    "dishes": "Carte",
+    "noDishes": "Aucun plat pour le moment.",
+    "addDish": "Ajouter un plat",
+    "view": "Voir la page",
+    "empty": "Vous n’avez pas encore de restaurant.",
+    "created": "Restaurant envoyé pour validation",
+    "updated": "Modifications enregistrées",
+    "deleted": "Supprimé",
+    "dishAdded": "Plat ajouté",
+    "confirmDelete": "Supprimer cet élément ? Cette action est définitive.",
+    "fields": {
+      "name": "Nom",
+      "city": "Ville",
+      "address": "Adresse",
+      "cuisineType": "Cuisine",
+      "kosherLevel": "Cacherout",
+      "priceRange": "Gamme de prix",
+      "description": "Description",
+      "coverImage": "URL de l’image de couverture (facultatif)",
+      "title": "Nom du plat",
+      "price": "Prix (₪)",
+      "category": "Catégorie"
+    },
+    "errors": {
+      "required": "Obligatoire",
+      "min": "Au moins {{count}} caractères",
+      "url": "Saisissez une URL complète (https://…)",
+      "price": "Saisissez un prix positif"
+    }
   }
 }

@@ -1,111 +1,173 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChefHat, Play, Info } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { getImageUrl } from '../../utils/helpers';
+import DemoLauncher from '../Demo/DemoLauncher';
+import useCatalog from '../../hooks/useCatalog';
+import useRichMotion from '../../hooks/useMotionPreference';
 import { HERO_IMAGES } from '../../data/constants';
+import { imageSrcSet, sizedImage } from '../../data/images.registry';
 
-const HeroLanding = () => {
+const QUICK_CITIES = ['Tel Aviv', 'Jerusalem', 'Haifa', 'Jaffa'];
+
+/**
+ * Landing hero: layered photo composition with scroll parallax (two planes moving
+ * at different speeds), editorial headline, catalog search and live catalog counts.
+ * Native scroll is never hijacked; parallax is off with prefers-reduced-motion.
+ */
+export default function HeroLanding() {
   const { t } = useTranslation();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const navigate = useNavigate();
+  const { restaurants, dishes } = useCatalog();
+  const [query, setQuery] = useState('');
   const ref = useRef(null);
+  const { parallax } = useRichMotion();
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const backY = useTransform(scrollYProgress, [0, 1], ['0%', parallax ? '18%' : '0%']);
+  const frontY = useTransform(scrollYProgress, [0, 1], ['0%', parallax ? '-14%' : '0%']);
+  const frontRotate = useTransform(scrollYProgress, [0, 1], [parallax ? -2 : 0, parallax ? 3 : 0]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.7], [1, parallax ? 0.2 : 1]);
+
+  const cityCount = new Set(restaurants.map((r) => r.city)).size;
+
+  const submit = (e) => {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(q ? `/restaurants?search=${encodeURIComponent(q)}` : '/restaurants');
+  };
 
   return (
-    <div
+    <section
       ref={ref}
-      className="relative min-h-[100dvh] flex items-center overflow-hidden bg-dark-900"
+      className="relative overflow-hidden bg-cream-50 pb-16 pt-28 md:pb-24 md:pt-36"
     >
-      {/* Background Carousel */}
-      <AnimatePresence mode="popLayout">
-        <motion.div
-          key={currentImageIndex}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.5 }}
-          className="absolute inset-0 z-0"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url('${getImageUrl(HERO_IMAGES[currentImageIndex])}')`,
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-dark-900/80 via-dark-900/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-dark-900/40" />
-        </motion.div>
-      </AnimatePresence>
-
-      <div className="relative z-10 px-4 md:px-16 max-w-7xl w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="max-w-3xl"
-        >
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 rounded-full border border-gold-500/30 flex items-center justify-center bg-dark-900/20 backdrop-blur-sm">
-              <ChefHat className="w-6 h-6 text-gold-500" />
-            </div>
-            <span className="text-gold-400 font-display tracking-widest uppercase text-sm">
-              {t('home.hero.badge')}
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight tracking-tight drop-shadow-lg">
-            {t('home.hero.title')}
+      <div className="container mx-auto grid grid-cols-1 items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <motion.div style={{ opacity: copyOpacity }} className="relative z-10 max-w-2xl">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-accent-700"
+          >
+            {t('showcase.heroEyebrow')}
+          </motion.p>
+          {/* The headline is the LCP element: render it immediately, no entrance animation. */}
+          <h1 className="font-display text-[2.6rem] leading-[1.05] tracking-tight text-graphite-900 sm:text-6xl lg:text-[4.25rem]">
+            {t('showcase.heroTitle')}
           </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12 }}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-graphite-600"
+          >
+            {t('showcase.heroSubtitle')}
+          </motion.p>
 
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-200 mb-8 sm:mb-10 leading-relaxed font-light drop-shadow-md max-w-2xl">
-            {t('home.hero.subtitle')}
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 md:gap-6">
-            <Link
-              to="/restaurants"
-              className="inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold text-black shadow-lg transition-colors hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          <motion.form
+            onSubmit={submit}
+            role="search"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mt-8 flex items-center gap-2 rounded-full border border-graphite-200 bg-white p-1.5 shadow-soft focus-within:border-accent-400 focus-within:ring-4 focus-within:ring-accent-100"
+          >
+            <label htmlFor="hero-search" className="sr-only">
+              {t('showcase.searchPlaceholder')}
+            </label>
+            <Search className="ms-3 h-5 w-5 shrink-0 text-graphite-400" aria-hidden="true" />
+            <input
+              id="hero-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('showcase.searchPlaceholder')}
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-graphite-900 placeholder:text-graphite-400 focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-graphite-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-graphite-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
             >
-              <Play className="w-6 h-6 fill-black" aria-hidden="true" />
-              {t('home.hero.cta')}
-            </Link>
+              {t('showcase.search')}
+            </button>
+          </motion.form>
 
-            <Link
-              to="/dishes"
-              className="inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-gray-500/30 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold text-white backdrop-blur-sm transition-colors hover:bg-gray-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-            >
-              <Info className="w-6 h-6" aria-hidden="true" />
-              {t('home.hero.moreInfo')}
-            </Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {QUICK_CITIES.map((city) => (
+              <Link
+                key={city}
+                to={`/restaurants?city=${encodeURIComponent(city)}`}
+                className="rounded-full border border-graphite-200 bg-white/70 px-3.5 py-1.5 text-sm text-graphite-700 transition hover:border-accent-300 hover:text-accent-700"
+              >
+                {city}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <DemoLauncher />
+            <dl className="flex gap-6 text-graphite-900">
+              {[
+                [restaurants.length, t('showcase.statsRestaurants')],
+                [cityCount, t('showcase.statsCities')],
+                [dishes.length, t('showcase.statsDishes')],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="font-display text-2xl leading-none">{value}</dd>
+                  <dd className="mt-1 text-xs uppercase tracking-wider text-graphite-500">
+                    {label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </motion.div>
-      </div>
 
-      {/* Carousel Indicators */}
-      <div className="absolute bottom-6 sm:bottom-10 end-4 sm:end-10 z-20 flex gap-2">
-        {HERO_IMAGES.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentImageIndex(index)}
-            aria-label={`${t('home.hero.slide')} ${index + 1}`}
-            className={`h-1 rounded-full transition-all duration-300 ${
-              index === currentImageIndex
-                ? 'w-6 sm:w-8 bg-gold-500'
-                : 'w-3 sm:w-4 bg-white/30 hover:bg-white/50'
-            }`}
-          />
-        ))}
+        {/* Layered image composition (two depth planes) */}
+        <div
+          className="relative mx-auto aspect-[4/5] w-full max-w-[560px] lg:me-0"
+          aria-hidden="true"
+        >
+          <motion.div
+            style={{ y: backY }}
+            className="absolute inset-x-6 top-0 bottom-16 overflow-hidden rounded-[2rem] bg-cream-200 shadow-lift"
+          >
+            <img
+              src={sizedImage(HERO_IMAGES[0], 1200)}
+              srcSet={imageSrcSet(HERO_IMAGES[0], [640, 960, 1200, 1600])}
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </motion.div>
+          <motion.div
+            style={{ y: frontY, rotate: frontRotate }}
+            className="absolute -bottom-2 start-0 w-[46%] overflow-hidden rounded-3xl border-4 border-cream-50 bg-cream-200 shadow-lift"
+          >
+            <img
+              src={sizedImage(HERO_IMAGES[3], 600)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </motion.div>
+          <motion.div
+            style={{ y: frontY }}
+            className="absolute -end-2 bottom-24 hidden rounded-2xl bg-white/90 px-4 py-3 shadow-lift backdrop-blur sm:block"
+          >
+            <p className="text-xs uppercase tracking-wider text-graphite-500">
+              {t('showcase.statsCities')}
+            </p>
+            <p className="font-display text-2xl text-graphite-900">{cityCount}</p>
+          </motion.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default HeroLanding;
+}

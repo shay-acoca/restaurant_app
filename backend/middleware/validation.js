@@ -4,7 +4,7 @@ const validateRegister = (req, res, next) => {
   const schema = Joi.object({
     name: Joi.string().min(2).max(100).required(),
     email: Joi.string().email().required(),
-    password: Joi.string().min(6).required(),
+    password: Joi.string().min(8).max(128).required(),
     isBusiness: Joi.boolean()
   });
   
@@ -18,7 +18,7 @@ const validateRegister = (req, res, next) => {
 const validateLogin = (req, res, next) => {
   const schema = Joi.object({
     email: Joi.string().email().required(),
-    password: Joi.string().required()
+    password: Joi.string().max(128).required()
   });
   
   const { error } = schema.validate(req.body);
@@ -37,8 +37,10 @@ const validateRestaurant = (req, res, next) => {
     kosherLevel: Joi.string().valid('Rabbanout', 'Mehadrin', 'Badatz', 'None'),
     logo: Joi.string().uri(),
     coverImage: Joi.string().uri(),
-    phone: Joi.string(),
-    website: Joi.string().uri()
+    phone: Joi.string().max(30),
+    website: Joi.string().uri(),
+    cuisineType: Joi.string().max(60),
+    priceRange: Joi.string().valid('₪', '₪₪', '₪₪₪', '₪₪₪₪', '₪₪₪₪₪')
   });
   
   const { error } = schema.validate(req.body);
@@ -57,7 +59,11 @@ const validateDish = (req, res, next) => {
     region: Joi.string().valid('North', 'Center', 'South', 'Jerusalem', 'Coastal', 'All Regions'),
     image: Joi.string().uri(),
     restaurantId: Joi.string().required(),
-    category: Joi.string().valid('Appetizer', 'Main Course', 'Dessert', 'Drink', 'Side Dish'),
+    category: Joi.string().valid(
+      'Appetizer', 'Main Course', 'Dessert', 'Drink', 'Side Dish',
+      'Street Food', 'Starters', 'Breakfast', 'Vegetarian', 'Chef Special',
+      'Grill', 'Fish', 'Vegan'
+    ),
     isVegetarian: Joi.boolean(),
     isVegan: Joi.boolean()
   });

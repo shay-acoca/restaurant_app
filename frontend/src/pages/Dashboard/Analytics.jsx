@@ -75,7 +75,7 @@ const Analytics = () => {
   const maxView = Math.max(...viewsData);
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -84,7 +84,7 @@ const Analytics = () => {
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-gold-500/10 backdrop-blur-sm border border-gold-500/20 text-gold-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent-500/10 backdrop-blur-sm border border-accent-500/20 text-accent-600 rounded-full mb-4 text-xs font-bold uppercase tracking-wider">
                 <BarChart3 className="w-3 h-3" />
                 {t('analytics.badge')}
               </div>
@@ -103,7 +103,7 @@ const Analytics = () => {
                   onClick={() => setTimeRange(range)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     timeRange === range
-                      ? 'bg-gold-500 text-white shadow-sm'
+                      ? 'bg-accent-500 text-white shadow-sm'
                       : 'text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -118,12 +118,12 @@ const Analytics = () => {
           <div className="lg:col-span-1 space-y-6">
             <DashboardMenu />
 
-            <div className="bg-gradient-to-br from-gold-500 to-gold-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+            <div className="bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
               <div className="absolute top-0 end-0 -mt-4 -me-4 w-24 h-24 bg-white/20 rounded-full blur-2xl"></div>
               <h3 className="text-lg font-bold font-display mb-2 relative z-10">
                 {t('analytics.proTip.title')}
               </h3>
-              <p className="text-gold-50 text-sm mb-4 relative z-10">
+              <p className="text-accent-50 text-sm mb-4 relative z-10">
                 {t('analytics.proTip.text')}
               </p>
             </div>
@@ -138,7 +138,7 @@ const Analytics = () => {
                   blue: 'text-blue-500 bg-blue-50 dark:bg-blue-900/20',
                   red: 'text-red-500 bg-red-50 dark:bg-red-900/20',
                   green: 'text-green-500 bg-green-50 dark:bg-green-900/20',
-                  gold: 'text-gold-500 bg-gold-50 dark:bg-gold-900/20',
+                  gold: 'text-accent-500 bg-accent-50 dark:bg-accent-900/20',
                 };
 
                 return (
@@ -193,7 +193,7 @@ const Analytics = () => {
                         initial={{ height: 0 }}
                         animate={{ height: `${(value / maxView) * 100}%` }}
                         transition={{ duration: 1, ease: 'easeOut' }}
-                        className="absolute bottom-0 w-full bg-gold-500 group-hover:bg-gold-400 transition-colors rounded-t-lg"
+                        className="absolute bottom-0 w-full bg-accent-500 group-hover:bg-accent-400 transition-colors rounded-t-lg"
                       />
                     </div>
                     <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -228,7 +228,7 @@ const Analytics = () => {
                             initial={{ width: 0 }}
                             animate={{ width: `${Math.min(item.rating?.count * 5, 100)}%` }} // Rough percentage mock
                             transition={{ duration: 1, delay: 0.5 + index * 0.1 }}
-                            className="h-full bg-gold-500 rounded-full"
+                            className="h-full bg-accent-500 rounded-full"
                           />
                         </div>
                       </div>

@@ -30,7 +30,7 @@ exports.getAllRecipes = async (req, res) => {
     const recipes = await Recipe.find(filter)
       .populate('bookId', 'title coverImage theme')
       .skip(skip)
-      .limit(parseInt(limit))
+      .limit(Math.min(Number.parseInt(limit, 10) || 12, 50))
       .sort({ createdAt: -1 });
     
     const total = await Recipe.countDocuments(filter);

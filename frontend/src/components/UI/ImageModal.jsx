@@ -66,7 +66,7 @@ const ImageModal = ({ isOpen, onClose, post, onLike }) => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="max-w-7xl w-full max-h-[90vh] flex flex-col md:flex-row gap-4 bg-dark-900 rounded-2xl overflow-hidden"
+              className="max-w-7xl w-full max-h-[90vh] flex flex-col md:flex-row gap-4 bg-graphite-900 rounded-2xl overflow-hidden"
             >
               <div className="flex-1 flex items-center justify-center bg-black">
                 <img
@@ -79,7 +79,7 @@ const ImageModal = ({ isOpen, onClose, post, onLike }) => {
                 />
               </div>
 
-              <div className="w-full md:w-96 flex flex-col bg-dark-900 text-white">
+              <div className="w-full md:w-96 flex flex-col bg-graphite-900 text-white">
                 <div className="p-6 border-b border-gray-800">
                   <div className="flex items-center gap-3 mb-4">
                     <img
@@ -109,7 +109,7 @@ const ImageModal = ({ isOpen, onClose, post, onLike }) => {
                       {post.tags.map((tag, index) => (
                         <span
                           key={index}
-                          className="px-3 py-1 bg-gold-500/20 text-gold-400 rounded-full text-sm"
+                          className="px-3 py-1 bg-accent-500/20 text-accent-400 rounded-full text-sm"
                         >
                           #{tag}
                         </span>

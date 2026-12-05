@@ -57,7 +57,7 @@ const RecipeBooks = () => {
   const categories = ['All', 'Traditionnel', 'Moderne', 'Desserts', 'Végétalien'];
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900">
       {/* Header Section */}
       <div className="relative bg-olive-700 pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
@@ -75,7 +75,7 @@ const RecipeBooks = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/20 text-gold-400 rounded-full mb-6 border border-gold-500/30 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent-500/20 text-accent-400 rounded-full mb-6 border border-accent-500/30 backdrop-blur-sm">
               <Book className="w-4 h-4" />
               <span className="font-semibold tracking-wide text-sm uppercase">
                 {t('recipeBooksPage.hero.badge')}
@@ -99,7 +99,7 @@ const RecipeBooks = () => {
                   placeholder={t('recipeBooksPage.searchPlaceholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-gold-500 transition-all"
+                  className="w-full pl-12 pr-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-accent-500 transition-all"
                 />
               </div>
               <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
@@ -109,7 +109,7 @@ const RecipeBooks = () => {
                     onClick={() => setFilter(cat.toLowerCase())}
                     className={`px-6 py-3 rounded-xl font-medium transition-all whitespace-nowrap ${
                       filter === cat.toLowerCase()
-                        ? 'bg-gold-500 text-white shadow-lg'
+                        ? 'bg-accent-500 text-white shadow-lg'
                         : 'bg-white/10 text-white hover:bg-white/20'
                     }`}
                   >

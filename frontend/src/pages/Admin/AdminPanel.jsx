@@ -119,7 +119,7 @@ const AdminPanel = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-dark-900 pt-32 pb-12">
+    <div className="min-h-screen bg-cream-50 dark:bg-graphite-900 pt-32 pb-12">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -184,11 +184,11 @@ const AdminPanel = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6"
             >
               <div className="flex justify-between items-start mb-4">
-                <div className="p-2 bg-gold-50 dark:bg-gold-900/20 text-gold-600 rounded-xl">
+                <div className="p-2 bg-accent-50 dark:bg-accent-900/20 text-accent-600 rounded-xl">
                   <UtensilsCrossed className="w-6 h-6" />
                 </div>
                 {stats.restaurants.pending > 0 && (
-                  <span className="flex items-center text-xs font-bold text-orange-600 bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded-full">
+                  <span className="flex items-center text-xs font-bold text-accent-600 bg-accent-50 dark:bg-accent-900/20 px-2 py-1 rounded-full">
                     {stats.restaurants.pending} {t('admin.stats.pending')}
                   </span>
                 )}
@@ -283,7 +283,7 @@ const AdminPanel = () => {
                                 u.isAdmin
                                   ? 'bg-purple-100 text-purple-600'
                                   : u.isBusiness
-                                    ? 'bg-gold-100 text-gold-600'
+                                    ? 'bg-accent-100 text-accent-600'
                                     : 'bg-blue-100 text-blue-600'
                               }`}
                             >
@@ -298,7 +298,7 @@ const AdminPanel = () => {
                             {new Date(u.createdAt).toLocaleDateString()}
                           </td>
                           <td className="py-4 text-end">
-                            <button className="text-gray-400 hover:text-gold-500 transition-colors">
+                            <button className="text-gray-400 hover:text-accent-500 transition-colors">
                               {t('admin.actions.edit')}
                             </button>
                           </td>

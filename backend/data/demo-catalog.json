@@ -1,0 +1,3602 @@
+{
+  "generatedFrom": "frontend/src/data (restaurants.data.js, dishes.data.js)",
+  "notice": "Demo dataset. Some venues are real Israeli restaurants, others are fictional. Ratings, review counts, prices, opening hours and menus are illustrative only.",
+  "restaurants": [
+    {
+      "key": "rest_001",
+      "slug": "ocd-tel-aviv",
+      "name": "OCD",
+      "city": "Tel Aviv",
+      "street": "17 Tirtsa Street",
+      "cuisineType": "Fine Dining",
+      "tags": [
+        "Fine Dining",
+        "Tasting Menu",
+        "Chef",
+        "Counter",
+        "Tel Aviv"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.8,
+        "count": 1240
+      },
+      "description": {
+        "fr": "Menu dégustation unique servi à un comptoir intime, mené par le chef Raz Rahav. Chaque service est une expérience théâtrale.",
+        "en": "A single tasting menu served at an intimate counter, led by chef Raz Rahav. Every service is a culinary performance.",
+        "he": "תפריט טעימות יחיד מוגש ב-counter אינטימי, בהובלת השף רז רהב. כל סעודה היא חוויה תאטרלית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2940",
+        "https://images.unsplash.com/photo-1467003909585-2f8a72700288&q=80&w=2940",
+        "https://images.unsplash.com/photo-1627662236879-c29019672689?q=80&w=2874"
+      ],
+      "coordinates": {
+        "lat": 32.0747,
+        "lng": 34.7846
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_002",
+      "slug": "habasta-tel-aviv",
+      "name": "HaBasta",
+      "city": "Tel Aviv",
+      "street": "HaShomer 4",
+      "cuisineType": "Mediterranean",
+      "tags": [
+        "Mediterranean",
+        "Market",
+        "Bistro",
+        "Wine"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 980
+      },
+      "description": {
+        "fr": "Bistro de marché au cœur du Carmel : produits ultra-frais, ardoise renouvelée chaque jour, ambiance bohème.",
+        "en": "A market bistro in the heart of Carmel: hyper-fresh produce, daily-changing chalkboard menu, bohemian vibe.",
+        "he": "ביסטרו שוק בלב הכרמל: תוצרת טרייה במיוחד, תפריט מתחלף יומיומית, אווירה בוהמיינית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2874",
+      "gallery": [
+        "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2874",
+        "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0683,
+        "lng": 34.7686
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_003",
+      "slug": "claro-tel-aviv",
+      "name": "Claro",
+      "city": "Tel Aviv",
+      "street": "Sarona Compound, 23 Aluf Kalman Magen",
+      "cuisineType": "Mediterranean",
+      "tags": [
+        "Mediterranean",
+        "Garden",
+        "Chef",
+        "Sarona"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 1530
+      },
+      "description": {
+        "fr": "Cuisine méditerranéenne dans une ancienne bâtisse templière restaurée, terrasse au milieu du jardin de Sarona.",
+        "en": "Mediterranean cooking inside a restored Templar building, terrace in the middle of the Sarona gardens.",
+        "he": "מטבח ים תיכוני בבניין טמפלרי משוחזר, מרפסת בלב גני שרונה."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940",
+        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2940",
+        "https://images.unsplash.com/photo-1548943487-a2e4e43b485c?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0717,
+        "lng": 34.7832
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_004",
+      "slug": "mashya-tel-aviv",
+      "name": "Mashya",
+      "city": "Tel Aviv",
+      "street": "Mendele Mocher Sforim 5",
+      "cuisineType": "Modern Israeli",
+      "tags": [
+        "Modern Israeli",
+        "Chef",
+        "Fine Dining",
+        "Kosher",
+        "Tel Aviv"
+      ],
+      "kosherLevel": "Mehadrin",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 1110
+      },
+      "description": {
+        "fr": "Le chef Yossi Shitrit revisite la cuisine israélienne contemporaine dans un cadre lumineux et raffiné, à deux pas de la mer.",
+        "en": "Chef Yossi Shitrit reimagines contemporary Israeli cooking in a bright, refined dining room steps from the sea.",
+        "he": "השף יוסי שטרית מפרש מחדש את המטבח הישראלי העכשווי בחלל מואר ומעודן, צעדים מהים."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2874",
+      "gallery": [
+        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2874",
+        "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0782,
+        "lng": 34.7665
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_005",
+      "slug": "port-said-tel-aviv",
+      "name": "Port Said",
+      "city": "Tel Aviv",
+      "street": "Har Sinai 5",
+      "cuisineType": "Bistro",
+      "tags": [
+        "Bistro",
+        "Vinyl",
+        "Bar",
+        "Eyal Shani",
+        "Lively"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 2100
+      },
+      "description": {
+        "fr": "Bistro vibrant et bondé d’Eyal Shani derrière la grande synagogue. Vinyle, partage, ardoise du jour.",
+        "en": "Eyal Shani’s buzzing bistro behind the Great Synagogue. Vinyl music, sharing plates, daily chalkboard.",
+        "he": "ביסטרו שוקק של אייל שני מאחורי בית הכנסת הגדול. תקליטים, מנות לשיתוף, תפריט יומי."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=2940",
+        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0723,
+        "lng": 34.7779
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_006",
+      "slug": "hakosem-tel-aviv",
+      "name": "HaKosem",
+      "city": "Tel Aviv",
+      "street": "Shlomo HaMelech 1",
+      "cuisineType": "Street Food",
+      "tags": [
+        "Street Food",
+        "Falafel",
+        "Shawarma",
+        "Iconic",
+        "Quick"
+      ],
+      "kosherLevel": "Mehadrin",
+      "priceRange": "₪",
+      "rating": {
+        "average": 4.8,
+        "count": 4200
+      },
+      "description": {
+        "fr": "Le “Magicien” du falafel : pâte aérienne, herbes vives, tahini onctueux. L’adresse street food incontournable.",
+        "en": "The \"Magician\" of falafel: airy fritters, vibrant herbs, silky tahini. A must-stop for Israeli street food.",
+        "he": "הקוסם של הפלאפל: פלאפל אוורירי, עשבי תיבול חיים וטחינה משיית. כתובת חובה לאוכל רחוב."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1590593162201-f67611a18b87?q=80&w=2787",
+      "gallery": [
+        "https://images.unsplash.com/photo-1590593162201-f67611a18b87?q=80&w=2787",
+        "https://images.unsplash.com/photo-1593252719532-347b6c86f1a6?q=80&w=2787",
+        "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2832"
+      ],
+      "coordinates": {
+        "lat": 32.0796,
+        "lng": 34.7733
+      },
+      "reservationAvailable": false
+    },
+    {
+      "key": "rest_007",
+      "slug": "abu-hassan-jaffa",
+      "name": "Abu Hassan",
+      "city": "Jaffa",
+      "street": "HaDolfin 1",
+      "cuisineType": "Hummus",
+      "tags": [
+        "Hummus",
+        "Authentic",
+        "Arab",
+        "Legendary",
+        "Cheap"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪",
+      "rating": {
+        "average": 4.9,
+        "count": 5400
+      },
+      "description": {
+        "fr": "Le temple du hummus à Jaffa. Texture aérienne, pois chiches encore tièdes, huile d’olive de Galilée.",
+        "en": "The Jaffa temple of hummus. Airy texture, still-warm chickpeas, Galilee olive oil.",
+        "he": "מקדש החומוס של יפו. מרקם אוורירי, גרגירי חומוס פושרים ושמן זית גלילי."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2940",
+        "https://images.unsplash.com/photo-1630151317382-042c10b42c8d?q=80&w=2806",
+        "https://images.unsplash.com/photo-1612392987353-b8eda83e6cee?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0526,
+        "lng": 34.7518
+      },
+      "reservationAvailable": false
+    },
+    {
+      "key": "rest_008",
+      "slug": "dr-shakshuka-jaffa",
+      "name": "Dr Shakshuka",
+      "city": "Jaffa",
+      "street": "Beit Eshel 3",
+      "cuisineType": "Tripolitan",
+      "tags": [
+        "Tripolitan",
+        "Street Food",
+        "Authentic",
+        "Iconic",
+        "Rustic",
+        "Jaffa"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 3200
+      },
+      "description": {
+        "fr": "L’institution de Jaffa pour la shakshuka libyenne, dans un décor d’antiquaire bric-à-brac.",
+        "en": "The Jaffa institution for Libyan-style shakshuka, served in a delightfully cluttered antique room.",
+        "he": "המוסד היפואי לשקשוקה לובית, באווירת חנות עתיקות עמוסה."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1538334421852-687c439c92f4?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1538334421852-687c439c92f4?q=80&w=2940",
+        "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?q=80&w=2874",
+        "https://images.unsplash.com/photo-1620057654554-0c7eb2c4e6b8?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0541,
+        "lng": 34.7536
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_009",
+      "slug": "machneyuda-jerusalem",
+      "name": "Machneyuda",
+      "city": "Jerusalem",
+      "street": "Beit Yaakov 10",
+      "cuisineType": "Market Cuisine",
+      "tags": [
+        "Market",
+        "Mediterranean",
+        "Chef",
+        "Iconic",
+        "Loud"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.9,
+        "count": 2800
+      },
+      "description": {
+        "fr": "L’énergie folle du marché Mahane Yehuda dans l’assiette : musique, créativité, chaque service est un show.",
+        "en": "The wild energy of Mahane Yehuda market on a plate: music, creativity, every service is a show.",
+        "he": "האנרגיה המטורפת של שוק מחנה יהודה על הצלחת: מוזיקה, יצירתיות, כל סעודה היא מופע."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2940",
+        "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2940",
+        "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.7847,
+        "lng": 35.2122
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_010",
+      "slug": "mona-jerusalem",
+      "name": "Mona",
+      "city": "Jerusalem",
+      "street": "Shmuel HaNagid 12",
+      "cuisineType": "Bistro",
+      "tags": [
+        "Bistro",
+        "Bar",
+        "Mediterranean",
+        "Intimate",
+        "Wine"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 950
+      },
+      "description": {
+        "fr": "Bistro intime dans un sous-sol arqué : carte courte, produits méditerranéens, belle cave.",
+        "en": "An intimate bistro in a vaulted basement: tight menu, Mediterranean produce, lovely wine list.",
+        "he": "ביסטרו אינטימי במרתף קמרוני: תפריט קצר, חומרי גלם ים תיכוניים, רשימת יינות יפה."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=2940",
+        "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.7771,
+        "lng": 35.2186
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_011",
+      "slug": "eucalyptus-jerusalem",
+      "name": "The Eucalyptus",
+      "city": "Jerusalem",
+      "street": "Felt 14",
+      "cuisineType": "Biblical",
+      "tags": [
+        "Biblical",
+        "Authentic",
+        "Wild Herbs",
+        "Historical",
+        "Kosher"
+      ],
+      "kosherLevel": "Mehadrin",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 720
+      },
+      "description": {
+        "fr": "Le chef Moshe Basson cuisine les plantes sauvages et plats bibliques des collines de Judée.",
+        "en": "Chef Moshe Basson cooks wild herbs and biblical recipes from the Judean hills.",
+        "he": "השף משה בסון מבשל עשבי בר ומאכלים תנכ״יים מהרי יהודה."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=2940",
+        "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=2940",
+        "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.7757,
+        "lng": 35.2308
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_012",
+      "slug": "azura-jerusalem",
+      "name": "Azura",
+      "city": "Jerusalem",
+      "street": "HaEshkol 4 (Mahane Yehuda)",
+      "cuisineType": "Iraqi-Sephardi",
+      "tags": [
+        "Iraqi",
+        "Sephardi",
+        "Slow Cooked",
+        "Mahane Yehuda",
+        "Family",
+        "Iconic"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 1850
+      },
+      "description": {
+        "fr": "Marmites mijotées au feu de pétrole depuis 1952 : kubbeh, sofrito, aubergines fondantes.",
+        "en": "Slow-cooked stews on kerosene burners since 1952: kubbeh, sofrito, melting aubergines.",
+        "he": "תבשילים על פתיליות נפט מאז 1952: קובה, סופריטו וחצילים נימוחים."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1502301197179-65228ab57f78?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1502301197179-65228ab57f78?q=80&w=2940",
+        "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.7848,
+        "lng": 35.2123
+      },
+      "reservationAvailable": false
+    },
+    {
+      "key": "rest_013",
+      "slug": "pinati-jerusalem",
+      "name": "Pinati",
+      "city": "Jerusalem",
+      "street": "King George 13",
+      "cuisineType": "Hummus",
+      "tags": [
+        "Hummus",
+        "Israeli",
+        "Quick",
+        "Iconic"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪",
+      "rating": {
+        "average": 4.6,
+        "count": 2400
+      },
+      "description": {
+        "fr": "Une institution du hummus à Jérusalem depuis 1980. Files d’attente garanties à midi.",
+        "en": "A Jerusalem hummus institution since 1980. Lunchtime queues guaranteed.",
+        "he": "מוסד חומוס ירושלמי משנת 1980. תור מובטח בצהריים."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?q=80&w=2940",
+        "https://images.unsplash.com/photo-1612392987353-b8eda83e6cee?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.7796,
+        "lng": 35.2207
+      },
+      "reservationAvailable": false
+    },
+    {
+      "key": "rest_014",
+      "slug": "herbert-samuel-herzliya",
+      "name": "Herbert Samuel",
+      "city": "Herzliya",
+      "street": "HaShunit 2 (Marina)",
+      "cuisineType": "Mediterranean",
+      "tags": [
+        "Mediterranean",
+        "Seafood",
+        "Chef",
+        "Marina",
+        "Fish",
+        "Romantic"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 1320
+      },
+      "description": {
+        "fr": "Salle face à la marina, poissons grillés au feu, pâtes maison et carte des vins solide.",
+        "en": "A dining room facing the marina: fire-grilled fish, fresh pasta and a strong wine list.",
+        "he": "אולם מול המרינה: דגים על האש, פסטה טרייה ורשימת יינות איתנה."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2940",
+        "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940",
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.1635,
+        "lng": 34.7916
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_015",
+      "slug": "shila-tel-aviv",
+      "name": "Shila",
+      "city": "Tel Aviv",
+      "street": "Ben Yehuda 182",
+      "cuisineType": "Seafood",
+      "tags": [
+        "Seafood",
+        "Bar",
+        "Chef",
+        "Tel Aviv"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 1480
+      },
+      "description": {
+        "fr": "Bar à poissons et fruits de mer cosmopolite, comptoir spectaculaire et carte saisonnière.",
+        "en": "A cosmopolitan fish and seafood bar with a spectacular counter and a seasonal menu.",
+        "he": "בר דגים ופירות ים קוסמופוליטי, counter מרהיב ותפריט עונתי."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?q=80&w=2940",
+        "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=2940",
+        "https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0879,
+        "lng": 34.7716
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_016",
+      "slug": "taizu-tel-aviv",
+      "name": "Taizu",
+      "city": "Tel Aviv",
+      "street": "Menachem Begin 23",
+      "cuisineType": "Asian Fusion",
+      "tags": [
+        "Asian",
+        "Fusion",
+        "Chef",
+        "Cocktails",
+        "Design"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 1620
+      },
+      "description": {
+        "fr": "Voyage culinaire de l’Inde au Japon dans un décor design. Plats à partager, cocktails créatifs.",
+        "en": "A culinary journey from India to Japan in a designer setting. Sharing plates, creative cocktails.",
+        "he": "מסע קולינרי מהודו ליפן בעיצוב מהודר. מנות לשיתוף וקוקטיילים יצירתיים."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1532634922-8fe0b757fb13?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1532634922-8fe0b757fb13?q=80&w=2940",
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0673,
+        "lng": 34.7806
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_017",
+      "slug": "popina-tel-aviv",
+      "name": "Popina",
+      "city": "Tel Aviv",
+      "street": "Ahad HaAm 3",
+      "cuisineType": "Modern Israeli",
+      "tags": [
+        "Modern Israeli",
+        "Bistro",
+        "Chef",
+        "Neve Tzedek"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 870
+      },
+      "description": {
+        "fr": "Cuisine du marché à prix doux, créative, dans une ruelle de Neve Tzedek.",
+        "en": "Affordable, creative market cooking in a small Neve Tzedek alley.",
+        "he": "מטבח שוק יצירתי במחיר נוח, בסמטה קטנה בנווה צדק."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1485962398705-ef6a13c41e8f?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1485962398705-ef6a13c41e8f?q=80&w=2940",
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0626,
+        "lng": 34.7659
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_018",
+      "slug": "onza-jaffa",
+      "name": "Onza",
+      "city": "Jaffa",
+      "street": "Rabbi Hanina 3",
+      "cuisineType": "Turkish",
+      "tags": [
+        "Turkish",
+        "Mediterranean",
+        "Mezze",
+        "Jaffa"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 1180
+      },
+      "description": {
+        "fr": "Mezzes turcs et grillades dans une bâtisse ottomane restaurée, ambiance festive de Jaffa.",
+        "en": "Turkish mezze and grills in a restored Ottoman building with a festive Jaffa vibe.",
+        "he": "מזטים טורקיים ומנגל בבניין עות’מאני משוחזר, אווירה חגיגית של יפו."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=2940",
+        "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2940",
+        "https://images.unsplash.com/photo-1505976051571-cca7b6f5ed1f?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0541,
+        "lng": 34.7536
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_019",
+      "slug": "m25-tel-aviv",
+      "name": "M25",
+      "city": "Tel Aviv",
+      "street": "HaCarmel 30 (Carmel Market)",
+      "cuisineType": "Steakhouse",
+      "tags": [
+        "Steakhouse",
+        "Butcher",
+        "Bistro",
+        "Meat",
+        "Market",
+        "Tel Aviv"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 1390
+      },
+      "description": {
+        "fr": "Boucherie / bistro au cœur du marché Carmel : viandes maturées, pizzas au feu, tartare maison.",
+        "en": "Butcher / bistro inside the Carmel market: dry-aged meats, wood-fired pizza, house tartare.",
+        "he": "אטליז וביסטרו בלב שוק הכרמל: בשרים מיושנים, פיצה בטאבון וטרטר ביתי."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=2940",
+        "https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=2940",
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0676,
+        "lng": 34.7689
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_020",
+      "slug": "pastel-tel-aviv",
+      "name": "Pastel",
+      "city": "Tel Aviv",
+      "street": "Sderot Sha’ul HaMelech 27 (Tel Aviv Museum of Art)",
+      "cuisineType": "French-Med",
+      "tags": [
+        "French",
+        "Mediterranean",
+        "Brunch",
+        "Museum",
+        "Design"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 920
+      },
+      "description": {
+        "fr": "Cadre architectural au Tel Aviv Museum of Art, brunch chic et cuisine franco-méditerranéenne.",
+        "en": "A striking room inside the Tel Aviv Museum of Art, chic brunch and French-Med cooking.",
+        "he": "אולם אדריכלי במוזיאון תל אביב לאמנות, ברנץ’ שיק ומטבח צרפתי-ים תיכוני."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=2940",
+        "https://images.unsplash.com/photo-1484723091739-30a097e8f929?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0773,
+        "lng": 34.7869
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_021",
+      "slug": "yaffo-tel-aviv",
+      "name": "Yaffo Tel Aviv",
+      "city": "Tel Aviv",
+      "street": "Aluf Sade 98",
+      "cuisineType": "Middle Eastern",
+      "tags": [
+        "Middle Eastern",
+        "Chef",
+        "Bistro",
+        "Kosher",
+        "Family"
+      ],
+      "kosherLevel": "Mehadrin",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 1080
+      },
+      "description": {
+        "fr": "Cuisine maison du chef Haim Cohen, hommage savoureux au Yaffo de son enfance, casher mehadrin.",
+        "en": "Chef Haim Cohen’s home cooking, a flavorful tribute to his childhood Jaffa, mehadrin kosher.",
+        "he": "מטבח ביתי של השף חיים כהן, מחווה לטעמי יפו של ילדותו, כשרות מהדרין."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2832",
+      "gallery": [
+        "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2832",
+        "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=2940",
+        "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0985,
+        "lng": 34.8299
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_022",
+      "slug": "helena-caesarea",
+      "name": "Helena",
+      "city": "Caesarea",
+      "street": "Caesarea Old Port",
+      "cuisineType": "Mediterranean",
+      "tags": [
+        "Mediterranean",
+        "Seafood",
+        "Sea View",
+        "Romantic"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 1760
+      },
+      "description": {
+        "fr": "Sur le port antique de Césarée, une cuisine méditerranéenne lumineuse face à la mer.",
+        "en": "Set on Caesarea’s ancient port, a bright Mediterranean kitchen facing the sea.",
+        "he": "בנמל העתיק של קיסריה, מטבח ים תיכוני מואר מול הים."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=2940",
+        "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=2940",
+        "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.5102,
+        "lng": 34.8924
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_023",
+      "slug": "uri-buri-akko",
+      "name": "Uri Buri",
+      "city": "Acre",
+      "street": "Akko Old City",
+      "cuisineType": "Seafood",
+      "tags": [
+        "Seafood",
+        "Chef",
+        "Authentic",
+        "Iconic",
+        "Akko"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.8,
+        "count": 2300
+      },
+      "description": {
+        "fr": "L’iconique chef Uri Jeremias célèbre la Méditerranée à Akko : poissons d’une fraîcheur absolue.",
+        "en": "Iconic chef Uri Jeremias celebrates the Mediterranean in Akko: absolutely fresh fish.",
+        "he": "השף האייקוני אורי יעקובי חוגג את הים התיכון בעכו: דגים בטריות מוחלטת."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=2940",
+        "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940",
+        "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.9213,
+        "lng": 35.0703
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_024",
+      "slug": "minna-tomei-tel-aviv",
+      "name": "Minna Tomei",
+      "city": "Tel Aviv",
+      "street": "Hashmonaim 75",
+      "cuisineType": "Asian",
+      "tags": [
+        "Asian",
+        "Ramen",
+        "Modern",
+        "Tel Aviv"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 1410
+      },
+      "description": {
+        "fr": "Ramen, gyoza et bao dans un bistrot urbain branché de Tel Aviv.",
+        "en": "Ramen, gyoza and bao in a buzzing Tel Aviv urban bistro.",
+        "he": "ראמן, גיוזה ובאו בביסטרו אורבני שוקק בתל אביב."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1559329007-40df8a9345d8?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1559329007-40df8a9345d8?q=80&w=2940",
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0682,
+        "lng": 34.7859
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_025",
+      "slug": "miznon-tel-aviv",
+      "name": "Miznon",
+      "city": "Tel Aviv",
+      "street": "King George 30",
+      "cuisineType": "Pita",
+      "tags": [
+        "Pita",
+        "Street Food",
+        "Chef",
+        "Eyal Shani",
+        "Quick"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 3100
+      },
+      "description": {
+        "fr": "Pitas garnies de produits rôtis sur la plancha, conçues par Eyal Shani. Énergie débridée.",
+        "en": "Pitas filled with plancha-roasted produce, designed by Eyal Shani. Wild energy.",
+        "he": "פיתות עמוסות בתוצרת קלויה על פלאנצ’ה, פרי יצירתו של אייל שני. אנרגיה שובה לב."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940",
+        "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2832",
+        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0807,
+        "lng": 34.7752
+      },
+      "reservationAvailable": false
+    },
+    {
+      "key": "rest_026",
+      "slug": "sabich-frishman-tel-aviv",
+      "name": "Sabich Frishman",
+      "city": "Tel Aviv",
+      "street": "Frishman 42",
+      "cuisineType": "Street Food",
+      "tags": [
+        "Street Food",
+        "Vegetarian",
+        "Iraqi",
+        "Iconic",
+        "Quick",
+        "Cheap"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪",
+      "rating": {
+        "average": 4.8,
+        "count": 4500
+      },
+      "description": {
+        "fr": "L’adresse iconique du sabich : aubergines fondantes, œuf dur mariné, amba veloutée.",
+        "en": "The iconic sabich spot: silky aubergines, marinated boiled egg, lush amba sauce.",
+        "he": "הכתובת האייקונית לסביח: חצילים נימוחים, ביצה כבושה ואמבה קטיפתית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2942",
+      "gallery": [
+        "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2942",
+        "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0822,
+        "lng": 34.7733
+      },
+      "reservationAvailable": false
+    },
+    {
+      "key": "rest_027",
+      "slug": "mizlala-tel-aviv",
+      "name": "Mizlala",
+      "city": "Tel Aviv",
+      "street": "Nahalat Binyamin 57",
+      "cuisineType": "Modern Israeli",
+      "tags": [
+        "Modern Israeli",
+        "Fusion",
+        "Chef",
+        "Cocktails"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.7,
+        "count": 1240
+      },
+      "description": {
+        "fr": "Le chef Meir Adoni signe une fusion audacieuse Moyen-Orient / haute cuisine européenne.",
+        "en": "Chef Meir Adoni delivers a bold Middle East / European haute cuisine fusion.",
+        "he": "השף מאיר אדוני מציג פיוז’ן נועז בין המזרח התיכון להוט קוויזין אירופית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2940",
+        "https://images.unsplash.com/photo-1627662236879-c29019672689?q=80&w=2874",
+        "https://images.unsplash.com/photo-1548943487-a2e4e43b485c?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0683,
+        "lng": 34.7724
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_028",
+      "slug": "fattoush-haifa",
+      "name": "Fattoush",
+      "city": "Haifa",
+      "street": "38 Ben Gurion Avenue (German Colony)",
+      "cuisineType": "Levantine",
+      "tags": [
+        "Levantine",
+        "Mezze",
+        "Bohemian",
+        "Haifa"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 1640
+      },
+      "description": {
+        "fr": "Café-restaurant levantin emblématique de Haïfa : narguilé, mezzes et terrasse vue Bahaï.",
+        "en": "A classic Haifa Levantine café-restaurant: hookah, mezze and a Bahá’í-view terrace.",
+        "he": "קפה-מסעדה לבנטיני קלאסי בחיפה: נרגילה, מזטים ומרפסת עם נוף לבהאיים."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940",
+        "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940",
+        "https://images.unsplash.com/photo-1505976051571-cca7b6f5ed1f?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.8128,
+        "lng": 34.9857
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_029",
+      "slug": "douzan-haifa",
+      "name": "Douzan",
+      "city": "Haifa",
+      "street": "Ben Gurion 35 (German Colony)",
+      "cuisineType": "Arabic-French",
+      "tags": [
+        "Arabic",
+        "French",
+        "Bistro",
+        "Charming",
+        "Haifa"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 920
+      },
+      "description": {
+        "fr": "Bistrot franco-arabe charmant de la Colonie Allemande, plats du jour et carte de saison.",
+        "en": "A charming French-Arab bistro in the German Colony, blackboard specials and seasonal menu.",
+        "he": "ביסטרו צרפתי-ערבי מקסים במושבה הגרמנית, מנות יומיות ותפריט עונתי."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2940&hue=30",
+      "gallery": [
+        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2940&hue=30",
+        "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.8126,
+        "lng": 34.9863
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_030",
+      "slug": "pago-pago-eilat",
+      "name": "Pago Pago",
+      "city": "Eilat",
+      "street": "King Solomon Promenade",
+      "cuisineType": "Seafood",
+      "tags": [
+        "Seafood",
+        "Chef",
+        "Sea View",
+        "Eilat"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 870
+      },
+      "description": {
+        "fr": "Sur la promenade d’Eilat : poissons sauvages, fruits de mer et superbes couchers de soleil.",
+        "en": "On the Eilat promenade: wild fish, seafood and stunning sunsets.",
+        "he": "על הטיילת באילת: דגים בריים, פירות ים ושקיעות מרהיבות."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940&hue=200",
+      "gallery": [
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940&hue=200",
+        "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=2940",
+        "https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 29.5577,
+        "lng": 34.9519
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_031",
+      "slug": "last-refuge-eilat",
+      "name": "The Last Refuge",
+      "city": "Eilat",
+      "street": "Coral Beach",
+      "cuisineType": "Seafood",
+      "tags": [
+        "Seafood",
+        "Casual",
+        "Sea View",
+        "Beach",
+        "Eilat"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.4,
+        "count": 720
+      },
+      "description": {
+        "fr": "Restaurant de poissons décontracté face à la plage du Coral, mythique à Eilat.",
+        "en": "A relaxed fish restaurant facing Coral Beach, an Eilat classic.",
+        "he": "מסעדת דגים נינוחה מול חוף האלמוגים, קלאסיקה אילתית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940",
+        "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 29.5044,
+        "lng": 34.9197
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_032",
+      "slug": "decks-tiberias",
+      "name": "Decks",
+      "city": "Tiberias",
+      "street": "Lido Beach",
+      "cuisineType": "Grill",
+      "tags": [
+        "Grill",
+        "Mediterranean",
+        "Lake View",
+        "Kosher",
+        "Family"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.6,
+        "count": 1230
+      },
+      "description": {
+        "fr": "Brasero face au lac de Tibériade : viandes maturées, poissons sauvages, ambiance familiale.",
+        "en": "A wood-fire grill facing the Sea of Galilee: dry-aged meats, wild fish, family vibe.",
+        "he": "אש פתוחה מול הכינרת: בשרים מיושנים, דגים בריים ואווירה משפחתית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=2940",
+        "https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=2940",
+        "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.7959,
+        "lng": 35.5468
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_033",
+      "slug": "ranana-garden",
+      "name": "Ranana Garden",
+      "city": "Raanana",
+      "street": "Ahuza 110",
+      "cuisineType": "Family",
+      "tags": [
+        "Family",
+        "Mediterranean",
+        "Brunch",
+        "Kosher"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.4,
+        "count": 640
+      },
+      "description": {
+        "fr": "Cadre familial chaleureux avec jardin, cuisine méditerranéenne casher pour brunchs et dîners.",
+        "en": "A warm family setting with a garden: kosher Mediterranean cooking for brunch and dinner.",
+        "he": "אווירה משפחתית חמה עם גינה, מטבח ים תיכוני כשר לברנץ’ ולערב."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=2940&hue=100",
+      "gallery": [
+        "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=2940&hue=100",
+        "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?q=80&w=2874",
+        "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.1815,
+        "lng": 34.8709
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_034",
+      "slug": "netanya-view",
+      "name": "Netanya View",
+      "city": "Netanya",
+      "street": "Sderot Nitza 3",
+      "cuisineType": "Mediterranean",
+      "tags": [
+        "Mediterranean",
+        "Sea View",
+        "Brunch",
+        "Kosher",
+        "Shabbat"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.4,
+        "count": 480
+      },
+      "description": {
+        "fr": "Vue panoramique sur la Méditerranée, cuisine méditerranéenne casher et grands buffets shabbat.",
+        "en": "Panoramic Mediterranean view, kosher Mediterranean kitchen and grand Shabbat buffets.",
+        "he": "תצפית פנורמית לים התיכון, מטבח ים תיכוני כשר ובופה שבת מפנקת."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940&hue=180",
+      "gallery": [
+        "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940&hue=180",
+        "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.3322,
+        "lng": 34.8554
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_035",
+      "slug": "ashdod-marina",
+      "name": "Ashdod Marina",
+      "city": "Ashdod",
+      "street": "Marina Promenade",
+      "cuisineType": "Seafood",
+      "tags": [
+        "Seafood",
+        "Family",
+        "Sea View",
+        "Marina",
+        "Kosher"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.3,
+        "count": 380
+      },
+      "description": {
+        "fr": "Poissons frais à la criée, vue sur la marina d’Ashdod, cuisine familiale et casher.",
+        "en": "Fresh-off-the-boat fish, Ashdod marina view, family-friendly kosher kitchen.",
+        "he": "דגים טריים מהדייגים, נוף למרינה של אשדוד ומטבח משפחתי כשר."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=2940",
+        "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.8044,
+        "lng": 34.6492
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_036",
+      "slug": "beersheba-souk",
+      "name": "Beer Sheva Souk",
+      "city": "Beer Sheva",
+      "street": "Old City Market",
+      "cuisineType": "Bedouin",
+      "tags": [
+        "Bedouin",
+        "Mezze",
+        "Authentic",
+        "Negev"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪",
+      "rating": {
+        "average": 4.4,
+        "count": 540
+      },
+      "description": {
+        "fr": "Cuisine bédouine authentique : agneau au four de terre, salades du désert, pain manakish.",
+        "en": "Authentic Bedouin cooking: earth-oven lamb, desert salads, manakish flatbread.",
+        "he": "מטבח בדואי אותנטי: כבש בתנור אדמה, סלטי מדבר ומנקיש."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1559813708-5bcf6a40f80a?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1559813708-5bcf6a40f80a?q=80&w=2940",
+        "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=2940",
+        "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.2422,
+        "lng": 34.7917
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_037",
+      "slug": "ramat-gan-chic",
+      "name": "Ramat Gan Chic",
+      "city": "Ramat Gan",
+      "street": "Tuval 23",
+      "cuisineType": "Modern Israeli",
+      "tags": [
+        "Modern Israeli",
+        "Brunch",
+        "Bar",
+        "Business",
+        "Urban"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 720
+      },
+      "description": {
+        "fr": "Spot urbain dans le quartier des affaires : brunch créatif, déjeuner d’affaires, after-work.",
+        "en": "An urban spot in the business district: creative brunch, business lunch, lively after-work.",
+        "he": "ספוט אורבני בלב הבורסה: ברנץ’ יצירתי, ארוחת עסקים ואפטר-וורק שוקק."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940&hue=280",
+      "gallery": [
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940&hue=280",
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 32.0857,
+        "lng": 34.8009
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_038",
+      "slug": "petah-modern",
+      "name": "Petah Modern",
+      "city": "Petah Tikva",
+      "street": "Jabotinsky 14",
+      "cuisineType": "Modern",
+      "tags": [
+        "Modern",
+        "Brunch",
+        "Family",
+        "Kosher"
+      ],
+      "kosherLevel": "Rabbanout",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.3,
+        "count": 410
+      },
+      "description": {
+        "fr": "Restaurant moderne casher familial à Petah Tikva, idéal pour brunchs et dîners du shabbat.",
+        "en": "A modern kosher family restaurant in Petah Tikva, ideal for brunches and Shabbat dinners.",
+        "he": "מסעדה מודרנית כשרה משפחתית בפתח תקוה, אידיאלית לברנץ’ ולערבי שבת."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1564759224907-65b945ff0e84?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1564759224907-65b945ff0e84?q=80&w=2940",
+        "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?q=80&w=2874"
+      ],
+      "coordinates": {
+        "lat": 32.0871,
+        "lng": 34.8852
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_039",
+      "slug": "modiin-family",
+      "name": "Modi’in Family",
+      "city": "Modi’in",
+      "street": "Yitzhak Rabin 10",
+      "cuisineType": "Family",
+      "tags": [
+        "Family",
+        "Grill",
+        "Mediterranean",
+        "Kids",
+        "Kosher"
+      ],
+      "kosherLevel": "Mehadrin",
+      "priceRange": "₪₪",
+      "rating": {
+        "average": 4.4,
+        "count": 320
+      },
+      "description": {
+        "fr": "Adresse familiale mehadrin à Modi’in, grand jardin pour enfants, grillades et plats à partager.",
+        "en": "A mehadrin family address in Modi’in: large kid-friendly garden, grilled meats, sharing plates.",
+        "he": "כתובת משפחתית מהדרין במודיעין: גינה גדולה לילדים, מנגלים ומנות לשיתוף."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=2940",
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2940",
+        "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.8997,
+        "lng": 35.0103
+      },
+      "reservationAvailable": true
+    },
+    {
+      "key": "rest_040",
+      "slug": "rooftop-jlm",
+      "name": "Rooftop Jerusalem",
+      "city": "Jerusalem",
+      "street": "Mamilla Rooftop",
+      "cuisineType": "Lounge",
+      "tags": [
+        "Lounge",
+        "Tapas",
+        "Bar",
+        "Rooftop",
+        "Sunset",
+        "Cocktails"
+      ],
+      "kosherLevel": "None",
+      "priceRange": "₪₪₪",
+      "rating": {
+        "average": 4.5,
+        "count": 1140
+      },
+      "description": {
+        "fr": "Toit-terrasse avec vue panoramique sur la vieille ville. Tapas, cocktails et coucher de soleil iconique.",
+        "en": "A rooftop with panoramic Old City views. Tapas, cocktails and an iconic sunset.",
+        "he": "גג עם תצפית פנורמית לעיר העתיקה. טפאסים, קוקטיילים ושקיעה אייקונית."
+      },
+      "coverImage": "https://images.unsplash.com/photo-1559554498-7eba84d28d27?q=80&w=2940",
+      "gallery": [
+        "https://images.unsplash.com/photo-1559554498-7eba84d28d27?q=80&w=2940",
+        "https://images.unsplash.com/photo-1548943487-a2e4e43b485c?q=80&w=2940"
+      ],
+      "coordinates": {
+        "lat": 31.7766,
+        "lng": 35.2247
+      },
+      "reservationAvailable": true
+    }
+  ],
+  "dishes": [
+    {
+      "key": "dish_001",
+      "slug": "hummus-abu-hassan",
+      "restaurantKey": "rest_007",
+      "name": {
+        "fr": "Houmous Abu Hassan",
+        "en": "Abu Hassan Hummus",
+        "he": "חומוס אבו חסן"
+      },
+      "description": {
+        "fr": "Houmous crémeux servi tiède avec tahini, huile d’olive de Galilée et pita chaude.",
+        "en": "Creamy warm hummus with tahini, Galilee olive oil and warm pita.",
+        "he": "חומוס קרמי פושר עם טחינה, שמן זית גלילי ופיתה חמה."
+      },
+      "category": "Street Food",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1630151317382-042c10b42c8d?q=80&w=2806",
+      "ingredients": [
+        "Chickpeas",
+        "Tahini",
+        "Olive oil",
+        "Lemon",
+        "Pita"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.9,
+        "count": 940
+      }
+    },
+    {
+      "key": "dish_002",
+      "slug": "hummus-bassar-abu-hassan",
+      "restaurantKey": "rest_007",
+      "name": {
+        "fr": "Houmous Bassar",
+        "en": "Hummus Bassar",
+        "he": "חומוס בשר"
+      },
+      "description": {
+        "fr": "Houmous traditionnel couronné de bœuf haché épicé et pignons de pin grillés.",
+        "en": "Classic hummus topped with spiced minced beef and toasted pine nuts.",
+        "he": "חומוס מסורתי עם בשר טחון מתובל וצנוברים קלויים."
+      },
+      "category": "Main Course",
+      "price": 52,
+      "image": "https://images.unsplash.com/photo-1612392987353-b8eda83e6cee?q=80&w=2940",
+      "ingredients": [
+        "Chickpeas",
+        "Beef",
+        "Pine nuts",
+        "Cumin"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten",
+        "Nuts"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 720
+      }
+    },
+    {
+      "key": "dish_003",
+      "slug": "hummus-mushroom-pinati",
+      "restaurantKey": "rest_013",
+      "name": {
+        "fr": "Houmous Champignons",
+        "en": "Mushroom Hummus",
+        "he": "חומוס פטריות"
+      },
+      "description": {
+        "fr": "Houmous chaud surmonté de champignons sautés à l’ail et persil.",
+        "en": "Warm hummus topped with garlic-sautéed mushrooms and parsley.",
+        "he": "חומוס חם עם פטריות מוקפצות בשום ופטרוזיליה."
+      },
+      "category": "Street Food",
+      "price": 42,
+      "image": "https://images.unsplash.com/photo-1604908554027-55fdf2f9bbf3?q=80&w=2940",
+      "ingredients": [
+        "Chickpeas",
+        "Mushrooms",
+        "Garlic",
+        "Parsley"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 510
+      }
+    },
+    {
+      "key": "dish_004",
+      "slug": "baba-ganoush-onza",
+      "restaurantKey": "rest_018",
+      "name": {
+        "fr": "Baba Ganoush Fumé",
+        "en": "Smoked Baba Ganoush",
+        "he": "באבא גנוש מעושן"
+      },
+      "description": {
+        "fr": "Aubergines brûlées au feu, tahini, huile d’olive, grenade et menthe.",
+        "en": "Open-fire roasted eggplants with tahini, olive oil, pomegranate and mint.",
+        "he": "חצילים שרופים על האש עם טחינה, שמן זית, רימון ונענע."
+      },
+      "category": "Starters",
+      "price": 38,
+      "image": "https://images.unsplash.com/photo-1583032015879-e5022cb87c3b?q=80&w=2940",
+      "ingredients": [
+        "Eggplant",
+        "Tahini",
+        "Pomegranate",
+        "Mint"
+      ],
+      "allergens": [
+        "Sesame"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 320
+      }
+    },
+    {
+      "key": "dish_005",
+      "slug": "tahini-plate-mashya",
+      "restaurantKey": "rest_004",
+      "name": {
+        "fr": "Plateau de Tahinis",
+        "en": "Tahini Sampler",
+        "he": "טריו טחינות"
+      },
+      "description": {
+        "fr": "Trio de tahinis : nature, harissa et betterave, servis avec laffa chaude.",
+        "en": "A trio of tahinis: plain, harissa and beetroot, with warm laffa bread.",
+        "he": "שלישיית טחינות: רגילה, חריסה וסלק, מוגשות עם לאפה חמה."
+      },
+      "category": "Starters",
+      "price": 36,
+      "image": "https://images.unsplash.com/photo-1505976051571-cca7b6f5ed1f?q=80&w=2940",
+      "ingredients": [
+        "Tahini",
+        "Beetroot",
+        "Harissa",
+        "Laffa"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 280
+      }
+    },
+    {
+      "key": "dish_006",
+      "slug": "falafel-hakosem",
+      "restaurantKey": "rest_006",
+      "name": {
+        "fr": "Falafel HaKosem",
+        "en": "HaKosem Falafel",
+        "he": "פלאפל הקוסם"
+      },
+      "description": {
+        "fr": "Boulettes croustillantes aux herbes fraîches, tahini, salade et piments doux.",
+        "en": "Crispy fritters with fresh herbs, tahini, salad and mild peppers.",
+        "he": "כדורי פלאפל פריכים עם עשבים, טחינה, סלט ופלפלים מתוקים."
+      },
+      "category": "Street Food",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1593252719532-347b6c86f1a6?q=80&w=2787",
+      "ingredients": [
+        "Chickpeas",
+        "Cilantro",
+        "Parsley",
+        "Cumin"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 1820
+      }
+    },
+    {
+      "key": "dish_007",
+      "slug": "sabich-frishman",
+      "restaurantKey": "rest_026",
+      "name": {
+        "fr": "Sabich Classique",
+        "en": "Classic Sabich",
+        "he": "סביח קלאסי"
+      },
+      "description": {
+        "fr": "Pita farcie d’aubergines frites, œuf dur, salade israélienne et amba.",
+        "en": "Pita stuffed with fried eggplant, hard-boiled egg, Israeli salad and amba.",
+        "he": "פיתה במילוי חציל מטוגן, ביצה קשה, סלט ישראלי ואמבה."
+      },
+      "category": "Street Food",
+      "price": 36,
+      "image": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?q=80&w=2940",
+      "ingredients": [
+        "Eggplant",
+        "Egg",
+        "Tomato",
+        "Cucumber",
+        "Amba"
+      ],
+      "allergens": [
+        "Egg",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.9,
+        "count": 2400
+      }
+    },
+    {
+      "key": "dish_008",
+      "slug": "shakshuka-classic-dr-shakshuka",
+      "restaurantKey": "rest_008",
+      "name": {
+        "fr": "Shakshuka Classique",
+        "en": "Classic Shakshuka",
+        "he": "שקשוקה קלאסית"
+      },
+      "description": {
+        "fr": "Œufs pochés dans une compotée de tomates, poivrons et paprika fumé.",
+        "en": "Eggs poached in a tomato, pepper and smoked paprika stew.",
+        "he": "ביצים בתוך תבשיל עגבניות, פלפלים ופפריקה מעושנת."
+      },
+      "category": "Breakfast",
+      "price": 42,
+      "image": "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?q=80&w=2874",
+      "ingredients": [
+        "Eggs",
+        "Tomato",
+        "Pepper",
+        "Paprika",
+        "Challah"
+      ],
+      "allergens": [
+        "Egg",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 1920
+      }
+    },
+    {
+      "key": "dish_009",
+      "slug": "shakshuka-green-machneyuda",
+      "restaurantKey": "rest_009",
+      "name": {
+        "fr": "Shakshuka Verte",
+        "en": "Green Shakshuka",
+        "he": "שקשוקה ירוקה"
+      },
+      "description": {
+        "fr": "Variation verte avec épinards, blettes, herbes et feta de chèvre.",
+        "en": "Green variation with spinach, chard, herbs and goat feta.",
+        "he": "גרסה ירוקה עם תרד, מנגולד, עשבי תיבול ופטה עזים."
+      },
+      "category": "Breakfast",
+      "price": 56,
+      "image": "https://images.unsplash.com/photo-1590593162201-f67611a18b87?q=80&w=2787",
+      "ingredients": [
+        "Spinach",
+        "Chard",
+        "Eggs",
+        "Feta"
+      ],
+      "allergens": [
+        "Egg",
+        "Dairy"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Spring",
+      "rating": {
+        "average": 4.6,
+        "count": 480
+      }
+    },
+    {
+      "key": "dish_010",
+      "slug": "shawarma-miznon",
+      "restaurantKey": "rest_025",
+      "name": {
+        "fr": "Pita Shawarma",
+        "en": "Shawarma Pita",
+        "he": "פיתה שווארמה"
+      },
+      "description": {
+        "fr": "Pita gonflée garnie de shawarma de poulet, tahini et chou rouge mariné.",
+        "en": "Puffed pita stuffed with chicken shawarma, tahini and pickled red cabbage.",
+        "he": "פיתה תפוחה במילוי שווארמת עוף, טחינה וכרוב סגול כבוש."
+      },
+      "category": "Street Food",
+      "price": 52,
+      "image": "https://images.unsplash.com/photo-1529193591176-1da79027d382?q=80&w=2940",
+      "ingredients": [
+        "Chicken",
+        "Tahini",
+        "Red cabbage"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 980
+      }
+    },
+    {
+      "key": "dish_011",
+      "slug": "pita-cauliflower-miznon",
+      "restaurantKey": "rest_025",
+      "name": {
+        "fr": "Pita Garnie",
+        "en": "Stuffed Pita",
+        "he": "פיתה ממולאה"
+      },
+      "description": {
+        "fr": "Pita fraîche garnie de tahini crémeux, légumes grillés et épices.",
+        "en": "Fresh pita filled with creamy tahini, grilled vegetables and spices.",
+        "he": "פיתה טרייה במילוי טחינה קרמית, ירקות צלויים ותבלינים."
+      },
+      "category": "Vegetarian",
+      "price": 48,
+      "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2832",
+      "ingredients": [
+        "Pita",
+        "Tahini",
+        "Vegetables",
+        "Spices"
+      ],
+      "allergens": [
+        "Sesame",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 1240
+      }
+    },
+    {
+      "key": "dish_012",
+      "slug": "bourekas-azura",
+      "restaurantKey": "rest_012",
+      "name": {
+        "fr": "Bourekas au Fromage",
+        "en": "Cheese Bourekas",
+        "he": "בורקס גבינה"
+      },
+      "description": {
+        "fr": "Pâte feuilletée croustillante au fromage bulgare, œuf dur et pickles.",
+        "en": "Crispy puff pastry with Bulgarian cheese, hard-boiled egg and pickles.",
+        "he": "בצק עלים פריך עם גבינה בולגרית, ביצה קשה וחמוצים."
+      },
+      "category": "Street Food",
+      "price": 28,
+      "image": "https://images.unsplash.com/photo-1620057654554-0c7eb2c4e6b8?q=80&w=2940",
+      "ingredients": [
+        "Pastry",
+        "Bulgarian cheese",
+        "Egg"
+      ],
+      "allergens": [
+        "Gluten",
+        "Dairy",
+        "Egg"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 360
+      }
+    },
+    {
+      "key": "dish_013",
+      "slug": "jachnun-yaffo",
+      "restaurantKey": "rest_021",
+      "name": {
+        "fr": "Jachnoun Yéménite",
+        "en": "Yemenite Jachnun",
+        "he": "ג’חנון תימני"
+      },
+      "description": {
+        "fr": "Pâte enroulée cuite douze heures, œuf cuit, sauce tomate et zhug.",
+        "en": "Yemenite slow-baked rolled dough with egg, tomato sauce and zhug.",
+        "he": "בצק מגולגל אפוי 12 שעות עם ביצה חומה, רסק עגבניות וסחוג."
+      },
+      "category": "Breakfast",
+      "price": 44,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=2940",
+      "ingredients": [
+        "Dough",
+        "Egg",
+        "Tomato",
+        "Zhug"
+      ],
+      "allergens": [
+        "Gluten",
+        "Egg"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 2,
+      "season": "Winter",
+      "rating": {
+        "average": 4.7,
+        "count": 540
+      }
+    },
+    {
+      "key": "dish_014",
+      "slug": "israeli-salad-habasta",
+      "restaurantKey": "rest_002",
+      "name": {
+        "fr": "Salade Israélienne",
+        "en": "Israeli Salad",
+        "he": "סלט ישראלי"
+      },
+      "description": {
+        "fr": "Tomates, concombres, oignon rouge, persil, citron et huile d’olive.",
+        "en": "Tomato, cucumber, red onion, parsley, lemon and olive oil.",
+        "he": "עגבניות, מלפפונים, בצל סגול, פטרוזיליה, לימון ושמן זית."
+      },
+      "category": "Starters",
+      "price": 28,
+      "image": "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=2940",
+      "ingredients": [
+        "Tomato",
+        "Cucumber",
+        "Onion",
+        "Parsley",
+        "Lemon"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Summer",
+      "rating": {
+        "average": 4.4,
+        "count": 240
+      }
+    },
+    {
+      "key": "dish_015",
+      "slug": "tabouleh-onza",
+      "restaurantKey": "rest_018",
+      "name": {
+        "fr": "Taboulé Levantin",
+        "en": "Levantine Tabouleh",
+        "he": "טאבולה לבנטיני"
+      },
+      "description": {
+        "fr": "Persil haché, boulgour fin, menthe, tomates et citron pressé.",
+        "en": "Chopped parsley, fine bulgur, mint, tomato and fresh lemon juice.",
+        "he": "פטרוזיליה קצוצה, בורגול דק, נענע, עגבניה ומיץ לימון טרי."
+      },
+      "category": "Starters",
+      "price": 34,
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=2940",
+      "ingredients": [
+        "Parsley",
+        "Bulgur",
+        "Mint",
+        "Tomato"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Summer",
+      "rating": {
+        "average": 4.5,
+        "count": 310
+      }
+    },
+    {
+      "key": "dish_016",
+      "slug": "fattoush-douzan",
+      "restaurantKey": "rest_028",
+      "name": {
+        "fr": "Salade Fattouche",
+        "en": "Fattoush Salad",
+        "he": "פתוש"
+      },
+      "description": {
+        "fr": "Salade levantine craquante de pita grillée, concombre, sumac et menthe.",
+        "en": "Crunchy Levantine salad with grilled pita, cucumber, sumac and mint.",
+        "he": "סלט לבנטיני פריך עם פיתה קלויה, מלפפון, סומאק ונענע."
+      },
+      "category": "Starters",
+      "price": 36,
+      "image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=2940",
+      "ingredients": [
+        "Pita chips",
+        "Cucumber",
+        "Tomato",
+        "Sumac"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Summer",
+      "rating": {
+        "average": 4.5,
+        "count": 420
+      }
+    },
+    {
+      "key": "dish_017",
+      "slug": "beetroot-salad-claro",
+      "restaurantKey": "rest_003",
+      "name": {
+        "fr": "Salade Betterave",
+        "en": "Beetroot Salad",
+        "he": "סלט סלק"
+      },
+      "description": {
+        "fr": "Betteraves rôties, fromage de chèvre frais, noix et vinaigre balsamique.",
+        "en": "Roasted beets, fresh goat cheese, walnuts and balsamic vinegar.",
+        "he": "סלקים צלויים, גבינת עזים טרייה, אגוזים וחומץ בלסמי."
+      },
+      "category": "Starters",
+      "price": 52,
+      "image": "https://images.unsplash.com/photo-1559059699-085698eba48c?q=80&w=2940",
+      "ingredients": [
+        "Beetroot",
+        "Goat cheese",
+        "Walnut",
+        "Balsamic"
+      ],
+      "allergens": [
+        "Dairy",
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.6,
+        "count": 280
+      }
+    },
+    {
+      "key": "dish_018",
+      "slug": "eggplant-carpaccio-machneyuda",
+      "restaurantKey": "rest_009",
+      "name": {
+        "fr": "Carpaccio d'Aubergine",
+        "en": "Eggplant Carpaccio",
+        "he": "קרפצ’יו חצילים"
+      },
+      "description": {
+        "fr": "Aubergine brûlée, tahini, silan, pistaches concassées et fleur de sel.",
+        "en": "Charred eggplant, tahini, date syrup, crushed pistachios and sea salt flakes.",
+        "he": "חציל שרוף, טחינה, סילאן, פיסטוקים מרוסקים ומלח אטלנטי."
+      },
+      "category": "Starters",
+      "price": 58,
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=2940",
+      "ingredients": [
+        "Eggplant",
+        "Tahini",
+        "Date syrup",
+        "Pistachio"
+      ],
+      "allergens": [
+        "Sesame",
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 870
+      }
+    },
+    {
+      "key": "dish_019",
+      "slug": "beef-carpaccio-m25",
+      "restaurantKey": "rest_019",
+      "name": {
+        "fr": "Carpaccio de Bœuf",
+        "en": "Beef Carpaccio",
+        "he": "קרפצ’יו בקר"
+      },
+      "description": {
+        "fr": "Filet de bœuf cru tranché finement, parmesan, roquette et huile de truffe.",
+        "en": "Thinly sliced raw beef fillet, parmesan, rocket and truffle oil.",
+        "he": "פילה בקר חי בפרוסות דקות, פרמזן, רוקט ושמן כמהין."
+      },
+      "category": "Starters",
+      "price": 68,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=2940",
+      "ingredients": [
+        "Beef",
+        "Parmesan",
+        "Rocket",
+        "Truffle oil"
+      ],
+      "allergens": [
+        "Dairy"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 420
+      }
+    },
+    {
+      "key": "dish_020",
+      "slug": "tartare-mizlala",
+      "restaurantKey": "rest_027",
+      "name": {
+        "fr": "Tartare de Bœuf",
+        "en": "Beef Tartare",
+        "he": "טרטר בקר"
+      },
+      "description": {
+        "fr": "Bœuf coupé au couteau, jaune d’œuf bio, câpres et toasts beurrés.",
+        "en": "Hand-cut beef, organic egg yolk, capers and buttered toast.",
+        "he": "בקר חתוך בסכין, חלמון אורגני, צלפים וטוסט עם חמאה."
+      },
+      "category": "Starters",
+      "price": 72,
+      "image": "https://images.unsplash.com/photo-1548943487-a2e4e43b485c?q=80&w=2940",
+      "ingredients": [
+        "Beef",
+        "Egg yolk",
+        "Capers",
+        "Toast"
+      ],
+      "allergens": [
+        "Egg",
+        "Gluten"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 510
+      }
+    },
+    {
+      "key": "dish_021",
+      "slug": "foie-gras-mizlala",
+      "restaurantKey": "rest_027",
+      "name": {
+        "fr": "Foie Gras Brioché",
+        "en": "Foie Gras Brioche",
+        "he": "פואה גרא בריוש"
+      },
+      "description": {
+        "fr": "Escalope de foie gras poêlée, brioche maison, confit de figues violettes.",
+        "en": "Pan-seared foie gras, house brioche, violet fig confit.",
+        "he": "פואה גרא במחבת, בריוש ביתי וקונפי תאנים סגולות."
+      },
+      "category": "Chef Special",
+      "price": 95,
+      "image": "https://images.unsplash.com/photo-1627662236879-c29019672689?q=80&w=2874",
+      "ingredients": [
+        "Foie gras",
+        "Brioche",
+        "Fig"
+      ],
+      "allergens": [
+        "Gluten",
+        "Dairy",
+        "Egg"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.9,
+        "count": 380
+      }
+    },
+    {
+      "key": "dish_022",
+      "slug": "jerusalem-grill-azura",
+      "restaurantKey": "rest_012",
+      "name": {
+        "fr": "Mixed Grill de Jérusalem",
+        "en": "Jerusalem Mixed Grill",
+        "he": "מעורב ירושלמי"
+      },
+      "description": {
+        "fr": "Foie, cœur et poulet sautés aux oignons, cumin et baharat.",
+        "en": "Liver, heart and chicken sautéed with onions, cumin and baharat.",
+        "he": "כבד, לב ועוף מוקפצים בבצל, כמון ובהארט."
+      },
+      "category": "Grill",
+      "price": 58,
+      "image": "https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=2940",
+      "ingredients": [
+        "Chicken",
+        "Liver",
+        "Onion",
+        "Cumin"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 690
+      }
+    },
+    {
+      "key": "dish_023",
+      "slug": "schnitzel-petah",
+      "restaurantKey": "rest_038",
+      "name": {
+        "fr": "Schnitzel de Poulet",
+        "en": "Chicken Schnitzel",
+        "he": "שניצל עוף"
+      },
+      "description": {
+        "fr": "Escalope de poulet panée et frite, frites maison et salade israélienne.",
+        "en": "Breaded fried chicken cutlet, house fries and Israeli salad.",
+        "he": "שניצל עוף בציפוי פריך, צ׳יפס בייתי וסלט ישראלי."
+      },
+      "category": "Main Course",
+      "price": 64,
+      "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=2940",
+      "ingredients": [
+        "Chicken",
+        "Breadcrumbs",
+        "Egg"
+      ],
+      "allergens": [
+        "Gluten",
+        "Egg"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 320
+      }
+    },
+    {
+      "key": "dish_024",
+      "slug": "entrecote-m25",
+      "restaurantKey": "rest_019",
+      "name": {
+        "fr": "Entrecôte 300g",
+        "en": "Entrecôte 300g",
+        "he": "אנטריקוט 300 גרם"
+      },
+      "description": {
+        "fr": "Entrecôte maturée 28 jours, beurre maître d’hôtel et frites maison.",
+        "en": "28-day dry-aged entrecôte, maître d’hôtel butter and house fries.",
+        "he": "אנטריקוט מיושן 28 ימים, חמאת מאסטר ושצ׳יפס בייתי."
+      },
+      "category": "Grill",
+      "price": 195,
+      "image": "https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=2940",
+      "ingredients": [
+        "Beef",
+        "Butter",
+        "Potato"
+      ],
+      "allergens": [
+        "Dairy"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 720
+      }
+    },
+    {
+      "key": "dish_025",
+      "slug": "lamb-kebab-modiin",
+      "restaurantKey": "rest_039",
+      "name": {
+        "fr": "Kebab d'Agneau",
+        "en": "Lamb Kebab",
+        "he": "קבב טלה"
+      },
+      "description": {
+        "fr": "Kebab d’agneau grillé au charbon, oignon, persil et tahini citron.",
+        "en": "Charcoal-grilled lamb kebab with onion, parsley and lemon tahini.",
+        "he": "קבב טלה על האש עם בצל, פטרוזיליה וטחינה לימון."
+      },
+      "category": "Grill",
+      "price": 88,
+      "image": "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2940",
+      "ingredients": [
+        "Lamb",
+        "Onion",
+        "Parsley"
+      ],
+      "allergens": [
+        "Sesame"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 410
+      }
+    },
+    {
+      "key": "dish_026",
+      "slug": "lamb-shoulder-eucalyptus",
+      "restaurantKey": "rest_011",
+      "name": {
+        "fr": "Épaule d'Agneau Confite",
+        "en": "Slow-Cooked Lamb Shoulder",
+        "he": "כתף טלה בבישול ארוך"
+      },
+      "description": {
+        "fr": "Épaule d'agneau cuite 12 heures, herbes des collines de Judée, semoule.",
+        "en": "12-hour slow-cooked lamb shoulder, Judean hill herbs, semolina.",
+        "he": "כתף טלה בבישול 12 שעות, עשבי יהודה וסולת."
+      },
+      "category": "Main Course",
+      "price": 178,
+      "image": "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=2940",
+      "ingredients": [
+        "Lamb",
+        "Herbs",
+        "Semolina"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.8,
+        "count": 360
+      }
+    },
+    {
+      "key": "dish_027",
+      "slug": "chicken-skewer-modiin",
+      "restaurantKey": "rest_039",
+      "name": {
+        "fr": "Brochette de Poulet",
+        "en": "Chicken Skewer",
+        "he": "שיפוד עוף"
+      },
+      "description": {
+        "fr": "Cuisses de poulet marinées au safran, brochettes grillées au charbon.",
+        "en": "Saffron-marinated chicken thigh skewers, charcoal-grilled.",
+        "he": "שיפודי שוק עוף בכורכום וזעפרן צלויים על האש."
+      },
+      "category": "Grill",
+      "price": 64,
+      "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2940",
+      "ingredients": [
+        "Chicken",
+        "Saffron",
+        "Lemon"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 220
+      }
+    },
+    {
+      "key": "dish_028",
+      "slug": "ribs-decks",
+      "restaurantKey": "rest_032",
+      "name": {
+        "fr": "Travers de Bœuf BBQ",
+        "en": "BBQ Beef Ribs",
+        "he": "צלעות בקר על האש"
+      },
+      "description": {
+        "fr": "Travers de bœuf fumés trois heures, sauce barbecue maison, frites de patate douce.",
+        "en": "Three-hour smoked beef ribs, house BBQ sauce, sweet potato fries.",
+        "he": "צלעות בקר מעושנות שלוש שעות, רוטב BBQ ביתי וצ׳יפס בטטה."
+      },
+      "category": "Grill",
+      "price": 148,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2940",
+      "ingredients": [
+        "Beef ribs",
+        "BBQ sauce",
+        "Sweet potato"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 480
+      }
+    },
+    {
+      "key": "dish_029",
+      "slug": "beef-short-rib-mona",
+      "restaurantKey": "rest_010",
+      "name": {
+        "fr": "Short Rib Confit",
+        "en": "Slow-Braised Short Rib",
+        "he": "שורט ריב במבשל ארוך"
+      },
+      "description": {
+        "fr": "Short rib braisé 24 heures, polenta crémeuse, jus de viande au vin rouge.",
+        "en": "Short rib braised for 24 hours, creamy polenta, red wine jus.",
+        "he": "שורט ריב במבשל איטי 24 שעות, פולנטה קרמית ורוטב יין אדום."
+      },
+      "category": "Main Course",
+      "price": 128,
+      "image": "https://images.unsplash.com/photo-1542528180-1c2803fa048d?q=80&w=2940",
+      "ingredients": [
+        "Beef",
+        "Polenta",
+        "Red wine"
+      ],
+      "allergens": [
+        "Dairy"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.7,
+        "count": 240
+      }
+    },
+    {
+      "key": "dish_030",
+      "slug": "sea-bass-shila",
+      "restaurantKey": "rest_015",
+      "name": {
+        "fr": "Filet de Bar Grillé",
+        "en": "Grilled Sea Bass Fillet",
+        "he": "פילה לברק על הפלאנצ׳ה"
+      },
+      "description": {
+        "fr": "Bar entier grillé, beurre blanc au citron Meyer, courgettes confites.",
+        "en": "Whole grilled sea bass, Meyer lemon beurre blanc, slow-cooked zucchini.",
+        "he": "לברק שלם על הפלאנצ׳ה, חמאת לימון מאייר וקישואים נימוחים."
+      },
+      "category": "Fish",
+      "price": 162,
+      "image": "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&w=2940",
+      "ingredients": [
+        "Sea bass",
+        "Lemon",
+        "Butter",
+        "Zucchini"
+      ],
+      "allergens": [
+        "Fish",
+        "Dairy"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 580
+      }
+    },
+    {
+      "key": "dish_031",
+      "slug": "grilled-fish-uri-buri",
+      "restaurantKey": "rest_023",
+      "name": {
+        "fr": "Poisson Grillé",
+        "en": "Grilled Fish",
+        "he": "דג על הפלנצ׳ה"
+      },
+      "description": {
+        "fr": "Poisson frais grillé au feu de bois, servie avec légumes de saison et citron.",
+        "en": "Fresh fish grilled over wood fire, served with seasonal vegetables and lemon.",
+        "he": "דג טרי על הפלנצ׳ה, מוגש עם ירקות עונה ולימון."
+      },
+      "category": "Fish",
+      "price": 145,
+      "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=2940",
+      "ingredients": [
+        "Fish",
+        "Lemon",
+        "Vegetables",
+        "Olive oil"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 320
+      }
+    },
+    {
+      "key": "dish_032",
+      "slug": "malabi-jaffa",
+      "restaurantKey": "rest_008",
+      "name": {
+        "fr": "Malabi",
+        "en": "Malabi Pudding",
+        "he": "מלבי"
+      },
+      "description": {
+        "fr": "Dessert crémeux à la rose, pistaches concassées et sirop de grenade.",
+        "en": "Creamy rose pudding with crushed pistachios and pomegranate syrup.",
+        "he": "קינוח קרמי לבנדר, פיסטוק כתוש וסירופ רימון."
+      },
+      "category": "Dessert",
+      "price": 38,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=2940",
+      "ingredients": [
+        "Milk",
+        "Rose water",
+        "Pistachios",
+        "Pomegranate"
+      ],
+      "allergens": [
+        "Dairy",
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.9,
+        "count": 680
+      }
+    },
+    {
+      "key": "dish_033",
+      "slug": "knafeh-jerusalem",
+      "restaurantKey": "rest_011",
+      "name": {
+        "fr": "Knafeh",
+        "en": "Knafeh",
+        "he": "כנאפה"
+      },
+      "description": {
+        "fr": "Pâte filée croustillante garnie de fromage fondant, sirop de fleur d'oranger.",
+        "en": "Crispy phyllo dough filled with melting cheese, orange blossom syrup.",
+        "he": "בצק פריך ממולא בגבינה ממסת, סירופ זעפרן."
+      },
+      "category": "Dessert",
+      "price": 42,
+      "image": "https://images.unsplash.com/photo-1565977935492-35d64e9c7456?q=80&w=2940",
+      "ingredients": [
+        "Phyllo dough",
+        "Cheese",
+        "Orange blossom",
+        "Sugar"
+      ],
+      "allergens": [
+        "Dairy",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 540
+      }
+    },
+    {
+      "key": "dish_034",
+      "slug": "chef-tasting-menu-mizlala",
+      "restaurantKey": "rest_027",
+      "name": {
+        "fr": "Menu Dégustation",
+        "en": "Chef Tasting Menu",
+        "he": "תפריט טעימות שף"
+      },
+      "description": {
+        "fr": "Sélection de 8 plats signature du chef Meir Adoni, accord vins inclus.",
+        "en": "Selection of 8 signature dishes by chef Meir Adoni, wine pairing included.",
+        "he": "בחירה של 8 מנות סיגנטור של השף מאיר אדוני, זיווג יינות."
+      },
+      "category": "Chef Special",
+      "price": 380,
+      "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2940&hue=20",
+      "ingredients": [
+        "Chef selection",
+        "Wine pairing"
+      ],
+      "allergens": [
+        "Varies"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 5,
+        "count": 180
+      }
+    },
+    {
+      "key": "dish_035",
+      "slug": "mediterranean-seafood-herbert",
+      "restaurantKey": "rest_014",
+      "name": {
+        "fr": "Fruits de Mer Méditerranéens",
+        "en": "Mediterranean Seafood",
+        "he": "פירות ים ים תיכוני"
+      },
+      "description": {
+        "fr": "Plateau de fruits de mer frais : crevettes, moules, calamars, sauce ail.",
+        "en": "Fresh seafood platter: shrimp, mussels, calamari, garlic sauce.",
+        "he": "מגש פירות ים טריים: חריפות, צדפות, דיונון, רוטב שום."
+      },
+      "category": "Fish",
+      "price": 195,
+      "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2940&hue=200",
+      "ingredients": [
+        "Shrimp",
+        "Mussels",
+        "Calamari",
+        "Garlic"
+      ],
+      "allergens": [
+        "Shellfish",
+        "Fish"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 290
+      }
+    },
+    {
+      "key": "dish_036",
+      "slug": "vegan-bowl-mashya",
+      "restaurantKey": "rest_004",
+      "name": {
+        "fr": "Bowl Végétalien",
+        "en": "Vegan Bowl",
+        "he": "קערה טבעונית"
+      },
+      "description": {
+        "fr": "Quinoa, légumes rôtis, houmous, tahini, graines de chia, grenade.",
+        "en": "Quinoa, roasted vegetables, hummus, tahini, chia seeds, pomegranate.",
+        "he": "קינואה, ירקות קלויים, חומוס, טחינה, זרעי צ׳יה, רימון."
+      },
+      "category": "Vegan",
+      "price": 68,
+      "image": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?q=80&w=2940",
+      "ingredients": [
+        "Quinoa",
+        "Vegetables",
+        "Hummus",
+        "Tahini",
+        "Chia seeds"
+      ],
+      "allergens": [
+        "Sesame"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 340
+      }
+    },
+    {
+      "key": "dish_037",
+      "slug": "labaneh-pinati",
+      "restaurantKey": "rest_013",
+      "name": {
+        "fr": "Labaneh",
+        "en": "Labaneh Cheese",
+        "he": "לבנה"
+      },
+      "description": {
+        "fr": "Fromage frais de brebis, huile d’olive, zaatar et pita grillée.",
+        "en": "Fresh sheep cheese, olive oil, zaatar and grilled pita.",
+        "he": "גבינת כבשים טרייה, שמן זית, זעתר ופיתה קלויה."
+      },
+      "category": "Starters",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=2940&hue=40",
+      "ingredients": [
+        "Sheep cheese",
+        "Olive oil",
+        "Zaatar",
+        "Pita"
+      ],
+      "allergens": [
+        "Dairy",
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 260
+      }
+    },
+    {
+      "key": "dish_038",
+      "slug": "matbucha-onza",
+      "restaurantKey": "rest_018",
+      "name": {
+        "fr": "Matbucha",
+        "en": "Matbucha",
+        "he": "מטבוחה"
+      },
+      "description": {
+        "fr": "Tomates rôties, poivrons, ail, coriandre et huile d’olive.",
+        "en": "Roasted tomatoes, peppers, garlic, cilantro and olive oil.",
+        "he": "עגבניות קלויות, פלפלים, שום, כוסברה ושמן זית."
+      },
+      "category": "Starters",
+      "price": 28,
+      "image": "https://images.unsplash.com/photo-1572441711040-4c0f4f9b76d4?q=80&w=2940",
+      "ingredients": [
+        "Tomato",
+        "Pepper",
+        "Garlic",
+        "Cilantro"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.4,
+        "count": 180
+      }
+    },
+    {
+      "key": "dish_039",
+      "slug": "stuffed-peppers-azura",
+      "restaurantKey": "rest_012",
+      "name": {
+        "fr": "Poivrons Farcis",
+        "en": "Stuffed Peppers",
+        "he": "פלפלים ממולאים"
+      },
+      "description": {
+        "fr": "Poivrons rouges farcis de riz, viande hachée et herbes.",
+        "en": "Red peppers stuffed with rice, minced meat and herbs.",
+        "he": "פלפלים אדומים ממולאים אורז, בשר טחון ועשבי תיבול."
+      },
+      "category": "Main Course",
+      "price": 58,
+      "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=2940",
+      "ingredients": [
+        "Peppers",
+        "Rice",
+        "Beef",
+        "Herbs"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "Winter",
+      "rating": {
+        "average": 4.5,
+        "count": 220
+      }
+    },
+    {
+      "key": "dish_040",
+      "slug": "meatballs-tomato-douzan",
+      "restaurantKey": "rest_028",
+      "name": {
+        "fr": "Boulettes en Sauce",
+        "en": "Meatballs in Sauce",
+        "he": "קציצות ברוטב"
+      },
+      "description": {
+        "fr": "Boulettes de bœuf mijotées dans sauce tomate, servies avec riz.",
+        "en": "Beef meatballs simmered in tomato sauce, served with rice.",
+        "he": "קציצות בקר מבושלות ברוטב עגבניות, מוגשות עם אורז."
+      },
+      "category": "Main Course",
+      "price": 62,
+      "image": "https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=2940",
+      "ingredients": [
+        "Beef",
+        "Tomato",
+        "Rice",
+        "Onion"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 280
+      }
+    },
+    {
+      "key": "dish_041",
+      "slug": "chicken-liver-m25",
+      "restaurantKey": "rest_019",
+      "name": {
+        "fr": "Foies de Poulet",
+        "en": "Chicken Livers",
+        "he": "כבד עוף"
+      },
+      "description": {
+        "fr": "Foies de poulet sautés aux oignons, cumin et jus de citron.",
+        "en": "Chicken livers sautéed with onions, cumin and lemon juice.",
+        "he": "כבדות עוף מוקפצות בבצל, כמון ומיץ לימון."
+      },
+      "category": "Starters",
+      "price": 48,
+      "image": "https://images.unsplash.com/photo-1606851094291-6efae152bb87?q=80&w=2940",
+      "ingredients": [
+        "Chicken liver",
+        "Onion",
+        "Cumin",
+        "Lemon"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 190
+      }
+    },
+    {
+      "key": "dish_042",
+      "slug": "mujadara-habasta",
+      "restaurantKey": "rest_002",
+      "name": {
+        "fr": "Mujadara",
+        "en": "Mujadara",
+        "he": "מוג'דרה"
+      },
+      "description": {
+        "fr": "Lentilles, riz et oignons caramélisés, épices du Levant.",
+        "en": "Lentils, rice and caramelized onions, Levantine spices.",
+        "he": "עדשים, אורז ובצל קרמל, תבליני לבנט."
+      },
+      "category": "Vegetarian",
+      "price": 38,
+      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2940",
+      "ingredients": [
+        "Lentils",
+        "Rice",
+        "Onion",
+        "Spices"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.7,
+        "count": 310
+      }
+    },
+    {
+      "key": "dish_043",
+      "slug": "grilled-vegetables-claro",
+      "restaurantKey": "rest_003",
+      "name": {
+        "fr": "Légumes Grillés",
+        "en": "Grilled Vegetables",
+        "he": "ירקות על האש"
+      },
+      "description": {
+        "fr": "Aubergine, courgette, poivron et tomate grillés, huile d’olive.",
+        "en": "Grilled eggplant, zucchini, pepper and tomato, olive oil.",
+        "he": "חציל, קישוא, פלפל ועגבניה על האש, שמן זית."
+      },
+      "category": "Vegetarian",
+      "price": 42,
+      "image": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=2940",
+      "ingredients": [
+        "Eggplant",
+        "Zucchini",
+        "Pepper",
+        "Tomato"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Summer",
+      "rating": {
+        "average": 4.4,
+        "count": 240
+      }
+    },
+    {
+      "key": "dish_044",
+      "slug": "gefilte-fish-yaffo",
+      "restaurantKey": "rest_021",
+      "name": {
+        "fr": "Gefilte Fish",
+        "en": "Gefilte Fish",
+        "he": "געפילטע פיש"
+      },
+      "description": {
+        "fr": "Poisson haché traditionnel, betterave et raifort.",
+        "en": "Traditional minced fish, beetroot and horseradish.",
+        "he": "דג טחון מסורתי, סלק וחרדל."
+      },
+      "category": "Starters",
+      "price": 48,
+      "image": "https://images.unsplash.com/photo-1535473895227-bdecb20fb157?q=80&w=2940",
+      "ingredients": [
+        "Fish",
+        "Beetroot",
+        "Horseradish"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "Spring",
+      "rating": {
+        "average": 4.3,
+        "count": 160
+      }
+    },
+    {
+      "key": "dish_045",
+      "slug": "herring-pickles-yaffo",
+      "restaurantKey": "rest_021",
+      "name": {
+        "fr": "Hareng",
+        "en": "Pickled Herring",
+        "he": "הרינג כבוש"
+      },
+      "description": {
+        "fr": "Hareng mariné, oignons et pommes de terre.",
+        "en": "Pickled herring, onions and potatoes.",
+        "he": "הרינג מומלח, בצל ותפוחי אדמה."
+      },
+      "category": "Starters",
+      "price": 38,
+      "image": "https://images.unsplash.com/photo-1499125562588-29fb8a56b5d5?q=80&w=2940",
+      "ingredients": [
+        "Herring",
+        "Onion",
+        "Potato"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.4,
+        "count": 140
+      }
+    },
+    {
+      "key": "dish_046",
+      "slug": "chicken-wings-1868",
+      "restaurantKey": "rest_020",
+      "name": {
+        "fr": "Ailes de Poulet",
+        "en": "Chicken Wings",
+        "he": "כנפיים עוף"
+      },
+      "description": {
+        "fr": "Ailes de poulet croustillantes, sauce piquante maison.",
+        "en": "Crispy chicken wings, house spicy sauce.",
+        "he": "כנפיים עוף פריכות, רוטב חריף ביתי."
+      },
+      "category": "Main Course",
+      "price": 54,
+      "image": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?q=80&w=2940",
+      "ingredients": [
+        "Chicken wings",
+        "Spicy sauce"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 2,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 380
+      }
+    },
+    {
+      "key": "dish_047",
+      "slug": "duck-confit-1868",
+      "restaurantKey": "rest_020",
+      "name": {
+        "fr": "Confit de Canard",
+        "en": "Duck Confit",
+        "he": "קונפי ברווז"
+      },
+      "description": {
+        "fr": "Cuisse de canard confite lentement, purée de topinambour.",
+        "en": "Slow-confit duck leg, Jerusalem artichoke purée.",
+        "he": "רגל ברווז בקונפי איטי, פירה טופינמבור."
+      },
+      "category": "Main Course",
+      "price": 128,
+      "image": "https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?q=80&w=2940",
+      "ingredients": [
+        "Duck",
+        "Jerusalem artichoke"
+      ],
+      "allergens": [],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.8,
+        "count": 420
+      }
+    },
+    {
+      "key": "dish_048",
+      "slug": "ceviche-shila",
+      "restaurantKey": "rest_015",
+      "name": {
+        "fr": "Ceviche",
+        "en": "Ceviche",
+        "he": "סביצ'ה"
+      },
+      "description": {
+        "fr": "Poisson blanc mariné au citron vert, coriandre et piment doux.",
+        "en": "White fish marinated in lime, cilantro and mild pepper.",
+        "he": "דג לבן מומלח בליים, כוסברה ופלפל מתוק."
+      },
+      "category": "Starters",
+      "price": 58,
+      "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2940",
+      "ingredients": [
+        "White fish",
+        "Lime",
+        "Cilantro",
+        "Pepper"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 1,
+      "season": "Summer",
+      "rating": {
+        "average": 4.7,
+        "count": 310
+      }
+    },
+    {
+      "key": "dish_049",
+      "slug": "octopus-grilled-uri-buri",
+      "restaurantKey": "rest_023",
+      "name": {
+        "fr": "Poulpe Grillé",
+        "en": "Grilled Octopus",
+        "he": "תמנון על האש"
+      },
+      "description": {
+        "fr": "Poulpe tendre grillé, huile d’olive, citron et persil.",
+        "en": "Tender grilled octopus, olive oil, lemon and parsley.",
+        "he": "תמנון רך צלוי, שמן זית, לימון ופטרוזליה."
+      },
+      "category": "Fish",
+      "price": 88,
+      "image": "https://images.unsplash.com/photo-1605209586025-7f12ec61bf63?q=80&w=2940",
+      "ingredients": [
+        "Octopus",
+        "Olive oil",
+        "Lemon",
+        "Parsley"
+      ],
+      "allergens": [
+        "Shellfish"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.8,
+        "count": 290
+      }
+    },
+    {
+      "key": "dish_050",
+      "slug": "shrimp-herbert",
+      "restaurantKey": "rest_014",
+      "name": {
+        "fr": "Pâtes aux Crevettes",
+        "en": "Shrimp Pasta",
+        "he": "פסטה עם חריפות"
+      },
+      "description": {
+        "fr": "Pâtes fraîches aux crevettes géantes, ail, beurre et persil.",
+        "en": "Fresh pasta with jumbo shrimp, garlic, butter and parsley.",
+        "he": "פסטה טרייה עם חריפות ענק, שום, חמאה ופטרוזליה."
+      },
+      "category": "Fish",
+      "price": 95,
+      "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2940",
+      "ingredients": [
+        "Pasta",
+        "Shrimp",
+        "Garlic",
+        "Butter",
+        "Parsley"
+      ],
+      "allergens": [
+        "Shellfish",
+        "Dairy"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 260
+      }
+    },
+    {
+      "key": "dish_051",
+      "slug": "rice-pilaf-eucalyptus",
+      "restaurantKey": "rest_011",
+      "name": {
+        "fr": "Riz Pilaf",
+        "en": "Rice Pilaf",
+        "he": "אורז פילאף"
+      },
+      "description": {
+        "fr": "Riz basmati parfumé aux herbes des collines, amandes grillées.",
+        "en": "Basmati rice fragrant with hill herbs, toasted almonds.",
+        "he": "אורז בסמטי מבושם בעשבי ההר, שקדים קלויים."
+      },
+      "category": "Main Course",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?q=80&w=2940",
+      "ingredients": [
+        "Basmati rice",
+        "Herbs",
+        "Almonds"
+      ],
+      "allergens": [
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.5,
+        "count": 180
+      }
+    },
+    {
+      "key": "dish_052",
+      "slug": "couscous-royal-eucalyptus",
+      "restaurantKey": "rest_011",
+      "name": {
+        "fr": "Couscous de Légumes",
+        "en": "Vegetable Couscous",
+        "he": "קוסקוס ירקות"
+      },
+      "description": {
+        "fr": "Couscous aux sept légumes de saison, herbes aromatiques et huile d'olive.",
+        "en": "Couscous with seven seasonal vegetables, aromatic herbs and olive oil.",
+        "he": "קוסקוס עם שבעה ירקות עונה, עשבי תיבול ושמן זית."
+      },
+      "category": "Main Course",
+      "price": 98,
+      "image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=2940",
+      "ingredients": [
+        "Couscous",
+        "Vegetables",
+        "Herbs",
+        "Olive oil"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.6,
+        "count": 240
+      }
+    },
+    {
+      "key": "dish_053",
+      "slug": "baklava-azura",
+      "restaurantKey": "rest_012",
+      "name": {
+        "fr": "Baklava",
+        "en": "Baklava",
+        "he": "בקלווה"
+      },
+      "description": {
+        "fr": "Pâte feuilletée aux noix et miel, sirop de rose.",
+        "en": "Phyllo pastry with nuts and honey, rose syrup.",
+        "he": "בצק עלים עם אגוזים ודבש, סירופ ורד."
+      },
+      "category": "Dessert",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=2940",
+      "ingredients": [
+        "Phyllo dough",
+        "Nuts",
+        "Honey",
+        "Rose water"
+      ],
+      "allergens": [
+        "Gluten",
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.7,
+        "count": 280
+      }
+    },
+    {
+      "key": "dish_054",
+      "slug": "halva-tahini-pinati",
+      "restaurantKey": "rest_013",
+      "name": {
+        "fr": "Halva Tahini",
+        "en": "Tahini Halva",
+        "he": "חלווה טחינה"
+      },
+      "description": {
+        "fr": "Halva crémeuse à la tahini, pistaches et grenade.",
+        "en": "Creamy tahini halva, pistachios and pomegranate.",
+        "he": "חלווה קרמית טחינה, פיסטוקים ורימון."
+      },
+      "category": "Dessert",
+      "price": 28,
+      "image": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=2940",
+      "ingredients": [
+        "Tahini",
+        "Pistachios",
+        "Pomegranate"
+      ],
+      "allergens": [
+        "Sesame",
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.6,
+        "count": 220
+      }
+    },
+    {
+      "key": "dish_055",
+      "slug": "date-maamoul-onza",
+      "restaurantKey": "rest_018",
+      "name": {
+        "fr": "Maamoul aux Dattes",
+        "en": "Date Maamoul",
+        "he": "מעמול תמרים"
+      },
+      "description": {
+        "fr": "Pâte sablée fourrée de pâte de dattes et noix.",
+        "en": "Shortbread pastry filled with date paste and nuts.",
+        "he": "בצק קצר ממולא ממחית תמרים ואגוזים."
+      },
+      "category": "Dessert",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1558326567-98ae2405596b?q=80&w=2940",
+      "ingredients": [
+        "Shortbread",
+        "Dates",
+        "Nuts"
+      ],
+      "allergens": [
+        "Gluten",
+        "Nuts"
+      ],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Spring",
+      "rating": {
+        "average": 4.5,
+        "count": 160
+      }
+    },
+    {
+      "key": "dish_056",
+      "slug": "turkish-coffee-douzan",
+      "restaurantKey": "rest_028",
+      "name": {
+        "fr": "Café Turc",
+        "en": "Turkish Coffee",
+        "he": "קפה טורקי"
+      },
+      "description": {
+        "fr": "Café turc fort, servi avec loukoum.",
+        "en": "Strong Turkish coffee, served with Turkish delight.",
+        "he": "קפה טורקי חזק, מוגש עם לוקום."
+      },
+      "category": "Dessert",
+      "price": 18,
+      "image": "https://images.unsplash.com/photo-1497636577773-f1231844b336?q=80&w=2940",
+      "ingredients": [
+        "Coffee",
+        "Turkish delight"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "All year",
+      "rating": {
+        "average": 4.4,
+        "count": 380
+      }
+    },
+    {
+      "key": "dish_057",
+      "slug": "arabic-salad-fattoush",
+      "restaurantKey": "rest_028",
+      "name": {
+        "fr": "Salade Arabe",
+        "en": "Arabic Salad",
+        "he": "סלט ערבי"
+      },
+      "description": {
+        "fr": "Concombre, tomate, poivron, oignon, menthe et citron.",
+        "en": "Cucumber, tomato, pepper, onion, mint and lemon.",
+        "he": "מלפפון, עגבניה, פלפל, בצל, נענע ולימון."
+      },
+      "category": "Starters",
+      "price": 28,
+      "image": "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=2940&hue=60",
+      "ingredients": [
+        "Cucumber",
+        "Tomato",
+        "Pepper",
+        "Onion",
+        "Mint"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Summer",
+      "rating": {
+        "average": 4.5,
+        "count": 200
+      }
+    },
+    {
+      "key": "dish_058",
+      "slug": "stuffed-grape-leaves-azura",
+      "restaurantKey": "rest_012",
+      "name": {
+        "fr": "Feuilles de Vigne Farcies",
+        "en": "Stuffed Grape Leaves",
+        "he": "עלי גפן ממולאים"
+      },
+      "description": {
+        "fr": "Feuilles de vigne farcies de riz, herbes et jus de citron.",
+        "en": "Grape leaves stuffed with rice, herbs and lemon juice.",
+        "he": "עלי גפן ממולאים אורז, עשבי תיבול ומיץ לימון."
+      },
+      "category": "Starters",
+      "price": 34,
+      "image": "https://images.unsplash.com/photo-1599321955726-1a4fc31e7b7a?q=80&w=2940",
+      "ingredients": [
+        "Grape leaves",
+        "Rice",
+        "Herbs",
+        "Lemon"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Spring",
+      "rating": {
+        "average": 4.6,
+        "count": 190
+      }
+    },
+    {
+      "key": "dish_059",
+      "slug": "chicken-soup-yaffo",
+      "restaurantKey": "rest_021",
+      "name": {
+        "fr": "Soupe au Poulet",
+        "en": "Chicken Soup",
+        "he": "מרק עוף"
+      },
+      "description": {
+        "fr": "Bouillon de poulet, légumes, matzo balls et herbes.",
+        "en": "Chicken broth, vegetables, matzo balls and herbs.",
+        "he": "מרק עוף, ירקות, כנפיים מצה ועשבי תיבול."
+      },
+      "category": "Starters",
+      "price": 38,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=2940",
+      "ingredients": [
+        "Chicken",
+        "Vegetables",
+        "Matzo balls"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "isVegetarian": false,
+      "isVegan": false,
+      "isGlutenFree": false,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.7,
+        "count": 320
+      }
+    },
+    {
+      "key": "dish_060",
+      "slug": "lentil-soup-mashya",
+      "restaurantKey": "rest_004",
+      "name": {
+        "fr": "Soupe de Lentilles",
+        "en": "Lentil Soup",
+        "he": "מרק עדשים"
+      },
+      "description": {
+        "fr": "Lentilles rouges, carottes, céleri et cumin.",
+        "en": "Red lentils, carrots, celery and cumin.",
+        "he": "עדשים אדומים, גזר, סלרי וכמון."
+      },
+      "category": "Starters",
+      "price": 32,
+      "image": "https://images.unsplash.com/photo-1547308283-b941f23a2acf?q=80&w=2940",
+      "ingredients": [
+        "Lentils",
+        "Carrots",
+        "Celery",
+        "Cumin"
+      ],
+      "allergens": [],
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "spicyLevel": 0,
+      "season": "Winter",
+      "rating": {
+        "average": 4.5,
+        "count": 210
+      }
+    }
+  ]
+}

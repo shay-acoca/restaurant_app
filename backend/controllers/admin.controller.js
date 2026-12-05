@@ -58,7 +58,7 @@ exports.getUsers = async (req, res) => {
       .select('-password')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(parseInt(limit));
+      .limit(Math.min(Number.parseInt(limit, 10) || 12, 50));
 
     const total = await User.countDocuments();
 
