@@ -69,7 +69,7 @@ Choosing a restaurant in Israel means combining maps, reviews and social media, 
 
 ## How it is secured
 
-Helmet headers, CORS allow-list, rate limits, Joi validation that rejects unknown fields, whitelisted updates, ownership checks, `mongoose.set('sanitizeFilter', true)`, escaped regexes, capped pagination, bcrypt, no secrets in code or logs, uploads limited to images ≤ 5 MB in a per-user folder.
+Helmet headers, CORS allow-list, rate limits, Joi validation that rejects unknown fields, whitelisted updates, ownership checks, operator keys stripped from request bodies (`middleware/sanitize.js`), a query parser that only produces strings, escaped regexes, capped pagination, bcrypt, no secrets in code or logs, uploads limited to images ≤ 5 MB in a per-user folder.
 
 ## How it is deployed
 
@@ -95,7 +95,7 @@ Helmet headers, CORS allow-list, rate limits, Joi validation that rejects unknow
    Passing `req.body` straight to an update lets a client set fields like `isAdmin`. I whitelist allowed fields with `pick()` (`backend/utils/http.js`) and Joi rejects unknown keys.
 
 6. **How do you prevent NoSQL injection?**
-   `mongoose.set('sanitizeFilter', true)` turns operator objects into literal values, query params are accepted only as strings (`queryString()`), and user text used in a regex is escaped.
+   `middleware/sanitize.js` deletes any key starting with `$` (or containing a dot) from request bodies, Express's `simple` query parser cannot build nested objects, query params are read as strings (`queryString()`), and user text used in a regex is escaped. I first tried `mongoose.set('sanitizeFilter', true)`, but CI showed it also broke the server's own `$in` / `$gt` queries (password reset, dashboard), so I moved the protection to the input boundary.
 
 7. **How does authorization differ from authentication here?**
    Authentication = who you are (JWT). Authorization = what you may do: `isBusiness` for creating restaurants, `isOwnerOrAdmin` for editing them, `canManageRestaurant` for dishes.

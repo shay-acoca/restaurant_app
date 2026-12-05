@@ -57,6 +57,16 @@ describe('public API surface (no database)', () => {
     expect(res.status).toBe(401);
   });
 
+  test('operator payloads are stripped before validation', async () => {
+    const res = await request(app).post('/api/users/login').send({ email: { $ne: null }, password: { $ne: null } });
+    expect(res.status).toBe(400);
+  });
+
+  test('query strings cannot carry operators', async () => {
+    const res = await request(app).get('/api/health?status[$ne]=x');
+    expect(res.status).toBe(200);
+  });
+
   test('a forged token is rejected', async () => {
     const res = await request(app)
       .get('/api/users/profile')

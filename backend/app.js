@@ -10,10 +10,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-
-// Turn query objects such as { email: { $ne: null } } into literal matches.
-// Protects every Model.find(filter) built from req.query against NoSQL injection.
-mongoose.set('sanitizeFilter', true);
+const { sanitizeInput } = require('./middleware/sanitize');
 
 const isTest = process.env.NODE_ENV === 'test';
 
@@ -41,11 +38,14 @@ function createApp() {
 
   app.set('trust proxy', 1); // Render / Vercel sit behind one proxy hop
   app.disable('x-powered-by');
+  // Plain string values only: ?city[$ne]=x stays the literal key "city[$ne]".
+  app.set('query parser', 'simple');
 
   app.use(helmet());
   app.use(cors(buildCorsOptions()));
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+  app.use(sanitizeInput);
 
   if (!isTest) {
     app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));

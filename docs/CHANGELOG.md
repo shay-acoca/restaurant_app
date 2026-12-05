@@ -21,7 +21,7 @@ Work done with AI assistance (Claude), reviewed commit by commit. See `INTERVIEW
 - Account lockout of 24 h after 3 attempts (could lock anyone out)
 
 ### Security
-- Ownership checks on every write, whitelisted update fields, `sanitizeFilter`, capped pagination, sort whitelist
+- Ownership checks on every write, whitelisted update fields, operator keys stripped from request input, capped pagination, sort whitelist
 - Rate limits on credential endpoints and demo sessions; JWT pinned to HS256
 - Public endpoints no longer expose e-mails
 - `backend/.env.render` (a real Google Places key) removed; the key must still be revoked because it stays in Git history

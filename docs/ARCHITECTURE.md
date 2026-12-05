@@ -212,7 +212,7 @@ flowchart LR
 | Brute force | 20 credential requests / 15 min / IP; account lock 15 min after 5 failures |
 | Authorization | Roles (`isBusiness`, `isAdmin`) and ownership checks on every write (restaurants, dishes, posts, comments, uploads) |
 | Mass assignment | Whitelisted fields (`pick`) on profile, restaurant, dish and post updates; Joi rejects unknown fields |
-| NoSQL injection | `mongoose.set('sanitizeFilter', true)`, query params accepted only as strings, regex input escaped |
+| NoSQL injection | `$`-prefixed and dotted keys stripped from bodies and params (`middleware/sanitize.js`), `simple` query parser (strings only), regex input escaped |
 | Abuse | Global rate limit, pagination capped (≤ 60), JSON body ≤ 100 KB, uploads ≤ 5 MB images only |
 | Headers / CORS | Helmet; explicit origin list plus optional regex; `x-powered-by` disabled |
 | Secrets | Env only; startup log masks secrets and connection-string credentials |
