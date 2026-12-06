@@ -109,3 +109,16 @@ Demo accounts receive `403` when they try to modify catalog content (`isDemoData
 | `/upload` | Authenticated image upload to a per-user Cloudinary folder; delete limited to that folder |
 | `/cards` | Business cards (HackerU course requirement) |
 | `/google-places` | Search (public, rate limited) and admin import; requires `GOOGLE_PLACES_API_KEY` |
+
+
+## V3 catalog API (no database)
+
+Read-only, served from `frontend/src/data/v3/catalog.json`, so it answers even when MongoDB is unreachable.
+
+| Method | Path | Query | Answer |
+|---|---|---|---|
+| GET | `/api/v3/meta` | — | Version, date, attribution, cities, cuisines, budget bands |
+| GET | `/api/v3/restaurants` | `city`, `cuisine` (comma list), `kosher` (`kosher`/`not-kosher`/`unknown`), `tier` (1-5, comma list), `q`, `page`, `limit` (≤ 100) | `{ total, page, limit, items }` |
+| GET | `/api/v3/restaurants/:id` | — | One restaurant, or 404 |
+
+An invalid `kosher` value returns 400. Responses are cached publicly for 5 minutes.

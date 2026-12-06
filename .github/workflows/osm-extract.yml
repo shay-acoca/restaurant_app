@@ -1,0 +1,34 @@
+name: OSM extract
+
+# Pulls real restaurants from OpenStreetMap (Overpass API), checks their
+# websites and Wikimedia Commons photos, and commits the raw extract to the
+# branch that ran it. Network access happens here, not in the app build.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/v3]
+    paths: [data-pipeline/osm-extract.mjs, data-pipeline/cities.mjs, .github/workflows/osm-extract.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node data-pipeline/osm-extract.mjs
+      - name: Commit extract
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "$GITHUB_REF_NAME" || true
+          git add data-pipeline/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "data: OpenStreetMap extract [skip ci]"
+          git push

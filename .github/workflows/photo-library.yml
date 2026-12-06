@@ -1,0 +1,33 @@
+name: Photo library
+
+# Self-hosts the Unsplash photos the app uses as WebP files.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/v3]
+    paths: [data-pipeline/photo-library.mjs, .github/workflows/photo-library.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --prefix /tmp/photos sharp@0.34
+      - run: cp data-pipeline/photo-library.mjs /tmp/photos/ && node /tmp/photos/photo-library.mjs
+      - name: Commit photos
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "$GITHUB_REF_NAME" || true
+          git add frontend/public/images/library data-pipeline/raw/photo-library.json
+          git diff --cached --quiet && exit 0
+          git commit -m "assets: self-hosted photo library [skip ci]"
+          git push

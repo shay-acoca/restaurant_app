@@ -5,11 +5,23 @@ import LoadingSpinner from './components/UI/LoadingSpinner';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 
 // Lazy loaded pages for better performance
-const LandingPage = lazy(() => import('./pages/LandingPage'));
-const Dishes = lazy(() => import('./pages/Dishes'));
-const DishDetail = lazy(() => import('./pages/DishDetail'));
-const Restaurants = lazy(() => import('./pages/Restaurants'));
-const RestaurantDetail = lazy(() => import('./pages/RestaurantDetail'));
+// V3: real catalog (OpenStreetMap), Flavors AI, planner, budget, comparison.
+const Home = lazy(() => import('./features/discovery/pages/Home'));
+const Discover = lazy(() => import('./features/discovery/pages/Discover'));
+const RestaurantPage = lazy(() => import('./features/discovery/pages/RestaurantPage'));
+const Assistant = lazy(() => import('./features/discovery/pages/Assistant'));
+const PlanEvening = lazy(() =>
+  import('./features/discovery/pages/Tools').then((m) => ({ default: m.PlanEvening }))
+);
+const BudgetPlanner = lazy(() =>
+  import('./features/discovery/pages/Tools').then((m) => ({ default: m.BudgetPlanner }))
+);
+const Compare = lazy(() =>
+  import('./features/discovery/pages/Tools').then((m) => ({ default: m.Compare }))
+);
+const MySpace = lazy(() =>
+  import('./features/discovery/pages/Tools').then((m) => ({ default: m.MySpace }))
+);
 const Login = lazy(() => import('./pages/Auth/Login'));
 const Register = lazy(() => import('./pages/Auth/Register'));
 const ForgotPassword = lazy(() => import('./pages/Auth/ForgotPassword'));
@@ -26,8 +38,6 @@ const UserDashboard = lazy(() => import('./pages/UserDashboard'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Favorites = lazy(() => import('./pages/Favorites'));
 const Reservations = lazy(() => import('./pages/Reservations'));
-const GooglePlacesImport = lazy(() => import('./pages/Admin/GooglePlacesImport'));
-const GooglePlacesHealth = lazy(() => import('./pages/Admin/GooglePlacesHealth'));
 
 function App() {
   return (
@@ -36,11 +46,17 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             {/* ESSENTIAL ROUTES - Restaurant Guide */}
-            <Route index element={<LandingPage />} />
-            <Route path="restaurants" element={<Restaurants />} />
-            <Route path="restaurants/:id" element={<RestaurantDetail />} />
-            <Route path="dishes" element={<Dishes />} />
-            <Route path="dishes/:id" element={<DishDetail />} />
+            <Route index element={<Home />} />
+            <Route path="restaurants" element={<Discover />} />
+            <Route path="restaurants/:id" element={<RestaurantPage />} />
+            <Route path="assistant" element={<Assistant />} />
+            <Route path="plan" element={<PlanEvening />} />
+            <Route path="budget" element={<BudgetPlanner />} />
+            <Route path="compare" element={<Compare />} />
+            <Route path="my-space" element={<MySpace />} />
+            {/* V2 dish pages tied invented prices to restaurants: retired in V3. */}
+            <Route path="dishes" element={<Navigate to="/restaurants" replace />} />
+            <Route path="dishes/:id" element={<Navigate to="/restaurants" replace />} />
             <Route path="contact" element={<Contact />} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
@@ -107,22 +123,7 @@ function App() {
             />
 
             {/* Admin Panel */}
-            <Route
-              path="admin/google-places-import"
-              element={
-                <ProtectedRoute requireAdmin>
-                  <GooglePlacesImport />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="admin/google-places-health"
-              element={
-                <ProtectedRoute requireAdmin>
-                  <GooglePlacesHealth />
-                </ProtectedRoute>
-              }
-            />
+            {/* Google Places import removed in V3: a paid API, and its data could not be republished. */}
             <Route
               path="admin"
               element={
