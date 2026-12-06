@@ -43,8 +43,10 @@ function DiscoverView({ data }) {
 
   const filtered = useMemo(
     () => filterRestaurants(data.restaurants, { ...f, bounds: areaOnly ? bounds : null }, data),
+    // f is rebuilt from params on every render: params is the real dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, params, areaOnly, bounds]
-  ); // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const list = useMemo(() => sortRestaurants(filtered, sort, origin), [filtered, sort, origin]);
   const fitKey = `${f.city}|${f.cuisines}|${f.kosher}|${f.tiers}|${f.features}|${f.q}`;
 

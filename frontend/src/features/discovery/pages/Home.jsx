@@ -65,8 +65,9 @@ function HomeView({ data }) {
       kosher: pick((r) => r.kosher === 'kosher'),
       terrace: pick((r) => r.outdoorSeating === true),
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [R]
-  ); // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const ask = (text) => {
     if (!text.trim()) return;
     rememberSearch(text);
