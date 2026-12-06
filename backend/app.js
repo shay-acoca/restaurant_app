@@ -77,6 +77,7 @@ function createApp() {
   app.use('/api/users', require('./routes/user.routes'));
   app.use('/api/demo', require('./routes/demo.routes'));
   app.use('/api/cards', require('./routes/card.routes'));
+  app.use('/api/v3', require('./routes/v3.routes'));
   app.use('/api/restaurants', require('./routes/restaurant.routes'));
   app.use('/api/dishes', require('./routes/dish.routes'));
   app.use('/api/recipe-books', require('./routes/recipeBook.routes'));
@@ -85,7 +86,7 @@ function createApp() {
   app.use('/api/community-posts', require('./routes/communityPost.routes'));
   app.use('/api/like', require('./routes/like.routes'));
   app.use('/api/admin', require('./routes/admin.routes'));
-  app.use('/api/google-places', require('./routes/googlePlaces.routes'));
+  // Google Places import retired in V3 (paid API).
 
   app.use('/api', (req, res) => {
     res.status(404).json({ message: `Route ${req.method} ${req.originalUrl} not found` });

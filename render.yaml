@@ -1,4 +1,5 @@
-# Render Blueprint: Flavors of Israel API (the frontend is deployed on Vercel).
+# Render Blueprint: Flavors of Israel API. The web app is a Render static site
+# (build: cd frontend && npm ci && npm run build:static, publish: frontend/dist).
 services:
   - type: web
     name: flavors-of-israel-api

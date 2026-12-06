@@ -7,7 +7,7 @@ export const CUISINES = [
   { key: 'italian', label: { en: 'Italian', fr: 'Italienne', he: 'איטלקית', ru: 'Итальянская' }, osm: ['italian', 'pasta', 'italian_pizza'] },
   { key: 'pizza', label: { en: 'Pizza', fr: 'Pizza', he: 'פיצה', ru: 'Пицца' }, osm: ['pizza'] },
   { key: 'japanese', label: { en: 'Japanese & sushi', fr: 'Japonaise et sushis', he: 'יפנית וסושי', ru: 'Японская и суши' }, osm: ['japanese', 'sushi', 'ramen', 'noodle'] },
-  { key: 'asian', label: { en: 'Asian', fr: 'Asiatique', he: 'אסייתית', ru: 'Азиатская' }, osm: ['asian', 'chinese', 'thai', 'vietnamese', 'korean', 'indian', 'georgian', 'ethiopian'] },
+  { key: 'asian', label: { en: 'Asian', fr: 'Asiatique', he: 'אסייתית', ru: 'Азиатская' }, osm: ['asian', 'chinese', 'thai', 'vietnamese', 'korean', 'indian', 'noodle_bar', 'poke'] },
   { key: 'seafood', label: { en: 'Fish & seafood', fr: 'Poissons et fruits de mer', he: 'דגים ופירות ים', ru: 'Рыба и морепродукты' }, osm: ['seafood', 'fish', 'fish_and_chips'] },
   { key: 'steak', label: { en: 'Grill & steak', fr: 'Grill et viandes', he: 'גריל ובשרים', ru: 'Гриль и стейки' }, osm: ['steak_house', 'grill', 'bbq', 'meat', 'barbecue'] },
   { key: 'burger', label: { en: 'Burgers', fr: 'Burgers', he: 'המבורגר', ru: 'Бургеры' }, osm: ['burger', 'american'] },
@@ -17,7 +17,7 @@ export const CUISINES = [
   { key: 'dairy-cafe', label: { en: 'Dairy & brunch', fr: 'Laitier et brunch', he: 'חלבי ובראנץ׳', ru: 'Молочная кухня и бранч' }, osm: ['breakfast', 'brunch', 'dairy', 'coffee_shop', 'cafe'] },
   { key: 'bakery', label: { en: 'Bakery & desserts', fr: 'Boulangerie et desserts', he: 'מאפה וקינוחים', ru: 'Выпечка и десерты' }, osm: ['bakery', 'dessert', 'ice_cream', 'cake', 'pastry', 'chocolate', 'bagel', 'crepe', 'donut', 'frozen_yogurt'] },
   { key: 'sandwich', label: { en: 'Sandwiches', fr: 'Sandwichs', he: 'כריכים', ru: 'Сэндвичи' }, osm: ['sandwich', 'deli', 'toast'] },
-  { key: 'international', label: { en: 'International', fr: 'Internationale', he: 'בינלאומית', ru: 'Интернациональная' }, osm: ['international', 'regional', 'fusion', 'mexican', 'latin_american', 'european', 'russian', 'ukrainian'] },
+  { key: 'international', label: { en: 'International', fr: 'Internationale', he: 'בינלאומית', ru: 'Интернациональная' }, osm: ['international', 'regional', 'fusion', 'mexican', 'latin_american', 'european', 'russian', 'ukrainian', 'georgian', 'ethiopian', 'eritrean', 'brazilian', 'argentinian', 'empanada'] },
 ];
 
 const INDEX = Object.fromEntries(CUISINES.flatMap((c) => c.osm.map((o) => [o, c.key])));

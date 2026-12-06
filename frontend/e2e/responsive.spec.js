@@ -6,7 +6,9 @@ const ROUTES = [
   '/',
   '/restaurants',
   '/restaurants/machneyuda-jerusalem',
-  '/dishes',
+  '/assistant?q=sushi%20tel%20aviv',
+  '/plan',
+  '/compare',
   '/login',
   '/favorites',
 ];

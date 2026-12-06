@@ -1,48 +1,73 @@
-# Flavors of Israel
+# Flavors of Israel — V3
 
-A restaurant and dish guide for Israel: search by city, cuisine and kashrut, open a restaurant with its menu and map, and keep the places you want to try. Built as a full-stack portfolio project with a React single-page app, an Express REST API and MongoDB.
+An intelligent guide to **103 real restaurants in 9 Israeli cities**, built from open data:
+- search by city, cuisine, kashrut, budget and features;
+- an interactive map;
+- **Flavors AI**, which reads a request written in plain language;
+- *Plan my evening*, a comparator and a booking demo.
 
-## Live Demo
+It is a full-stack portfolio project: a React single-page app, an Express API, and a reproducible data pipeline. Hosting costs **0 ₪ a month**.
 
-| | URL | Status |
+## Live demo
+
+| | URL | Hosting |
 |---|---|---|
-| Web app | https://flavors-of-israel.onrender.com | Render static site (see [Deployment](#deployment)) |
-| API | https://restaurant-app-wm0p.onrender.com/api/health | Render free tier: the first request after a pause can take 30–60 s |
+| Web app | https://flavors-of-israel.onrender.com | Render static site, always on |
+| API | https://restaurant-app-wm0p.onrender.com/api/health | Render free web service: the first request after a quiet period can take 30–60 s |
 
-Open the app and press **Explore live demo**: you are signed in with a shared demo account in one click. If the API is still waking up, the app opens a clearly labelled offline demo instead.
+The whole guide works without the API: the catalog ships with the site.
 
 ## Screenshots
 
-Screenshots are generated, not edited, with `npm run screenshots` (Playwright, desktop 1440×900 and mobile 390×844) into [`docs/screenshots/`](docs/screenshots/). They have not been captured yet for this version: the environment used for this round of work blocks the photo CDN (images.unsplash.com), and screenshots without photos would not show the product honestly.
+Real captures of the live site, taken by Playwright in GitHub Actions, are in [`docs/screenshots/`](docs/screenshots/).
 
-## Project Overview
+## History
 
-Finding where to eat in Israel usually means switching between maps, reviews and Instagram, with little help for kashrut or for a specific dish. Flavors of Israel puts restaurants and their signature dishes in one place and lets a visitor narrow them down by city, cuisine, kashrut level and budget.
+- **V1 (HackerU):** a restaurant CRUD app.
+- **V2:** security fixes, offline demo, owner workspace, tests. Its data was partly invented: demo scores, template opening hours, dishes with prices.
+- **V3 (December 2026):** the catalog is rebuilt from real, sourced data, and the invented fields are removed. It adds the map, Flavors AI, the budget planner, *Plan my evening*, the comparator, the booking demo and guest mode.
 
-The project also demonstrates the engineering expected from a junior full-stack developer: a REST API with authentication and authorization, a typed data model, a tested frontend, CI, and a deployment that stays usable on free hosting.
+## What is real, what is estimated
 
-> **Demo data.** Some venues are real Israeli restaurants, others are fictional. Scores, prices, opening hours and menus are illustrative. Phone numbers and websites are not shown because they were not verified. The UI says so on every catalog page.
+| Data | Source | On the site |
+|---|---|---|
+| Name (Hebrew and English), address, GPS, phone, opening hours, cuisine, kashrut, terrace, accessibility | OpenStreetMap, ODbL, link and date on each page | Shown as published. A missing field says "to confirm". |
+| Official website | Declared in OSM, then **checked**: it answered an HTTP request | Shown only if it answered |
+| Budget per person | **Estimate** from the kind of place | Marked with * and "Indicative band" everywhere |
+| Menus, prices, ratings, reviews | Not republished | Link to the official website; no score anywhere |
+| Photos | Wikimedia Commons (credited) or Unsplash **illustrations** | "Illustration" badge |
 
-## Key Features
+Details in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md); figures in [`docs/DATA_QUALITY.md`](docs/DATA_QUALITY.md).
 
-Implemented and tested:
+## Key features (V3)
 
-- **Catalog** of 40 restaurants and 60 dishes in 16 cities, served by the API from MongoDB, with the same data bundled as an offline fallback
-- **Search and filters** by city, cuisine, kashrut and budget; filters live in the URL so every view can be shared
-- **Recommendations** of close matches outside the current filters (same city, shared cuisines, same kashrut)
-- **Restaurant pages** with menu, demo score, kashrut, OpenStreetMap map (loaded on demand) and directions
-- **Dish pages** with ingredients, allergens and related dishes
-- **Favorites** for restaurants and dishes, persisted in the browser and synced to the API for dish likes
-- **Accounts**: register, log in, log out, profile; JWT authentication, roles (user / business / admin)
-- **Explore live demo**: one-click session on a shared demo account (explorer or restaurant owner)
-- **Personal space** with real figures only (favorites, simulated reservations, owned restaurants with moderation status)
-- **Restaurant owner workspace**: submit, edit and delete restaurants, add and remove dishes; new restaurants and their dishes stay private until approved
-- **Simulated reservations**, clearly labelled: nothing is sent to a restaurant
-- **Three languages**: English, French and Hebrew with right-to-left layout
-- **Accessibility**: skip link, keyboard menus, visible focus, WCAG AA contrast, `prefers-reduced-motion`
-- **Motion**: two-plane scroll parallax, 3D pointer tilt, perspective transitions; disabled on touch screens and with reduced motion
-
-API only (endpoints exist and are protected, no finished UI yet): admin moderation, recipes, community posts, Google Places import. See [Current Limitations](#current-limitations).
+- **Catalog:**
+  - 103 restaurants and 35 cafés or ice-cream places;
+  - a page per restaurant with a readable URL (`/restaurants/machneyuda-jerusalem`);
+  - each page lists its sources and the date they were checked.
+- **Search and filters:**
+  - city, cuisine, kashrut (kosher, not kosher, any), budget band, features (terrace, accessibility, vegetarian, vegan, takeaway, delivery, website, phone) and free text in English, French or Hebrew;
+  - every filter is kept in the URL, so a view can be shared.
+- **Interactive map:**
+  - Leaflet with OpenStreetMap tiles and marker clustering;
+  - "search this area" and geolocation, with the visitor's permission;
+  - routes in Google Maps, Waze or Apple Plans.
+  - Distances are straight-line and labelled as such.
+- **Flavors AI:**
+  - a local, rule-based assistant;
+  - it extracts the number of people, city, total and per-person budget, cuisine, kashrut, occasion, wishes and time;
+  - each suggestion shows the criteria it meets and what remains **to confirm**.
+  - No language model and no paid API. `interpret()` is the module a future LLM could replace.
+- **Budget planner:** set the group size and the total budget; the per-person amount shows which budget bands fit.
+- **Plan my evening:** a dinner, then the nearest café or ice-cream place, with an indicative budget and routes.
+- **Comparator:** up to 4 restaurants side by side.
+- **Booking demo:**
+  - seven steps on fictitious time slots, then a summary, a confirmation, a change and a cancellation;
+  - labelled as a simulation; nothing leaves the browser.
+  - Real booking goes through the restaurant's phone or official page.
+- **Guest mode (*My space*):** favourites, lists, recently viewed, searches and demo bookings, all in `localStorage`. No account needed.
+- **Languages:** English, French and Hebrew (RTL). Restaurant descriptions also exist in Russian.
+- **Resilience:** the catalog is bundled with the site, so no page waits for the API and no page is ever blank.
 
 ## Tech Stack
 
@@ -250,6 +275,10 @@ Lighthouse, measured locally on the production build (photos blocked by the netw
 **CI.** `.github/workflows/ci.yml` runs the backend suite against a MongoDB 7 service, then lint, unit tests, data validation, build and Playwright.
 
 ## Current Limitations
+
+- **V3 data:** OpenStreetMap is collaborative. A place may have closed, or have changed its hours, since the extraction; every page says so. Kashrut is unknown for more than half of the entries. Ashdod has 4 restaurants instead of the 6 targeted.
+- **V3 features:** menus and booking are links to the restaurant, not integrations. Flavors AI uses rules, not a language model. The admin dashboard and owner workspace are the V2 ones and still work on the V2 MongoDB data, not on the V3 catalog.
+
 
 - Admin console, recipes and community posts: API ready, UI not finished.
 - Reservations are simulated in the browser.

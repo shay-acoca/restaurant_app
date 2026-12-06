@@ -1,0 +1,70 @@
+{
+  "retrieved": "2026-12-06",
+  "cities": {
+    "jerusalem": {
+      "osmPlaces": 212,
+      "eligible": 41,
+      "selected": 25,
+      "target": 25,
+      "cafes": 6
+    },
+    "tel-aviv": {
+      "osmPlaces": 491,
+      "eligible": 171,
+      "selected": 30,
+      "target": 30,
+      "cafes": 6
+    },
+    "haifa": {
+      "osmPlaces": 96,
+      "eligible": 29,
+      "selected": 10,
+      "target": 10,
+      "cafes": 4
+    },
+    "herzliya": {
+      "osmPlaces": 57,
+      "eligible": 23,
+      "selected": 8,
+      "target": 8,
+      "cafes": 5
+    },
+    "netanya": {
+      "osmPlaces": 67,
+      "eligible": 11,
+      "selected": 8,
+      "target": 8,
+      "cafes": 2
+    },
+    "eilat": {
+      "osmPlaces": 61,
+      "eligible": 37,
+      "selected": 8,
+      "target": 8,
+      "cafes": 6
+    },
+    "ashdod": {
+      "osmPlaces": 17,
+      "eligible": 4,
+      "selected": 4,
+      "target": 6,
+      "cafes": 3
+    },
+    "rishon-lezion": {
+      "osmPlaces": 43,
+      "eligible": 13,
+      "selected": 5,
+      "target": 5,
+      "cafes": 1
+    },
+    "beersheba": {
+      "osmPlaces": 44,
+      "eligible": 8,
+      "selected": 5,
+      "target": 5,
+      "cafes": 2
+    }
+  },
+  "total": 103,
+  "afterDinner": 35
+}

@@ -75,3 +75,11 @@ Reading the numbers honestly:
 - Google Places import (needs an API key and billing)
 - Lighthouse on the deployed site, with photos
 - Screen-reader walkthrough (only automated checks so far)
+
+
+## V3
+
+- **Unit** (`frontend/src/features/discovery/__tests__/discovery.test.js`, Vitest): Flavors AI on French, English and Hebrew requests, per-person budget, "not kosher" requests; exclusion and "to confirm" flags; filters, text search and sorting; distances, route links, fictitious slots, evening plan.
+- **API** (`backend/tests/api/v3.test.js`, Jest + Supertest, no database): meta; dated OSM source and coordinates on every entry, no rating; filters; 400 and 404 responses.
+- **End to end** (`frontend/e2e/v3.spec.js`, Playwright, no backend): home search to Flavors AI, filters kept in the URL, restaurant page with its source, full booking demo then *My space*, comparison capped at 4, evening plan. Runs on desktop and mobile.
+- **Data** (`node data-pipeline/audit-catalog.mjs`): duplicates, coordinates inside the city, dated sources, photo files present, completeness. Report in `docs/DATA_QUALITY.md`.

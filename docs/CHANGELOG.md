@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0 — 2026-12-06
+
+- Catalog rebuilt from OpenStreetMap: 103 real restaurants in 9 cities and 35 cafés, each with a dated source and a website that answered when checked. The invented fields are removed: demo scores, template opening hours, dish prices.
+- New pages: home with Flavors AI search, restaurants with filters, map and URL state, restaurant page with sources, Flavors AI, budget, Plan my evening, comparator, My space.
+- Booking demo in 7 steps, with change and cancellation (simulation only).
+- Leaflet map with clustering, geolocation and route links.
+- Photos self-hosted as WebP. Illustrations are labelled; Commons photos are credited.
+- V3 palette: ink, ivory, champagne, espresso, olive, terracotta. Motion respects reduced-motion settings.
+- API: `/api/v3/meta`, `/api/v3/restaurants`, `/api/v3/restaurants/:id` (no database).
+- Google Places importer removed (paid API). V2 dish pages redirect to restaurants.
+- Tests: Vitest (discovery), Jest (V3 API), Playwright (V3 journeys). Data audit script and report.
+
 ## [Unreleased] — branch `improvement/portfolio-2026` (December 2026)
 
 Work done with AI assistance (Claude), reviewed commit by commit. See `INTERVIEW_GUIDE.md` for what to be able to explain.

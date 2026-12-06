@@ -153,3 +153,12 @@ Add: the architecture (SPA on Vercel, API on Render, MongoDB Atlas); the cold-st
 3. Architecture diagram and the catalog flow (1 min).
 4. One security fix in code: `dish.controller.js` `canManageRestaurant` and its test (1 min).
 5. Testing and CI, Lighthouse numbers and what you would improve (1 min).
+
+## V3 talking points
+
+- **Why OpenStreetMap?** It is the only free, legally reusable source of real restaurants with coordinates, hours and kashrut tags. I wrote an Overpass pipeline that caches each city, because the public servers often return 502. It also checks each website and pulls a Commons photo when the OSM entry links to Wikidata.
+- **Honesty in the data model:** unknown is `null`, never a guess. `missing[]` lists the gaps, and `priceTier.estimated = true`. The UI separates "not kosher" from "kosher status to confirm".
+- **Flavors AI:** keyword rules in four languages, then a ranking that excludes contradictions (for example, a kosher request against a place listed as not kosher) and lists unknowns. It is explainable and testable (11 unit tests), and `interpret()` could be swapped for an LLM later.
+- **Resilience:** the catalog ships with the site, and the free API's cold start never blocks a page. The same JSON feeds the static site, the API and the route shells for SEO.
+- **Performance:** the map is code-split (Leaflet loads only on the map view and restaurant pages), photos are WebP at two sizes, and cards load lazily.
+- **Accessibility and RTL:** logical CSS properties, reduced-motion support, ARIA on toggles and the booking dialog.

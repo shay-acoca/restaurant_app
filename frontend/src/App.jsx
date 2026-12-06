@@ -22,8 +22,6 @@ const Compare = lazy(() =>
 const MySpace = lazy(() =>
   import('./features/discovery/pages/Tools').then((m) => ({ default: m.MySpace }))
 );
-const Dishes = lazy(() => import('./pages/Dishes'));
-const DishDetail = lazy(() => import('./pages/DishDetail'));
 const Login = lazy(() => import('./pages/Auth/Login'));
 const Register = lazy(() => import('./pages/Auth/Register'));
 const ForgotPassword = lazy(() => import('./pages/Auth/ForgotPassword'));
@@ -56,8 +54,9 @@ function App() {
             <Route path="budget" element={<BudgetPlanner />} />
             <Route path="compare" element={<Compare />} />
             <Route path="my-space" element={<MySpace />} />
-            <Route path="dishes" element={<Dishes />} />
-            <Route path="dishes/:id" element={<DishDetail />} />
+            {/* V2 dish pages tied invented prices to restaurants: retired in V3. */}
+            <Route path="dishes" element={<Navigate to="/restaurants" replace />} />
+            <Route path="dishes/:id" element={<Navigate to="/restaurants" replace />} />
             <Route path="contact" element={<Contact />} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
