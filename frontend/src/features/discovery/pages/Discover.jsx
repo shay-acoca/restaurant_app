@@ -283,7 +283,7 @@ function DiscoverView({ data }) {
         </aside>
         {panel && (
           <div
-            className="fixed inset-0 z-50 flex lg:hidden"
+            className="fixed inset-0 z-[70] flex lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={t('v3.filters.title')}

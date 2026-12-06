@@ -6,7 +6,8 @@ test.describe('Explore live demo', () => {
     page,
     isMobile,
   }) => {
-    await page.goto('/');
+    // V3 home has no demo-account button: the launcher lives in the navbar (desktop) and on /login.
+    await page.goto(isMobile ? '/login' : '/');
     await page
       .getByRole('button', { name: /explore live demo/i })
       .last()

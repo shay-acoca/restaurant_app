@@ -112,7 +112,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} className={linkClass}>
               {l.label}
@@ -239,7 +239,7 @@ export default function Navbar() {
             aria-expanded={open === 'mobile'}
             aria-controls="mobile-menu"
             aria-label={open === 'mobile' ? t('nav.closeMenu') : t('nav.openMenu')}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-graphite-800 hover:bg-cream-100 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-graphite-800 hover:bg-cream-100 lg:hidden"
           >
             {open === 'mobile' ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -253,7 +253,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-b border-graphite-100 bg-cream-50 md:hidden"
+            className="overflow-hidden border-b border-graphite-100 bg-cream-50 lg:hidden"
           >
             <div className="flex flex-col gap-1 px-5 pb-6 pt-2">
               {links.map((l) => (
