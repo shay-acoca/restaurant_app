@@ -2,15 +2,40 @@
 // __tests__/search.test.js.
 import { distanceKm } from './geo';
 
-const fold = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+const fold = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '');
 
 export function haystack(r, data) {
   const city = data?.cityByKey?.[r.city];
-  const cuisineLabels = r.cuisines.flatMap((c) => Object.values(data?.cuisineByKey?.[c]?.label || {}));
-  return fold([r.name, ...Object.values(r.names || {}), r.district, r.address?.street, ...Object.values(city?.name || {}), ...cuisineLabels, r.cuisineTags].join(' '));
+  const cuisineLabels = r.cuisines.flatMap((c) =>
+    Object.values(data?.cuisineByKey?.[c]?.label || {})
+  );
+  return fold(
+    [
+      r.name,
+      ...Object.values(r.names || {}),
+      r.district,
+      r.address?.street,
+      ...Object.values(city?.name || {}),
+      ...cuisineLabels,
+      r.cuisineTags,
+    ].join(' ')
+  );
 }
 
-export const FEATURES = ['terrace', 'accessible', 'vegetarian', 'vegan', 'takeaway', 'delivery', 'website', 'phone'];
+export const FEATURES = [
+  'terrace',
+  'accessible',
+  'vegetarian',
+  'vegan',
+  'takeaway',
+  'delivery',
+  'website',
+  'phone',
+];
 const featureTest = {
   terrace: (r) => r.outdoorSeating === true,
   accessible: (r) => r.wheelchair === true,
@@ -47,7 +72,8 @@ export function filterRestaurants(list, f = {}, data) {
 
 export function sortRestaurants(list, sort, origin) {
   const out = [...list];
-  if (sort === 'distance' && origin) out.sort((a, b) => distanceKm(origin, a.coordinates) - distanceKm(origin, b.coordinates));
+  if (sort === 'distance' && origin)
+    out.sort((a, b) => distanceKm(origin, a.coordinates) - distanceKm(origin, b.coordinates));
   else if (sort === 'price-asc') out.sort((a, b) => a.priceTier.level - b.priceTier.level);
   else if (sort === 'price-desc') out.sort((a, b) => b.priceTier.level - a.priceTier.level);
   else if (sort === 'name') out.sort((a, b) => a.name.localeCompare(b.name));

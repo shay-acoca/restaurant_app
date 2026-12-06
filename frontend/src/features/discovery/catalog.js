@@ -31,6 +31,9 @@ export const useCatalogV3 = create((set, get) => ({
   },
 }));
 
-export const label = (entry, lang) => entry?.label?.[lang] || entry?.label?.en || entry?.name?.[lang] || entry?.name?.en || '';
-export const localName = (r, lang) => (lang === 'he' && r.names?.he) || (lang === 'ru' && r.names?.ru) || r.name;
-export const text = (multi, lang) => (typeof multi === 'string' ? multi : multi?.[lang] || multi?.en || '');
+export const label = (entry, lang) =>
+  entry?.label?.[lang] || entry?.label?.en || entry?.name?.[lang] || entry?.name?.en || '';
+export const localName = (r, lang) =>
+  (lang === 'he' && r.names?.he) || (lang === 'ru' && r.names?.ru) || r.name;
+export const text = (multi, lang) =>
+  typeof multi === 'string' ? multi : multi?.[lang] || multi?.en || '';

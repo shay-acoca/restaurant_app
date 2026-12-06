@@ -28,6 +28,12 @@ export default {
       colors: {
         accent,
         olive: accent,
+        // V3 gastronomy palette
+        ink: '#121212',
+        ivory: '#F7F4EE',
+        champagne: { 200: '#EADFC9', 300: '#DFCFAF', 400: '#D4BE96', 500: '#BFA373', 600: '#9C8255' },
+        espresso: { 500: '#5A4335', 700: '#392920', 900: '#21160F' },
+        terracotta: { 400: '#C97A62', 500: '#B65D43', 600: '#9A4A33' },
         cream: {
           50: '#fcfaf6',
           100: '#f8f4ec',

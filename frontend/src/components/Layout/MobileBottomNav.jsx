@@ -1,6 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Home, UtensilsCrossed, MapPin, Heart } from 'lucide-react';
+import { Home, MapPin, Heart, Sparkles } from 'lucide-react';
 
 /**
  * App-like fixed bottom navigation for mobile viewports.
@@ -14,8 +14,8 @@ const MobileBottomNav = () => {
   const items = [
     { to: '/', label: t('nav.home'), icon: Home, exact: true },
     { to: '/restaurants', label: t('nav.restaurants'), icon: MapPin },
-    { to: '/dishes', label: t('nav.dishes'), icon: UtensilsCrossed },
-    { to: '/favorites', label: t('nav.favorites'), icon: Heart },
+    { to: '/assistant', label: t('v3.nav.assistant'), icon: Sparkles },
+    { to: '/my-space', label: t('v3.nav.myspace'), icon: Heart },
   ];
 
   // Hide bottom nav on auth screens (login/register) to maximize form space.

@@ -60,9 +60,11 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { to: '/restaurants', label: t('nav.restaurants') },
-    { to: '/dishes', label: t('nav.dishes') },
-    { to: '/about-project', label: t('nav.aboutProject') },
+    { to: '/restaurants', label: t('v3.nav.discover') },
+    { to: '/assistant', label: t('v3.nav.assistant') },
+    { to: '/plan', label: t('v3.nav.plan') },
+    { to: '/compare', label: t('v3.nav.compare') },
+    { to: '/my-space', label: t('v3.nav.myspace') },
   ];
 
   const userLinks = [
