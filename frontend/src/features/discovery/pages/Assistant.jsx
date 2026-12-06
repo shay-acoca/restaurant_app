@@ -71,7 +71,7 @@ function AssistantView({ data }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 lg:px-8">
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-terracotta-500">
           <Sparkles aria-hidden className="h-4 w-4" />

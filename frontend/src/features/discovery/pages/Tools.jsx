@@ -20,7 +20,7 @@ import { formatDistance } from '../geo';
 import ReservationDemo from '../ReservationDemo';
 
 const Shell = ({ eyebrow, title, subtitle, children }) => (
-  <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 lg:px-8">
     <header className="mb-8 max-w-3xl">
       {eyebrow && (
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta-500">

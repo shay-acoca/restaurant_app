@@ -191,7 +191,7 @@ function DiscoverView({ data }) {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 lg:px-8">
       <header className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-terracotta-500">
           Flavors of Israel
