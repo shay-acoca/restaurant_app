@@ -6,39 +6,54 @@
 
 A guide to 103 real restaurants and 35 cafés in 9 Israeli cities, built from open data, with a map, a plain-language assistant and an evening planner.
 
-**Live demo:** https://flavors-of-israel.onrender.com (static site, always on)
-**API:** https://restaurant-app-wm0p.onrender.com/api/health (free server: the first call can take up to a minute)
+## Overview
 
-## Why I built it
-
-It started as my HackerU restaurant project. Later I rebuilt it around real data, because a demo full of invented restaurants doesn't show much. Version 3 uses OpenStreetMap entries, checks every website link, and says clearly what is estimated.
+It began as my HackerU restaurant project. A demo full of invented restaurants does not show much, so I rebuilt it around real places. The catalogue now comes from OpenStreetMap, every website link is checked, and anything estimated is labelled as an estimate.
 
 ## Main features
 
-- **Catalogue and search**: city, cuisine, kashrut, budget band, terrace, accessibility and more, in English, French or Hebrew. Every filter stays in the URL.
-- **Map**: Leaflet with OpenStreetMap tiles, clustering, "search this area", and routes in Google Maps, Waze or Apple Plans.
-- **Flavors AI**: a local, rule-based assistant that reads a request ("dinner for 4 in Tel Aviv, kosher, 600 ₪") and says which criteria each suggestion meets and what is still to confirm. No language model.
-- **Plan my evening**, a comparator for up to 4 places, and a **booking demo** that is clearly labelled as a simulation.
-- **Guest mode**: favourites, lists and history in the browser, with no account. Accounts, roles and moderation run through the API.
+- **Search and filters**: city, cuisine, kashrut, budget band, terrace, accessibility and more. Every filter stays in the URL.
+- **Map**: Leaflet with OpenStreetMap tiles, clustering, "search this area", and directions in Google Maps, Waze or Apple Maps.
+- **Flavors AI**: a local, rule-based assistant. It reads a request such as "dinner for 4 in Tel Aviv, kosher, 600 ₪" and says which criteria each suggestion meets and what is still to confirm. No language model.
+- **Plan my evening**, a comparator for up to 4 places, and a booking demo labelled as a simulation.
+- **Guest mode**: favourites, lists and history saved in the browser, no account needed. Accounts, roles and moderation go through the API.
 - English, French and Hebrew (right to left).
 
-## Stack
+## Tech stack
 
-| Part | Technologies |
+<p><img src="https://skillicons.dev/icons?i=js,react,vite,tailwind,nodejs,express,mongodb,jest,vitest,githubactions" alt="JavaScript, React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Jest, Vitest, GitHub Actions" height="40"></p>
+
+| Layer | What is used |
 | --- | --- |
 | Web | React 19, Vite, React Router 7, Tailwind CSS, Zustand, i18next, Framer Motion, Leaflet |
 | API | Node.js 22, Express 4, Mongoose 8, JWT, bcrypt, Joi, Helmet, express-rate-limit, Cloudinary |
 | Data | MongoDB Atlas; catalogue built from OpenStreetMap (ODbL) |
-| Tests | Jest + Supertest, Vitest, Playwright |
-| Hosting | Render (static site + web service), GitHub Actions |
+| Tests and hosting | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 
 ## How it works
 
-- `frontend/src/data` is the source of truth for the catalogue. It ships with the site, so no page waits for the API or stays empty when the API sleeps.
-- `data-pipeline/` rebuilds the catalogue from an OpenStreetMap extract (GitHub Action).
-- The API (`backend/`) handles accounts, roles, moderation (new restaurants stay pending until an admin approves them) and a demo session that resets itself.
+1. **Building the data.** `data-pipeline/osm-extract.mjs` downloads restaurants and cafés from OpenStreetMap. `build-catalog.mjs` cleans them, adds cuisine and city labels, and writes `frontend/src/data/v3/catalog.json`. A GitHub Action can run the whole pipeline.
+2. **Browsing.** The catalogue ships with the site, so pages never wait for the API and never stay empty when the free server sleeps. `filterRestaurants` and `sortRestaurants` (`features/discovery/search.js`) apply the filters read from the URL.
+3. **Asking the assistant.** `interpret()` (`features/discovery/assistant.js`) turns the sentence into criteria: city, party size, budget, kashrut, occasion. `recommend()` scores each place against those criteria and returns the reasons.
+4. **Accounts.** Sign-up and login go to the Express API, which returns a JWT. Restaurants added by users are stored in MongoDB as *pending* until an admin approves them. In demo mode, the API re-seeds the demo data at start-up once a day (`lib/demoSeed.js`).
 
-## Run it locally
+## Architecture
+
+```
+frontend/src/
+├── data/v3/          the catalogue (generated, committed)
+├── features/discovery/  search, map, assistant, evening planner, booking demo
+├── pages/, components/  screens and shared UI
+├── store/            Zustand stores (sign-in, favourites)
+└── i18n/             English, French, Hebrew
+backend/
+├── routes/           auth, users, restaurants, dishes, recipes, posts, admin, demo
+├── controllers/, services/, middleware/
+└── models/           Mongoose schemas
+data-pipeline/        OpenStreetMap extract → catalogue
+```
+
+## Getting started
 
 ```bash
 npm run install:all
@@ -51,25 +66,25 @@ npm run dev:web     # http://localhost:5173
 
 The web app also runs without the API, on the bundled catalogue.
 
-## Tests
+## Testing
 
 ```bash
-cd backend && npm test               # API (database tests need MongoDB; CI starts one)
-cd frontend && npm run test:unit
-cd frontend && npm run test:e2e      # Playwright on the production build
+cd backend && npm test               # 60 API tests (the database tests need MongoDB; CI starts one)
+cd frontend && npm run test:unit     # 32 unit tests
+cd frontend && npm run test:e2e      # 23 Playwright tests on the production build
 ```
 
-CI runs lint, the unit, API and end-to-end suites, and CodeQL.
+CI runs lint and the three suites on every push, plus CodeQL.
 
-## Known limitations
+## Project status
 
-- Budgets are estimates by type of place and are labelled as such. The app shows no ratings or reviews.
-- Distances are straight lines.
-- Booking is a simulation: to book for real, use the restaurant's phone number or official page.
-- OpenStreetMap data can be incomplete. Missing fields are shown as "to confirm".
+**Working application with real open data, deployed.** I chose the data approach and the features; AI coding assistants helped write the code and the tests. I review, deploy and maintain the app.
 
-## How I worked
+Known limits: budgets are estimates by type of place, distances are straight lines, booking is a simulation, and OpenStreetMap data can be incomplete (missing fields are shown as "to confirm"). The app shows no ratings or reviews.
 
-I chose the data approach and the features. AI coding assistants (Claude) helped write the code and the tests. I review, deploy and maintain the app.
+## Live demo
+
+- Site: **https://flavors-of-israel.onrender.com** (static site, always on)
+- API: https://restaurant-app-wm0p.onrender.com/api/health (the first call can take up to a minute)
 
 © Shay Acoca. Restaurant data © OpenStreetMap contributors (ODbL); photos credited on each page.
