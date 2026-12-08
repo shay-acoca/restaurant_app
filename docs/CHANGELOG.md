@@ -14,7 +14,7 @@
 
 ## [Unreleased] — branch `improvement/portfolio-2026` (December 2026)
 
-Work done with AI assistance (Claude), reviewed commit by commit. See `INTERVIEW_GUIDE.md` for what to be able to explain.
+Work done with AI coding assistance, reviewed commit by commit.
 
 ### Fixed
 - Frontend could not install (`npm ci` out of sync, ESLint peer conflict): the 2026-05-17 Vercel deployment failed on this
