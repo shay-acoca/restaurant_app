@@ -91,7 +91,7 @@ exports.approveRestaurant = async (req, res) => {
     const restaurant = await Restaurant.findByIdAndUpdate(
       req.params.id,
       { status: 'approved', isActive: true },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!restaurant) {
       return res.status(404).json({ message: 'Restaurant not found' });
@@ -107,7 +107,7 @@ exports.rejectRestaurant = async (req, res) => {
     const restaurant = await Restaurant.findByIdAndUpdate(
       req.params.id,
       { status: 'rejected', isActive: false },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!restaurant) {
       return res.status(404).json({ message: 'Restaurant not found' });
