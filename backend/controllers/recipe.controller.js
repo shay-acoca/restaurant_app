@@ -70,7 +70,7 @@ exports.updateRecipe = async (req, res) => {
     const recipe = await Recipe.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     
     if (!recipe) {

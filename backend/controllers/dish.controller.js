@@ -146,7 +146,7 @@ exports.updateDish = async (req, res) => {
     }
 
     const updatedDish = await Dish.findByIdAndUpdate(req.params.id, data, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
     res.json({ message: 'Dish updated successfully', dish: updatedDish });
@@ -194,7 +194,7 @@ exports.likeDish = async (req, res) => {
     const update = alreadyLiked ? '$pull' : '$addToSet';
 
     const [updated] = await Promise.all([
-      Dish.findByIdAndUpdate(dish._id, { [update]: { likes: req.userId } }, { new: true }),
+      Dish.findByIdAndUpdate(dish._id, { [update]: { likes: req.userId } }, { returnDocument: 'after' }),
       User.findByIdAndUpdate(req.userId, { [update]: { likedDishes: dish._id } }),
     ]);
 

@@ -172,7 +172,7 @@ exports.updateUser = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.params.id,
       updateData,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).select('-password');
     
     if (!user) {
@@ -201,7 +201,7 @@ exports.updateIsBusiness = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { isBusiness },
-      { new: true }
+      { returnDocument: 'after' }
     ).select('-password');
 
     if (!user) {
@@ -246,7 +246,7 @@ exports.updateProfile = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.userId,
       updateData,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).select('-password');
 
     if (!user) {
@@ -338,7 +338,7 @@ exports.addToFavorites = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.userId,
       { $addToSet: { [field]: itemId } },
-      { new: true }
+      { returnDocument: 'after' }
     ).select('-password');
 
     res.json({ message: 'Added to favorites', user });
@@ -363,7 +363,7 @@ exports.removeFromFavorites = async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.userId,
       { $pull: { [field]: itemId } },
-      { new: true }
+      { returnDocument: 'after' }
     ).select('-password');
 
     res.json({ message: 'Removed from favorites', user });

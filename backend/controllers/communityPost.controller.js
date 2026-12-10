@@ -92,7 +92,7 @@ exports.updatePost = async (req, res) => {
     const updatedPost = await CommunityPost.findByIdAndUpdate(
       req.params.id,
       pick(req.body, POST_FIELDS),
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).populate('userId', 'name avatar');
     
     res.json({
