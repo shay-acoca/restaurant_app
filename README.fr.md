@@ -6,6 +6,10 @@
 
 Un guide de 103 vrais restaurants et 35 cafés dans 9 villes d'Israël, construit à partir de données ouvertes, avec une carte, un assistant en langage courant et un planificateur de soirée.
 
+<a href="https://flavors-of-israel.onrender.com"><img src="docs/screenshot.jpg" alt="Page d'accueil de Flavors of Israel : recherche en langage courant avec Flavors AI" width="100%"></a>
+
+**[Démo en ligne → flavors-of-israel.onrender.com](https://flavors-of-israel.onrender.com)** · site statique, toujours en ligne
+
 ## Présentation
 
 Au départ, c'était mon projet de restaurant chez HackerU. Une démo remplie de restaurants inventés ne montre pas grand-chose, alors je l'ai reconstruite autour de vrais lieux. Le catalogue vient maintenant d'OpenStreetMap, chaque lien de site est vérifié, et tout ce qui est estimé est signalé comme une estimation.
