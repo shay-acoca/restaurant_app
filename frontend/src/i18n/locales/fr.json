@@ -1203,7 +1203,7 @@
   "caseStudy": {
     "eyebrow": "Étude de cas",
     "title": "Comment Flavors of Israel est construit",
-    "intro": "Un guide de restaurants full stack : une application React sur Vercel, une API REST Node.js / Express sur Render et une base MongoDB Atlas. Le catalogue provient d’un seul jeu de données partagé par l’API et par un mode hors ligne, pour que le site reste utilisable pendant le réveil du serveur gratuit.",
+    "intro": "Un guide de restaurants full stack : une application React et une API REST Node.js / Express, toutes deux sur Render et une base MongoDB Atlas. Le catalogue provient d’un seul jeu de données partagé par l’API et par un mode hors ligne, pour que le site reste utilisable pendant le réveil du serveur gratuit.",
     "archTitle": "Architecture",
     "nodes": {
       "browser": "Navigateur",
