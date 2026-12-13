@@ -1234,7 +1234,7 @@
   "caseStudy": {
     "eyebrow": "Case study",
     "title": "How Flavors of Israel is built",
-    "intro": "A full-stack restaurant guide: a React single-page app on Vercel, a Node.js / Express REST API on Render and a MongoDB Atlas database. The catalog is seeded from one dataset shared by the API and an offline fallback, so the site stays usable while the free-tier server wakes up.",
+    "intro": "A full-stack restaurant guide: a React single-page app and a Node.js / Express REST API, both on Render and a MongoDB Atlas database. The catalog is seeded from one dataset shared by the API and an offline fallback, so the site stays usable while the free-tier server wakes up.",
     "archTitle": "Architecture",
     "nodes": {
       "browser": "Browser",

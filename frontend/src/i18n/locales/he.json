@@ -1238,7 +1238,7 @@
   "caseStudy": {
     "eyebrow": "מקרה בוחן",
     "title": "איך Flavors of Israel בנוי",
-    "intro": "מדריך מסעדות Full Stack: אפליקציית React ב־Vercel, ‏REST API ב־Node.js / Express על Render ומסד נתונים MongoDB Atlas. הקטלוג נטען ממאגר נתונים אחד המשותף ל־API ולמצב לא מקוון, כך שהאתר נשאר שמיש בזמן שהשרת החינמי מתעורר.",
+    "intro": "מדריך מסעדות Full Stack: אפליקציית React ו-REST API ב־Node.js / Express, שתיהן על Render ומסד נתונים MongoDB Atlas. הקטלוג נטען ממאגר נתונים אחד המשותף ל־API ולמצב לא מקוון, כך שהאתר נשאר שמיש בזמן שהשרת החינמי מתעורר.",
     "archTitle": "ארכיטקטורה",
     "nodes": {
       "browser": "דפדפן",
