@@ -127,7 +127,7 @@ exports.updateRestaurant = async (req, res) => {
     const restaurant = await Restaurant.findByIdAndUpdate(
       req.params.id,
       pick(req.body, RESTAURANT_FIELDS),
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!restaurant) {
       return res.status(404).json({ message: 'Restaurant not found' });
@@ -146,7 +146,7 @@ exports.deleteRestaurant = async (req, res) => {
     const restaurant = await Restaurant.findByIdAndUpdate(
       req.params.id,
       { isActive: false },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!restaurant) {
       return res.status(404).json({ message: 'Restaurant not found' });

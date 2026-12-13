@@ -8,6 +8,10 @@
 
 מדריך ל-103 מסעדות אמיתיות ו-35 בתי קפה ב-9 ערים בישראל, שנבנה מנתונים פתוחים, עם מפה, עוזר בשפה פשוטה ומתכנן ערב.
 
+<a href="https://flavors-of-israel.onrender.com"><img src="docs/screenshot.jpg" alt="דף הבית של Flavors of Israel: חיפוש בשפה פשוטה עם Flavors AI" width="100%"></a>
+
+**[הדגמה חיה ← flavors-of-israel.onrender.com](https://flavors-of-israel.onrender.com)** · אתר סטטי, תמיד זמין
+
 ## סקירה
 
 זה התחיל כפרויקט המסעדות שלי ב-HackerU. דמו מלא במסעדות מומצאות לא מראה הרבה, אז בניתי אותו מחדש סביב מקומות אמיתיים. הקטלוג מגיע היום מ-OpenStreetMap, כל קישור לאתר נבדק, וכל מה שמוערך מסומן כהערכה.
@@ -32,7 +36,7 @@
 | שכבה | טכנולוגיות |
 | --- | --- |
 | ווב | React 19, Vite, React Router 7, Tailwind CSS, Zustand, i18next, Framer Motion, Leaflet |
-| API | Node.js 22, Express 4, Mongoose 8, JWT, bcrypt, Joi, Helmet, express-rate-limit, Cloudinary |
+| API | Node.js 22, Express 4, Mongoose 9, JWT, bcrypt, Joi, Helmet, express-rate-limit, Cloudinary |
 | נתונים | MongoDB Atlas; קטלוג שנבנה מ-OpenStreetMap ‏(ODbL) |
 | בדיקות ואחסון | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 

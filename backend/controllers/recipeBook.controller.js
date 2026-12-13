@@ -68,7 +68,7 @@ exports.updateRecipeBook = async (req, res) => {
     const recipeBook = await RecipeBook.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     
     if (!recipeBook) {

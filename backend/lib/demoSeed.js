@@ -60,7 +60,7 @@ async function seedDemo({ log = console.log } = {}) {
     const doc = toRestaurantDoc(item, ownerId);
     const saved = await Restaurant.findOneAndUpdate({ slug: doc.slug }, doc, {
       upsert: true,
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
       setDefaultsOnInsert: true,
     });

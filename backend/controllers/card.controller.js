@@ -68,7 +68,7 @@ exports.updateCard = async (req, res) => {
     const card = await Card.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     if (!card) {

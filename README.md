@@ -6,6 +6,10 @@
 
 A guide to 103 real restaurants and 35 cafés in 9 Israeli cities, built from open data, with a map, a plain-language assistant and an evening planner.
 
+<a href="https://flavors-of-israel.onrender.com"><img src="docs/screenshot.jpg" alt="Flavors of Israel home page: search in plain language with Flavors AI" width="100%"></a>
+
+**[Live demo → flavors-of-israel.onrender.com](https://flavors-of-israel.onrender.com)** · static site, always on
+
 ## Overview
 
 It began as my HackerU restaurant project. A demo full of invented restaurants does not show much, so I rebuilt it around real places. The catalogue now comes from OpenStreetMap, every website link is checked, and anything estimated is labelled as an estimate.
@@ -26,7 +30,7 @@ It began as my HackerU restaurant project. A demo full of invented restaurants d
 | Layer | What is used |
 | --- | --- |
 | Web | React 19, Vite, React Router 7, Tailwind CSS, Zustand, i18next, Framer Motion, Leaflet |
-| API | Node.js 22, Express 4, Mongoose 8, JWT, bcrypt, Joi, Helmet, express-rate-limit, Cloudinary |
+| API | Node.js 22, Express 4, Mongoose 9, JWT, bcrypt, Joi, Helmet, express-rate-limit, Cloudinary |
 | Data | MongoDB Atlas; catalogue built from OpenStreetMap (ODbL) |
 | Tests and hosting | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 
